@@ -46,7 +46,7 @@
             "EXIT=0",
             "peak_mem_mb = VmHWM 6240060 kB x 1024 / 10^6 (the probe's 6093.81 MiB); includes init, prefill and the full decode",
             "conditions before the run: thermal status 0, SKIN 37.9 C, cpufreq cpu0/4/7 at max {'0': [3628800, 3628800], '4': [3628800, 3628800], '7': [4742400, 4742400]}; cold (runtime cache removed), one process, n = 1, started 2026-09-22T23:42:38.158853+00:00",
-            "command: cd /data/local/tmp/gputest_s4 && nohup sh dec08b_probe.sh /data/local/tmp/gputest_s4/dec08b_fp16.litertlm r7_fp16_256_r1 /data/local/tmp/gputest_s4/dec08b_prompt_256.txt > /dev/null 2>&1 < /dev/null &"
+            "command: cd /data/local/tmp/gputest && nohup sh dec08b_probe.sh /data/local/tmp/gputest/dec08b_fp16.litertlm r7_fp16_256_r1 /data/local/tmp/gputest/dec08b_prompt_256.txt > /dev/null 2>&1 < /dev/null &"
           ],
           "failure_class": null,
           "full_delegation": false,
@@ -98,7 +98,7 @@
             "ERROR: Hint fully delegated to single delegate is set, but the graph is not fully delegated.",
             "reading: GPU engine creation rejected partial delegation: EMBEDDING_LOOKUP has empty quantization params; DEQUANTIZE unsupported; fully-delegated hint unmet (exit 2); Engine creation stopped at prefill_1024; remaining signatures were not compiled/run",
             "conditions before the run: thermal status 0, SKIN 37.9 C; cold, one process, started 2026-09-23T00:14:29.120975+00:00",
-            "command: cd /data/local/tmp/gputest_s4 && nohup sh dec08b_probe.sh /data/local/tmp/gputest_s4/dec08b_fp16.litertlm r8_fp16_gpu_256_r1 /data/local/tmp/gputest_s4/dec08b_prompt_256.txt gpu > /dev/null 2>&1 < /dev/null &"
+            "command: cd /data/local/tmp/gputest && nohup sh dec08b_probe.sh /data/local/tmp/gputest/dec08b_fp16.litertlm r8_fp16_gpu_256_r1 /data/local/tmp/gputest/dec08b_prompt_256.txt gpu > /dev/null 2>&1 < /dev/null &"
           ],
           "failure_class": "engine_create_failed",
           "full_delegation": false,
@@ -148,7 +148,7 @@
             "ERROR: Hint fully delegated to single delegate is set, but the graph is not fully delegated.",
             "reading: GPU engine creation rejected partial delegation: EMBEDDING_LOOKUP has empty quantization params; DEQUANTIZE unsupported; fully-delegated hint unmet (exit 2); Engine creation stopped at prefill_1024; remaining signatures were not compiled/run",
             "conditions before the run: thermal status 0, SKIN 37.9 C; cold, one process, started 2026-09-23T00:15:45.471660+00:00",
-            "command: cd /data/local/tmp/gputest_s4 && nohup sh dec08b_probe.sh /data/local/tmp/gputest_s4/dec08b_fp16.litertlm r8_fp16_gpu_512_r1 /data/local/tmp/gputest_s4/dec08b_prompt_512.txt gpu > /dev/null 2>&1 < /dev/null &"
+            "command: cd /data/local/tmp/gputest && nohup sh dec08b_probe.sh /data/local/tmp/gputest/dec08b_fp16.litertlm r8_fp16_gpu_512_r1 /data/local/tmp/gputest/dec08b_prompt_512.txt gpu > /dev/null 2>&1 < /dev/null &"
           ],
           "failure_class": "engine_create_failed",
           "full_delegation": false,
@@ -237,7 +237,7 @@
   },
   "pitfalls": [
     "Probability fidelity: on Mac CPU (exact-fit chunked prefill, ai-edge-litert 2.2.0 graph reader) all 120 fixture rows keep the upstream fp32 argmax with max |dp| 6.6e-6; the Hub card recommends this file for desktop/CPU (card 'Correctness and probability preservation').",
-    "Not recommended on phones (card 'Performance'): on the Galaxy S26 (LiteRT-LM v0.16.0 S4 kit) the 262-token CPU row ran at 44.94 tok/s prefill, 5.92 s TTFT and 6,094 MiB peak; the 503-token CPU row lost the device (framework restart); GPU engine creation failed because partial delegation was refused (the device record quotes the log: 25,656 of 25,885 prefill_1024 nodes on LITERT_CL, 'Hint fully delegated to single delegate is set, but the graph is not fully delegated').",
+    "Not recommended on phones (card 'Performance'): on the Galaxy S26 (LiteRT-LM v0.16.0) the 262-token CPU row ran at 44.94 tok/s prefill, 5.92 s TTFT and 6,094 MiB peak; the 503-token CPU row lost the device (framework restart); GPU engine creation failed because partial delegation was refused (the device record quotes the log: 25,656 of 25,885 prefill_1024 nodes on LITERT_CL, 'Hint fully delegated to single delegate is set, but the graph is not fully delegated').",
     "The model returns option probabilities, not text: build one independent row per decision (score questions expand to one yes/no row per level), prefill ids[:-1], decode ids[-1] once, read only the label logits at the last token and softmax at T = 1.03; generated text from runtime benchmarks is not a model capability claim (card 'Readout contract', 'Limitations').",
     "GPU feeding rule: zero all state per row and feed ids[:-1] in ONE padded prefill chunk (the smallest exported prefill signature that fits); chaining several prefill chunks on the GPU corrupts the carried state of this hybrid graph (Mac Metal max |dp| 0.177 multi-chunk vs 9.8e-6 one padded chunk). Rows longer than 1024 tokens run on CPU (card 'Readout contract').",
     "Bundle metadata: identity template, no start token, stop token 248044, ExecutorMetadata for 48 state buffers, fp32 activation preference; at most 4096 tokens per rendered row; requires LiteRT-LM >= 0.15 for generalized hybrid-state binding (card intro, 'Files').",

@@ -119,7 +119,7 @@
     "task": "image-text-to-text"
   },
   "pitfalls": [
-    "Android: Pixel 8a (Tensor G3), litert_lm_main built from the v0.16.0 release tag, 292-token prompt, decode run to EOS (≈1.1k tokens sustained), --disable_cache worst-case load — measured on the int4 file (HF card Speed); this repo's S26 CPU row for the int8 file is from the S7 backfill (device runs).",
+    "Android: Pixel 8a (Tensor G3), litert_lm_main built from the v0.16.0 release tag, 292-token prompt, decode run to EOS (≈1.1k tokens sustained), --disable_cache worst-case load — measured on the int4 file (HF card Speed); this repo's S26 CPU row for the int8 file is from the 2026-09-05 run (device runs).",
     "License: LFM Open License v1.0 (HF tag license:other; card license_name lfm-open-license-v1.0, LICENSE file in the repo) (HF card front matter).",
     "LiteRT-LM .litertlm bundle: LiteRT.js cannot run it, so delegation stays null and there is no browser block; device rows come from data/device_runs/ (Pi 5 / S26 / Pixel 8a / Mac / iPhone as measured)."
   ],

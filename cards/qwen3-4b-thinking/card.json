@@ -637,7 +637,7 @@
     "task": "text-generation"
   },
   "pitfalls": [
-    "Reasoning model (thinking on by default in the 2507 release); this repo's rows are the Mac compat/gpu_audit runs, the S26 CPU S7 row and the Pi 5 CPU row (device runs).",
+    "Reasoning model (thinking on by default in the 2507 release); this repo's rows are the Mac compat/gpu_audit runs, the S26 CPU row of 2026-09-05 and the Pi 5 CPU row (device runs).",
     "License Apache-2.0, inherited from Qwen/Qwen3-4B-Thinking-2507 (HF card License).",
     "LiteRT-LM .litertlm bundle: LiteRT.js cannot run it, so delegation stays null and there is no browser block; device rows come from data/device_runs/ (Pi 5 / S26 / Pixel 8a / Mac / iPhone as measured)."
   ],

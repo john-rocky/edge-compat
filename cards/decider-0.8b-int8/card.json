@@ -46,7 +46,7 @@
             "EXIT=0",
             "peak_mem_mb = VmHWM 1987720 kB x 1024 / 10^6 (the probe's 1941.13 MiB); includes init, prefill and the full decode",
             "conditions before the run: thermal status 0, SKIN 37.9 C, cpufreq cpu0/4/7 at max {'0': [3628800, 3628800], '4': [3628800, 3628800], '7': [4742400, 4742400]}; cold (runtime cache removed), one process, n = 1, started 2026-09-23T05:34:27.859040+00:00",
-            "command: cd /data/local/tmp/gputest_s4 && nohup sh dec08b_probe.sh /data/local/tmp/gputest_s4/dec08b_int8dyn.litertlm r6_int8dyn_cpu_256 /data/local/tmp/gputest_s4/dec08b_prompt_256.txt cpu 600 > /dev/null 2>&1 < /dev/null &"
+            "command: cd /data/local/tmp/gputest && nohup sh dec08b_probe.sh /data/local/tmp/gputest/dec08b_int8dyn.litertlm r6_int8dyn_cpu_256 /data/local/tmp/gputest/dec08b_prompt_256.txt cpu 600 > /dev/null 2>&1 < /dev/null &"
           ],
           "failure_class": null,
           "full_delegation": false,
@@ -103,7 +103,7 @@
             "EXIT=0",
             "peak_mem_mb = VmHWM 4661948 kB x 1024 / 10^6 (the probe's 4552.68 MiB); includes init, prefill and the full decode",
             "conditions before the run: thermal status 0, SKIN 37.9 C, cpufreq cpu0/4/7 at max {'0': [3628800, 3628800], '4': [3628800, 3628800], '7': [4742400, 4742400]}; cold (runtime cache removed), one process, n = 1, started 2026-09-23T05:24:58.429455+00:00",
-            "command: cd /data/local/tmp/gputest_s4 && nohup sh dec08b_probe.sh /data/local/tmp/gputest_s4/dec08b_int8dyn.litertlm r6_int8dyn_gpu_256 /data/local/tmp/gputest_s4/dec08b_prompt_256.txt gpu 600 > /dev/null 2>&1 < /dev/null &"
+            "command: cd /data/local/tmp/gputest && nohup sh dec08b_probe.sh /data/local/tmp/gputest/dec08b_int8dyn.litertlm r6_int8dyn_gpu_256 /data/local/tmp/gputest/dec08b_prompt_256.txt gpu 600 > /dev/null 2>&1 < /dev/null &"
           ],
           "failure_class": null,
           "full_delegation": true,
@@ -160,7 +160,7 @@
             "EXIT=0",
             "peak_mem_mb = VmHWM 5445084 kB x 1024 / 10^6 (the probe's 5317.46 MiB); includes init, prefill and the full decode",
             "conditions before the run: thermal status 0, SKIN 37.9 C, cpufreq cpu0/4/7 at max {'0': [3628800, 3628800], '4': [3628800, 3628800], '7': [4742400, 4742400]}; cold (runtime cache removed), one process, n = 1, started 2026-09-23T05:30:03.815472+00:00",
-            "command: cd /data/local/tmp/gputest_s4 && nohup sh dec08b_probe.sh /data/local/tmp/gputest_s4/dec08b_int8dyn.litertlm r6_int8dyn_gpu_512 /data/local/tmp/gputest_s4/dec08b_prompt_512.txt gpu 600 > /dev/null 2>&1 < /dev/null &"
+            "command: cd /data/local/tmp/gputest && nohup sh dec08b_probe.sh /data/local/tmp/gputest/dec08b_int8dyn.litertlm r6_int8dyn_gpu_512 /data/local/tmp/gputest/dec08b_prompt_512.txt gpu 600 > /dev/null 2>&1 < /dev/null &"
           ],
           "failure_class": null,
           "full_delegation": true,
@@ -251,7 +251,7 @@
   },
   "pitfalls": [
     "The int8 CPU path quantizes activations on the fly: against upstream fp32, exact-fit 117/120 argmax, max |dp| 0.160, p95 0.068, 27/120 rows above 0.02; Mac Metal with one padded prefill chunk 118/119, max 0.073, p95 0.025. Use the fp16 file when the upstream probabilities matter (card 'Correctness and probability preservation').",
-    "Galaxy S26 (LiteRT-LM v0.16.0 S4 kit): the GPU delegated every op of all 12 subgraphs; at about 260 tokens the GPU (300.48 tok/s, TTFT 0.91 s) is not materially faster than the CPU (287.75 tok/s, 0.94 s) while engine initialization takes 78-97 s and 4,553-5,317 MiB vs 1,941 MiB; S26 probability calibration is unmeasured (card 'Performance').",
+    "Galaxy S26 (LiteRT-LM v0.16.0): the GPU delegated every op of all 12 subgraphs; at about 260 tokens the GPU (300.48 tok/s, TTFT 0.91 s) is not materially faster than the CPU (287.75 tok/s, 0.94 s) while engine initialization takes 78-97 s and 4,553-5,317 MiB vs 1,941 MiB; S26 probability calibration is unmeasured (card 'Performance').",
     "The model returns option probabilities, not text: build one independent row per decision (score questions expand to one yes/no row per level), prefill ids[:-1], decode ids[-1] once, read only the label logits at the last token and softmax at T = 1.03; generated text from runtime benchmarks is not a model capability claim (card 'Readout contract', 'Limitations').",
     "GPU feeding rule: zero all state per row and feed ids[:-1] in ONE padded prefill chunk (the smallest exported prefill signature that fits); chaining several prefill chunks on the GPU corrupts the carried state of this hybrid graph (Mac Metal max |dp| 0.177 multi-chunk vs 9.8e-6 one padded chunk). Rows longer than 1024 tokens run on CPU (card 'Readout contract').",
     "Bundle metadata: identity template, no start token, stop token 248044, ExecutorMetadata for 48 state buffers, fp32 activation preference; at most 4096 tokens per rendered row; requires LiteRT-LM >= 0.15 for generalized hybrid-state binding (card intro, 'Files').",

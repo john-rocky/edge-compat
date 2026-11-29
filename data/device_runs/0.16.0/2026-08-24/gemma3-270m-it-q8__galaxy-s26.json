@@ -27,7 +27,7 @@
         "VERBOSE: Replacing 1667 out of 1667 node(s) with delegate (LITERT_CL) node, yielding 1 partitions for subgraph 2 (prefill_128).",
         "VERBOSE: Replacing 1667 out of 1667 node(s) with delegate (LITERT_CL) node, yielding 1 partitions for subgraph 3 (prefill_272).",
         "results block: prefill=1386.84 decode=58.43 tokens/s",
-        "gate output_tail: '<pad>' repeated for the whole 80-token tail (S4 GPU sweep, 2026-08-24)",
+        "gate output_tail: '<pad>' repeated for the whole 80-token tail (GPU sweep, 2026-08-24)",
         "CPU control 2026-08-27, same handset/binary/prompt, --backend=cpu: exit 0, peak 568 MB, output \"The capital of France is Paris.\""
       ],
       "failure_class": "silent-miscompute",
