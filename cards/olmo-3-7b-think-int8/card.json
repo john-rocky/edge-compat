@@ -144,7 +144,7 @@
             "pass 1: prefill 840.98 / decode 30.26 tok/s, TTFT 1.2507 s, init 4.5791 s",
             "pass 2: prefill 836.63 / decode 30.53 tok/s, TTFT 1.2567 s, init 4.5713 s",
             "each GPU pass logged 'TopK requires src tensor C dimension to be divisible by 4.' (4 / 4 lines: warmup + 3 iterations; vocabulary 100,278 = 2 mod 4)",
-            "delegation from the verbose run of the same bytes (2026-10-16, the run r8 gate): Replacing 1436 out of 1436 node(s) with delegate (LITERT_WEBGPU) node, yielding 1 partitions for subgraph 0 (prefill_1024). .. Replacing 1336 out of 1336 node(s) with delegate (LITERT_WEBGPU) node, yielding 1 partitions for subgraph 6 (decode). (7 decoder signatures, 9823 / 9823 nodes)"
+            "delegation from the verbose run of the same bytes (2026-10-16): Replacing 1436 out of 1436 node(s) with delegate (LITERT_WEBGPU) node, yielding 1 partitions for subgraph 0 (prefill_1024). .. Replacing 1336 out of 1336 node(s) with delegate (LITERT_WEBGPU) node, yielding 1 partitions for subgraph 6 (decode). (7 decoder signatures, 9823 / 9823 nodes)"
           ],
           "failure_class": null,
           "full_delegation": null,

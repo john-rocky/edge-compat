@@ -1,6 +1,6 @@
-"""One catalog-regression check on one `.litertlm` bundle, in a fresh process.
+"""One catalog-regression check on one `.litertlm` file, in a fresh process.
 
-    <venv>/bin/python -I tools/regression/probe_one.py <bundle> <check_id> --out <json>
+    <venv>/bin/python -I tools/regression/probe_one.py <file.litertlm> <check_id> --out <json>
         [--backend cpu|gpu] [--ctx N] [--part shared|control] [--work DIR] [--cache-dir DIR]
 
 Run by `run_regression.py` through `quiet_wait.py`, under the interpreter of
