@@ -24,7 +24,7 @@
       "error": null,
       "evidence": [
         "hfmodels-android SDK device check: androidTest GlinerDecideDeviceTest of the litert module (git 519722c), run by tools/decide_gate.sh on the Galaxy S26, one instrumentation process per run; the SDK (hfmodels-litert EncoderDecisions, family gliner2_decide) resolved litert-community/GLiNER2.5-Decide-LiteRT through the dev descriptor catalog/dev/litert-community__GLiNER2.5-Decide-LiteRT.hfmodels.json at that commit (the log's descriptor sha256 prefix d4e0f310 = `git show 519722c:catalog/dev/litert-community__GLiNER2.5-Decide-LiteRT.hfmodels.json`); graph gliner25_decide_s128_npu_wfp16.tflite sha256 4a7caff9d397332e5410a8705031afcdf9abb1fac1f7659df94aed0c44600c79 = the published gliner25_decide_s128_npu_wfp16.tflite (litert-community/GLiNER2.5-Decide-LiteRT@310090c3; r17-report.md §A: the Hub at 310090c3 lists it, 660,302,784 B, LFS sha256 4a7caff9).",
-        "# hfmodels typed-decisions device check  date=2026-10-04T09:27:09Z serial=RFGL80R6A6H device=SM-S942Q build=BP4A.251205.006.S942QOPS1AZH9 android=16",
+        "# hfmodels typed-decisions device check  date=2026-10-04T09:27:09Z serial=<serial> device=SM-S942Q build=BP4A.251205.006.S942QOPS1AZH9 android=16",
         "# git=519722c test=GlinerDecideDeviceTest variant=s128_npu_wfp16 backend=cpu thermal=Thermal Status: 0 battery_level= level: 79 battery_temp_x10C= temperature: 375 screen= mWakefulness=Awake",
         "# gradle rc=0 end=2026-10-04T09:28:11Z thermal_end=Thermal Status: 0 battery_temp_end_x10C= temperature: 384",
         "resolve litert-community/GLiNER2.5-Decide-LiteRT: commit=310090c3 via EXPLICIT_REVISION, descriptor=caller@explicit/hfmodels.json sha=d4e0f310",
@@ -45,7 +45,7 @@
         "latency_p50_ms = the parity step's forward_ms_median: one LiteRtDecisionModel.scores call per captured request (host float16 table lookup, input writes, CompiledModel run, output readback on the model thread), after one warm forward.",
         "output_match null: the gate compares with the publisher's outputs under its own criterion (argmax and max |dp| <= 0.01, in metrics) and keeps no raw per-element outputs. full_delegation from the delegate line the gate's logcat filter now keeps ('Replacing 1874 out of 1874 node(s) with delegate (TfLiteXNNPackDelegate)').",
         "conditions (the gate's header and footer): thermal status 0 -> 0, battery 37.5 -> 38.4 C, battery level 79 %, display mWakefulness=Awake at the start.",
-        "source: hfmodels-android/litert/results/2026-10-04-1827-RFGL80R6A6H-litert2.2.0-decide-gliner-s128_npu_wfp16-cpu.log (main 3e1fcd8)."
+        "source: hfmodels-android/litert/results/2026-10-04-1827-galaxy-s26-litert2.2.0-decide-gliner-s128_npu_wfp16-cpu.log (main 3e1fcd8)."
       ],
       "failure_class": null,
       "full_delegation": true,
@@ -152,7 +152,7 @@
       "error": null,
       "evidence": [
         "hfmodels-android SDK device check: androidTest GlinerDecideDeviceTest of the litert module (git 29bc04c), run by tools/decide_gate.sh on the Galaxy S26, one instrumentation process per run; the SDK (hfmodels-litert EncoderDecisions, family gliner2_decide) resolved litert-community/GLiNER2.5-Decide-LiteRT through the dev descriptor catalog/dev/litert-community__GLiNER2.5-Decide-LiteRT.hfmodels.json at that commit with the run argument gpu_precision=fp16_with_fp32_accum written into the variant's handler_config (the log's patched-descriptor prefix 00b720d6; the patch changes no file entry); graph gliner25_decide_s128_npu_split_fc1_wfp16.tflite sha256 4a7caff9d397332e5410a8705031afcdf9abb1fac1f7659df94aed0c44600c79 = the published gliner25_decide_s128_npu_wfp16.tflite (litert-community/GLiNER2.5-Decide-LiteRT@310090c3; r17-report.md §A: the Hub at 310090c3 lists it, 660,302,784 B, LFS sha256 4a7caff9).",
-        "# hfmodels typed-decisions device check  date=2026-10-04T01:21:10Z serial=RFGL80R6A6H device=SM-S942Q build=BP4A.251205.006.S942QOPS1AZH9 android=16",
+        "# hfmodels typed-decisions device check  date=2026-10-04T01:21:10Z serial=<serial> device=SM-S942Q build=BP4A.251205.006.S942QOPS1AZH9 android=16",
         "# git=29bc04c test=GlinerDecideDeviceTest variant=s128_npu_wfp16 backend=gpu thermal=Thermal Status: 0 battery_level= level: 79 battery_temp_x10C= temperature: 353 screen= mWakefulness=Awake",
         "# gradle rc=0 end=2026-10-04T01:21:34Z thermal_end=Thermal Status: 0 battery_temp_end_x10C= temperature: 368",
         "resolve litert-community/GLiNER2.5-Decide-LiteRT: commit=db801972 via EXPLICIT_REVISION, descriptor=caller@explicit/hfmodels.json sha=00b720d6",
@@ -172,7 +172,7 @@
         "latency_p50_ms = the parity step's forward_ms_median: one LiteRtDecisionModel.scores call per captured request (host float16 table lookup, input writes, CompiledModel run, output readback on the model thread), after one warm forward.",
         "output_match null: the gate compares with the publisher's outputs under its own criterion (argmax and max |dp| <= 0.01, in metrics) and keeps no raw per-element outputs. full_delegation from the delegate line the gate's logcat filter now keeps ('Replacing 1874 out of 1874 node(s) with delegate (LITERT_CL)').",
         "conditions (the gate's header and footer): thermal status 0 -> 0, battery 35.3 -> 36.8 C, battery level 79 %, display mWakefulness=Awake at the start.",
-        "source: hfmodels-android/litert/results/2026-10-04-1021-RFGL80R6A6H-litert2.2.0-decide-gliner-fp16acc32-s128_npu_wfp16-gpu.log (main 3e1fcd8)."
+        "source: hfmodels-android/litert/results/2026-10-04-1021-galaxy-s26-litert2.2.0-decide-gliner-fp16acc32-s128_npu_wfp16-gpu.log (main 3e1fcd8)."
       ],
       "failure_class": null,
       "full_delegation": true,
@@ -280,7 +280,7 @@
       "error": null,
       "evidence": [
         "hfmodels-android SDK device check: androidTest GlinerDecideDeviceTest of the litert module (git 29bc04c), run by tools/decide_gate.sh on the Galaxy S26, one instrumentation process per run; the SDK (hfmodels-litert EncoderDecisions, family gliner2_decide) resolved litert-community/GLiNER2.5-Decide-LiteRT through the dev descriptor catalog/dev/litert-community__GLiNER2.5-Decide-LiteRT.hfmodels.json at that commit (the log's descriptor sha256 prefix 7212d850 = `git show 29bc04c:catalog/dev/litert-community__GLiNER2.5-Decide-LiteRT.hfmodels.json`); graph gliner25_decide_s128_npu_split_fc1_wfp16.tflite sha256 4a7caff9d397332e5410a8705031afcdf9abb1fac1f7659df94aed0c44600c79 = the published gliner25_decide_s128_npu_wfp16.tflite (litert-community/GLiNER2.5-Decide-LiteRT@310090c3; r17-report.md §A: the Hub at 310090c3 lists it, 660,302,784 B, LFS sha256 4a7caff9).",
-        "# hfmodels typed-decisions device check  date=2026-10-04T01:17:54Z serial=RFGL80R6A6H device=SM-S942Q build=BP4A.251205.006.S942QOPS1AZH9 android=16",
+        "# hfmodels typed-decisions device check  date=2026-10-04T01:17:54Z serial=<serial> device=SM-S942Q build=BP4A.251205.006.S942QOPS1AZH9 android=16",
         "# git=29bc04c test=GlinerDecideDeviceTest variant=s128_npu_wfp16 backend=gpu thermal=Thermal Status: 0 battery_level= level: 79 battery_temp_x10C= temperature: 351 screen= mWakefulness=Awake",
         "# gradle rc=0 end=2026-10-04T01:18:30Z thermal_end=Thermal Status: 0 battery_temp_end_x10C= temperature: 380",
         "resolve litert-community/GLiNER2.5-Decide-LiteRT: commit=db801972 via EXPLICIT_REVISION, descriptor=caller@explicit/hfmodels.json sha=7212d850",
@@ -300,7 +300,7 @@
         "latency_p50_ms = the parity step's forward_ms_median: one LiteRtDecisionModel.scores call per captured request (host float16 table lookup, input writes, CompiledModel run, output readback on the model thread), after one warm forward.",
         "output_match null: the gate compares with the publisher's outputs under its own criterion (argmax and max |dp| <= 0.01, in metrics) and keeps no raw per-element outputs. full_delegation from the delegate line the gate's logcat filter now keeps ('Replacing 1874 out of 1874 node(s) with delegate (LITERT_CL)').",
         "conditions (the gate's header and footer): thermal status 0 -> 0, battery 35.1 -> 38.0 C, battery level 79 %, display mWakefulness=Awake at the start.",
-        "source: hfmodels-android/litert/results/2026-10-04-1017-RFGL80R6A6H-litert2.2.0-decide-gliner-s128_npu_wfp16-gpu.log (main 3e1fcd8)."
+        "source: hfmodels-android/litert/results/2026-10-04-1017-galaxy-s26-litert2.2.0-decide-gliner-s128_npu_wfp16-gpu.log (main 3e1fcd8)."
       ],
       "failure_class": null,
       "full_delegation": true,
@@ -408,7 +408,7 @@
       "error": null,
       "evidence": [
         "hfmodels-android SDK device check: androidTest GlinerDecideDeviceTest of the litert module (git 29bc04c), run by tools/decide_gate.sh on the Galaxy S26, one instrumentation process per run; the SDK (hfmodels-litert EncoderDecisions, family gliner2_decide) resolved litert-community/GLiNER2.5-Decide-LiteRT through the dev descriptor catalog/dev/litert-community__GLiNER2.5-Decide-LiteRT.hfmodels.json at that commit (the log's descriptor sha256 prefix 7212d850 = `git show 29bc04c:catalog/dev/litert-community__GLiNER2.5-Decide-LiteRT.hfmodels.json`); graph gliner25_decide_s128_npu_split_fc1_wfp16.tflite sha256 4a7caff9d397332e5410a8705031afcdf9abb1fac1f7659df94aed0c44600c79 = the published gliner25_decide_s128_npu_wfp16.tflite (litert-community/GLiNER2.5-Decide-LiteRT@310090c3; r17-report.md §A: the Hub at 310090c3 lists it, 660,302,784 B, LFS sha256 4a7caff9).",
-        "# hfmodels typed-decisions device check  date=2026-10-04T01:15:45Z serial=RFGL80R6A6H device=SM-S942Q build=BP4A.251205.006.S942QOPS1AZH9 android=16",
+        "# hfmodels typed-decisions device check  date=2026-10-04T01:15:45Z serial=<serial> device=SM-S942Q build=BP4A.251205.006.S942QOPS1AZH9 android=16",
         "# git=29bc04c test=GlinerDecideDeviceTest variant=s128_npu_wfp16 backend=npu thermal=Thermal Status: 0 battery_level= level: 79 battery_temp_x10C= temperature: 344 screen= mWakefulness=Awake",
         "# gradle rc=0 end=2026-10-04T01:16:30Z thermal_end=Thermal Status: 0 battery_temp_end_x10C= temperature: 353",
         "resolve litert-community/GLiNER2.5-Decide-LiteRT: commit=db801972 via EXPLICIT_REVISION, descriptor=caller@explicit/hfmodels.json sha=7212d850",
@@ -429,7 +429,7 @@
         "latency_p50_ms = the parity step's forward_ms_median: one LiteRtDecisionModel.scores call per captured request (host float16 table lookup, input writes, CompiledModel run, output readback on the model thread), after one warm forward.",
         "output_match null: the gate compares with the publisher's outputs under its own criterion (argmax and max |dp| <= 0.01, in metrics) and keeps no raw per-element outputs. full_delegation from the delegate line the gate's logcat filter now keeps ('Replacing 1 out of 1 node(s) with delegate (DispatchDelegate)').",
         "conditions (the gate's header and footer): thermal status 0 -> 0, battery 34.4 -> 35.3 C, battery level 79 %, display mWakefulness=Awake at the start.",
-        "source: hfmodels-android/litert/results/2026-10-04-1015-RFGL80R6A6H-litert2.2.0-decide-gliner-s128_npu_wfp16-npu.log (main 3e1fcd8)."
+        "source: hfmodels-android/litert/results/2026-10-04-1015-galaxy-s26-litert2.2.0-decide-gliner-s128_npu_wfp16-npu.log (main 3e1fcd8)."
       ],
       "failure_class": null,
       "full_delegation": true,
@@ -599,7 +599,7 @@
       "error": null,
       "evidence": [
         "hfmodels-android SDK device check: androidTest GlinerDecideDeviceTest of the litert module (git 29bc04c), run by tools/decide_gate.sh on the Galaxy S26, one instrumentation process per run; the SDK (hfmodels-litert EncoderDecisions, family gliner2_decide) resolved litert-community/GLiNER2.5-Decide-LiteRT through the dev descriptor catalog/dev/litert-community__GLiNER2.5-Decide-LiteRT.hfmodels.json at that commit (the log's descriptor sha256 prefix 7212d850 = `git show 29bc04c:catalog/dev/litert-community__GLiNER2.5-Decide-LiteRT.hfmodels.json`); graph gliner25_decide_s128_npu_split_fc1_wfp16.tflite sha256 4a7caff9d397332e5410a8705031afcdf9abb1fac1f7659df94aed0c44600c79 = the published gliner25_decide_s128_npu_wfp16.tflite (litert-community/GLiNER2.5-Decide-LiteRT@310090c3; r17-report.md §A: the Hub at 310090c3 lists it, 660,302,784 B, LFS sha256 4a7caff9).",
-        "# hfmodels typed-decisions device check  date=2026-10-04T01:27:24Z serial=RFGL80R6A6H device=SM-S942Q build=BP4A.251205.006.S942QOPS1AZH9 android=16",
+        "# hfmodels typed-decisions device check  date=2026-10-04T01:27:24Z serial=<serial> device=SM-S942Q build=BP4A.251205.006.S942QOPS1AZH9 android=16",
         "# git=29bc04c test=GlinerDecideDeviceTest variant=s128_npu_wfp16 backend=npu thermal=Thermal Status: 0 battery_level= level: 79 battery_temp_x10C= temperature: 353 screen= mWakefulness=Dozing",
         "# gradle rc=0 end=2026-10-04T01:27:31Z thermal_end=Thermal Status: 0 battery_temp_end_x10C= temperature: 352",
         "resolve litert-community/GLiNER2.5-Decide-LiteRT: commit=db801972 via EXPLICIT_REVISION, descriptor=caller@explicit/hfmodels.json sha=7212d850",
@@ -619,7 +619,7 @@
         "latency_p50_ms = the parity step's forward_ms_median: one LiteRtDecisionModel.scores call per captured request (host float16 table lookup, input writes, CompiledModel run, output readback on the model thread), after one warm forward.",
         "output_match null: the gate compares with the publisher's outputs under its own criterion (argmax and max |dp| <= 0.01, in metrics) and keeps no raw per-element outputs. full_delegation from the delegate line the gate's logcat filter now keeps ('Replacing 1 out of 1 node(s) with delegate (DispatchDelegate)').",
         "conditions (the gate's header and footer): thermal status 0 -> 0, battery 35.3 -> 35.2 C, battery level 79 %, display mWakefulness=Dozing at the start.",
-        "source: hfmodels-android/litert/results/2026-10-04-1027-RFGL80R6A6H-litert2.2.0-decide-gliner-cached-s128_npu_wfp16-npu.log (main 3e1fcd8)."
+        "source: hfmodels-android/litert/results/2026-10-04-1027-galaxy-s26-litert2.2.0-decide-gliner-cached-s128_npu_wfp16-npu.log (main 3e1fcd8)."
       ],
       "failure_class": null,
       "full_delegation": true,

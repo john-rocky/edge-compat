@@ -3,7 +3,7 @@
   "artifact_sha256": "5f684777daf8c73dc4a95b314fe559cb329f8a7976791ed7ecfdfa78ae93dfe7",
   "device": "pixel-8a",
   "model_id": "lfm3-audio-2b__lfm3_audio_depth_pass_r4b",
-  "notes": "lfm3_audio_depth_pass_r4b.tflite of litert-community/LFM3-Audio-2B-LiteRT (LiquidAI/LFM3-Audio-2B at revision 9d49701c, LFM Open License v1.0): speech output: one depth-decoder pass (three passes reveal the 12 codes of a frame). Published as litert-community/LFM3-Audio-2B-LiteRT (upload commit 976325ac, main 32c07192; anonymous Hub read 2026-10-30T21:51:09+09:00, each LFS oid and size = artifact_sha256). App rows (Pixel 8a 4C131JEKB15210, Android 16, hold p7a on 2026-10-29): the Android app with LiteRT 2.3.0's Kotlin CompiledModel, no NPU library; os_build: the app runs do not record it. The Mac timing rows and the Pixel 8a text decode on the card ran earlier builds with the same decoder bytes that were not published, so they have no record.",
+  "notes": "lfm3_audio_depth_pass_r4b.tflite of litert-community/LFM3-Audio-2B-LiteRT (LiquidAI/LFM3-Audio-2B at revision 9d49701c, LFM Open License v1.0): speech output: one depth-decoder pass (three passes reveal the 12 codes of a frame). Published as litert-community/LFM3-Audio-2B-LiteRT (upload commit 976325ac, main 32c07192; anonymous Hub read 2026-10-30T21:51:09+09:00, each LFS oid and size = artifact_sha256). App rows (Pixel 8a <serial>, Android 16, hold p7a on 2026-10-29): the Android app with LiteRT 2.3.0's Kotlin CompiledModel, no NPU library; os_build: the app runs do not record it. The Mac timing rows and the Pixel 8a text decode on the card ran earlier builds with the same decoder bytes that were not published, so they have no record.",
   "quantization": "float32",
   "results": [
     {

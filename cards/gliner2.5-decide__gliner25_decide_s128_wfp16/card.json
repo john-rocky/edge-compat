@@ -202,7 +202,7 @@
             "latency_p50_ms = the parity step's forward_ms_median: one LiteRtDecisionModel.scores() call per captured request (host float16 table lookup, input writes, CompiledModel run and output readback on the model thread), after one warm forward. demo_*question_* = DecisionTiming.questionMs of one decide() (tokenize, forward, decode), after two warm calls.",
             "output_match null: the gate compares with the publisher's outputs under its own criterion (argmax and max |dp| <= dp_tol 0.01, in metrics) and keeps no raw per-element outputs, so the shared element rule cannot be recomputed. full_delegation null: litert 2.2.0 reports no per-op execution target to the SDK ('observed backend is UNKNOWN' in the load notes) and the gate's logcat filter keeps only the hfmodels tags, so no delegate line was captured.",
             "conditions (the gate's header and footer lines): thermal status 0 -> 0, battery 33.3 -> 34.8 C, battery level 79 %, display mWakefulness=Awake at the start.",
-            "source: hfmodels-android/litert/results/2026-10-03-1654-RFGL80R6A6H-litert2.2.0-decide-gliner-s128_wfp16-cpu.log (committed), hfmodels-android/verification/2026-10-03-RFGL80R6A6H-BP4A.251205.006-gliner2-decide.json."
+            "source: hfmodels-android/litert/results/2026-10-03-1654-galaxy-s26-litert2.2.0-decide-gliner-s128_wfp16-cpu.log (committed), hfmodels-android/verification/2026-10-03-galaxy-s26-BP4A.251205.006-gliner2-decide.json."
           ],
           "failure_class": null,
           "full_delegation": null,
@@ -437,7 +437,7 @@
           "error": null,
           "evidence": [
             "hfmodels-android SDK device check: androidTest GlinerDecideDeviceTest of the litert module (git 402a874), run by tools/decide_gate.sh on the Galaxy S26, one instrumentation process per run; the SDK (hfmodels-litert EncoderDecisions, family gliner2_decide) resolved litert-community/GLiNER2.5-Decide-LiteRT through the dev descriptor catalog/dev/litert-community__GLiNER2.5-Decide-LiteRT.hfmodels.json at that commit (the log's descriptor sha256 prefix 7212d850 = `git show 402a874:catalog/dev/litert-community__GLiNER2.5-Decide-LiteRT.hfmodels.json`); graph gliner25_decide_s128_wfp16.tflite sha256 026a4b5eb62bb8f0110e9542fd4f788cf247bb5f6d3743a6056cad44b45fb39b = the published gliner25_decide_s128_wfp16.tflite (litert-community/GLiNER2.5-Decide-LiteRT@db801972; other records hold rows of the same name and digest).",
-            "# hfmodels typed-decisions device check  date=2026-10-04T07:08:38Z serial=RFGL80R6A6H device=SM-S942Q build=BP4A.251205.006.S942QOPS1AZH9 android=16",
+            "# hfmodels typed-decisions device check  date=2026-10-04T07:08:38Z serial=<serial> device=SM-S942Q build=BP4A.251205.006.S942QOPS1AZH9 android=16",
             "# git=402a874 test=GlinerDecideDeviceTest variant=s128_wfp16 backend=gpu thermal=Thermal Status: 0 battery_level= level: 80 battery_temp_x10C= temperature: 362 screen= mWakefulness=Dozing",
             "# gradle rc=0 end=2026-10-04T07:08:56Z thermal_end=Thermal Status: 0 battery_temp_end_x10C= temperature: 362",
             "resolve litert-community/GLiNER2.5-Decide-LiteRT: commit=db801972 via EXPLICIT_REVISION, descriptor=caller@explicit/hfmodels.json sha=7212d850",
@@ -457,7 +457,7 @@
             "latency_p50_ms = the parity step's forward_ms_median: one LiteRtDecisionModel.scores call per captured request (host float16 table lookup, input writes, CompiledModel run, output readback on the model thread), after one warm forward.",
             "output_match null: the gate compares with the publisher's outputs under its own criterion (argmax and max |dp| <= 0.01, in metrics) and keeps no raw per-element outputs. full_delegation from the delegate line the gate's logcat filter now keeps ('Replacing 1780 out of 1780 node(s) with delegate (LITERT_CL)').",
             "conditions (the gate's header and footer): thermal status 0 -> 0, battery 36.2 -> 36.2 C, battery level 80 %, display mWakefulness=Dozing at the start.",
-            "source: hfmodels-android/litert/results/2026-10-04-1608-RFGL80R6A6H-litert2.2.0-decide-gliner-zoo-s128_wfp16-gpu.log (main 3e1fcd8)."
+            "source: hfmodels-android/litert/results/2026-10-04-1608-galaxy-s26-litert2.2.0-decide-gliner-zoo-s128_wfp16-gpu.log (main 3e1fcd8)."
           ],
           "failure_class": null,
           "full_delegation": true,

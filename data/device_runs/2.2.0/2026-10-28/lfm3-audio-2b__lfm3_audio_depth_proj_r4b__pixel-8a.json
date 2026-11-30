@@ -3,7 +3,7 @@
   "artifact_sha256": "66789aa754112d69fcc7bb857d317466af52af8b1686c1b327fa9fa11217476d",
   "device": "pixel-8a",
   "model_id": "lfm3-audio-2b__lfm3_audio_depth_proj_r4b",
-  "notes": "lfm3_audio_depth_proj_r4b.tflite of litert-community/LFM3-Audio-2B-LiteRT (LiquidAI/LFM3-Audio-2B at revision 9d49701c, LFM Open License v1.0): speech output: projects the decoder's last hidden state for the depth decoder, once per 80 ms frame. Published as litert-community/LFM3-Audio-2B-LiteRT (upload commit 976325ac, main 32c07192; anonymous Hub read 2026-10-30T21:51:09+09:00, each LFS oid and size = artifact_sha256). Runner rows (Pixel 8a 4C131JEKB15210): the r17 C-API runner, one process per run (run r4b p2 / p3); the app rows are on 2.3.0 / 2026-10-29. The Mac timing rows and the Pixel 8a text decode on the card ran earlier builds with the same decoder bytes that were not published, so they have no record.",
+  "notes": "lfm3_audio_depth_proj_r4b.tflite of litert-community/LFM3-Audio-2B-LiteRT (LiquidAI/LFM3-Audio-2B at revision 9d49701c, LFM Open License v1.0): speech output: projects the decoder's last hidden state for the depth decoder, once per 80 ms frame. Published as litert-community/LFM3-Audio-2B-LiteRT (upload commit 976325ac, main 32c07192; anonymous Hub read 2026-10-30T21:51:09+09:00, each LFS oid and size = artifact_sha256). Runner rows (Pixel 8a <serial>): the r17 C-API runner, one process per run (run r4b p2 / p3); the app rows are on 2.3.0 / 2026-10-29. The Mac timing rows and the Pixel 8a text decode on the card ran earlier builds with the same decoder bytes that were not published, so they have no record.",
   "quantization": "float32",
   "results": [
     {

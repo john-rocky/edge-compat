@@ -24,7 +24,7 @@
       "error": null,
       "evidence": [
         "hfmodels-android SDK device check: androidTest GlinerDecideDeviceTest of the litert module (git 402a874), run by tools/decide_gate.sh on the Galaxy S26, one instrumentation process per run; the SDK (hfmodels-litert EncoderDecisions, family gliner2_decide) resolved litert-community/GLiNER2.5-Decide-LiteRT through the dev descriptor catalog/dev/litert-community__GLiNER2.5-Decide-LiteRT.hfmodels.json at that commit (the log's descriptor sha256 prefix 7212d850 = `git show 402a874:catalog/dev/litert-community__GLiNER2.5-Decide-LiteRT.hfmodels.json`); graph fp32/gliner25_decide_s128_fp32.tflite sha256 23593938da59486ad0f9b16a2cdda7f908cead8ede03bc20cfe5026484c94c02 = the published fp32/gliner25_decide_s128_fp32.tflite (litert-community/GLiNER2.5-Decide-LiteRT@db801972; other records hold rows of the same name and digest).",
-        "# hfmodels typed-decisions device check  date=2026-10-04T07:16:48Z serial=RFGL80R6A6H device=SM-S942Q build=BP4A.251205.006.S942QOPS1AZH9 android=16",
+        "# hfmodels typed-decisions device check  date=2026-10-04T07:16:48Z serial=<serial> device=SM-S942Q build=BP4A.251205.006.S942QOPS1AZH9 android=16",
         "# git=402a874 test=GlinerDecideDeviceTest variant=s128_fp32 backend=cpu thermal=Thermal Status: 0 battery_level= level: 79 battery_temp_x10C= temperature: 370 screen= mWakefulness=Dozing",
         "# gradle rc=0 end=2026-10-04T07:17:40Z thermal_end=Thermal Status: 0 battery_temp_end_x10C= temperature: 390",
         "resolve litert-community/GLiNER2.5-Decide-LiteRT: commit=db801972 via EXPLICIT_REVISION, descriptor=caller@explicit/hfmodels.json sha=7212d850",
@@ -44,7 +44,7 @@
         "latency_p50_ms = the parity step's forward_ms_median: one LiteRtDecisionModel.scores call per captured request (host float16 table lookup, input writes, CompiledModel run, output readback on the model thread), after one warm forward.",
         "output_match null: the gate compares with the publisher's outputs under its own criterion (argmax and max |dp| <= 0.01, in metrics) and keeps no raw per-element outputs. full_delegation from the delegate line the gate's logcat filter now keeps ('Replacing 1634 out of 1634 node(s) with delegate (TfLiteXNNPackDelegate)').",
         "conditions (the gate's header and footer): thermal status 0 -> 0, battery 37.0 -> 39.0 C, battery level 79 %, display mWakefulness=Dozing at the start.",
-        "source: hfmodels-android/litert/results/2026-10-04-1616-RFGL80R6A6H-litert2.2.0-decide-gliner-fp32-s128_fp32-cpu.log (main 3e1fcd8)."
+        "source: hfmodels-android/litert/results/2026-10-04-1616-galaxy-s26-litert2.2.0-decide-gliner-fp32-s128_fp32-cpu.log (main 3e1fcd8)."
       ],
       "failure_class": null,
       "full_delegation": true,

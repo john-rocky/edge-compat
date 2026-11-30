@@ -24,7 +24,7 @@
       "error": null,
       "evidence": [
         "hfmodels-android SDK device check: androidTest DebertaDecisionDeviceTest of the litert module (git 4706851), run by tools/decide_gate.sh on the Galaxy S26, one instrumentation process per run; the SDK (hfmodels-litert EncoderDecisions, family deberta_decision) resolved litert-community/Open-Decision-DeBERTa-v3-Large-LiteRT through the dev descriptor catalog/dev/litert-community__Open-Decision-DeBERTa-v3-Large-LiteRT.hfmodels.json at that commit with the run argument gpu_precision=fp16_with_fp32_accum written into the variant's handler_config (the log's patched-descriptor prefix c50516a0; the patch changes no file entry); graph deberta_v3_large_decision_s256_npu_wfp16.tflite sha256 e4eedb0098a7727196184960c3c5fd47972921c8ded3981832c217f054357da0 = the published deberta_v3_large_decision_s256_npu_wfp16.tflite (litert-community/Open-Decision-DeBERTa-v3-Large-LiteRT@26a2b642; r21-report.md §F: the Hub at 26a2b642 lists it, LFS sha256 e4eedb00, 712,671,952 B).",
-        "# hfmodels typed-decisions device check  date=2026-10-05T02:30:11Z serial=RFGL80R6A6H device=SM-S942Q build=BP4A.251205.006.S942QOPS1AZH9 android=16",
+        "# hfmodels typed-decisions device check  date=2026-10-05T02:30:11Z serial=<serial> device=SM-S942Q build=BP4A.251205.006.S942QOPS1AZH9 android=16",
         "# git=4706851 test=DebertaDecisionDeviceTest variant=s256_npu_wfp16 backend=gpu thermal=Thermal Status: 0 battery_level= level: 79 battery_temp_x10C= temperature: 375 screen= mWakefulness=Dozing",
         "# gradle rc=0 end=2026-10-05T02:31:15Z thermal_end=Thermal Status: 2 battery_temp_end_x10C= temperature: 412",
         "resolve litert-community/Open-Decision-DeBERTa-v3-Large-LiteRT: commit=7a276235 via EXPLICIT_REVISION, descriptor=caller@explicit/hfmodels.json sha=c50516a0",
@@ -45,7 +45,7 @@
         "latency_p50_ms = the parity step's forward_ms_median: one LiteRtDecisionModel.scores call per captured request (host float16 table lookup, input writes, CompiledModel run, output readback on the model thread), after one warm forward.",
         "output_match null: the gate compares with the publisher's outputs under its own criterion (argmax and max |dp| <= 0.01, in metrics) and keeps no raw per-element outputs. full_delegation from the delegate line the gate's logcat filter now keeps ('Replacing 1906 out of 1906 node(s) with delegate (LITERT_CL)').",
         "conditions (the gate's header and footer): thermal status 0 -> 2, battery 37.5 -> 41.2 C, battery level 79 %, display mWakefulness=Dozing at the start.",
-        "source: hfmodels-android/litert/results/2026-10-05-1130-RFGL80R6A6H-litert2.2.0-decide-opendecision-fp16acc32-s256_npu_wfp16-gpu.log (main 3e1fcd8)."
+        "source: hfmodels-android/litert/results/2026-10-05-1130-galaxy-s26-litert2.2.0-decide-opendecision-fp16acc32-s256_npu_wfp16-gpu.log (main 3e1fcd8)."
       ],
       "failure_class": null,
       "full_delegation": true,
@@ -168,7 +168,7 @@
       "error": null,
       "evidence": [
         "hfmodels-android SDK device check: androidTest DebertaDecisionDeviceTest of the litert module (git 4706851), run by tools/decide_gate.sh on the Galaxy S26, one instrumentation process per run; the SDK (hfmodels-litert EncoderDecisions, family deberta_decision) resolved litert-community/Open-Decision-DeBERTa-v3-Large-LiteRT through the dev descriptor catalog/dev/litert-community__Open-Decision-DeBERTa-v3-Large-LiteRT.hfmodels.json at that commit (the log's descriptor sha256 prefix b9226bd1 = `git show 4706851:catalog/dev/litert-community__Open-Decision-DeBERTa-v3-Large-LiteRT.hfmodels.json`); graph deberta_v3_large_decision_s256_npu_wfp16.tflite sha256 e4eedb0098a7727196184960c3c5fd47972921c8ded3981832c217f054357da0 = the published deberta_v3_large_decision_s256_npu_wfp16.tflite (litert-community/Open-Decision-DeBERTa-v3-Large-LiteRT@26a2b642; r21-report.md §F: the Hub at 26a2b642 lists it, LFS sha256 e4eedb00, 712,671,952 B).",
-        "# hfmodels typed-decisions device check  date=2026-10-05T02:26:32Z serial=RFGL80R6A6H device=SM-S942Q build=BP4A.251205.006.S942QOPS1AZH9 android=16",
+        "# hfmodels typed-decisions device check  date=2026-10-05T02:26:32Z serial=<serial> device=SM-S942Q build=BP4A.251205.006.S942QOPS1AZH9 android=16",
         "# git=4706851 test=DebertaDecisionDeviceTest variant=s256_npu_wfp16 backend=gpu thermal=Thermal Status: 0 battery_level= level: 79 battery_temp_x10C= temperature: 374 screen= mWakefulness=Dozing",
         "# gradle rc=0 end=2026-10-05T02:27:52Z thermal_end=Thermal Status: 2 battery_temp_end_x10C= temperature: 411",
         "resolve litert-community/Open-Decision-DeBERTa-v3-Large-LiteRT: commit=7a276235 via EXPLICIT_REVISION, descriptor=caller@explicit/hfmodels.json sha=b9226bd1",
@@ -189,7 +189,7 @@
         "latency_p50_ms = the parity step's forward_ms_median: one LiteRtDecisionModel.scores call per captured request (host float16 table lookup, input writes, CompiledModel run, output readback on the model thread), after one warm forward.",
         "output_match null: the gate compares with the publisher's outputs under its own criterion (argmax and max |dp| <= 0.01, in metrics) and keeps no raw per-element outputs. full_delegation from the delegate line the gate's logcat filter now keeps ('Replacing 1906 out of 1906 node(s) with delegate (LITERT_CL)').",
         "conditions (the gate's header and footer): thermal status 0 -> 2, battery 37.4 -> 41.1 C, battery level 79 %, display mWakefulness=Dozing at the start.",
-        "source: hfmodels-android/litert/results/2026-10-05-1126-RFGL80R6A6H-litert2.2.0-decide-opendecision-s256_npu_wfp16-gpu.log (main 3e1fcd8)."
+        "source: hfmodels-android/litert/results/2026-10-05-1126-galaxy-s26-litert2.2.0-decide-opendecision-s256_npu_wfp16-gpu.log (main 3e1fcd8)."
       ],
       "failure_class": null,
       "full_delegation": true,
@@ -312,7 +312,7 @@
       "error": null,
       "evidence": [
         "hfmodels-android SDK device check: androidTest DebertaDecisionDeviceTest of the litert module (git 4706851), run by tools/decide_gate.sh on the Galaxy S26, one instrumentation process per run; the SDK (hfmodels-litert EncoderDecisions, family deberta_decision) resolved litert-community/Open-Decision-DeBERTa-v3-Large-LiteRT through the dev descriptor catalog/dev/litert-community__Open-Decision-DeBERTa-v3-Large-LiteRT.hfmodels.json at that commit (the log's descriptor sha256 prefix b9226bd1 = `git show 4706851:catalog/dev/litert-community__Open-Decision-DeBERTa-v3-Large-LiteRT.hfmodels.json`); graph deberta_v3_large_decision_s256_npu_wfp16.tflite sha256 e4eedb0098a7727196184960c3c5fd47972921c8ded3981832c217f054357da0 = the published deberta_v3_large_decision_s256_npu_wfp16.tflite (litert-community/Open-Decision-DeBERTa-v3-Large-LiteRT@26a2b642; r21-report.md §F: the Hub at 26a2b642 lists it, LFS sha256 e4eedb00, 712,671,952 B).",
-        "# hfmodels typed-decisions device check  date=2026-10-05T02:18:40Z serial=RFGL80R6A6H device=SM-S942Q build=BP4A.251205.006.S942QOPS1AZH9 android=16",
+        "# hfmodels typed-decisions device check  date=2026-10-05T02:18:40Z serial=<serial> device=SM-S942Q build=BP4A.251205.006.S942QOPS1AZH9 android=16",
         "# git=4706851 test=DebertaDecisionDeviceTest variant=s256_npu_wfp16 backend=npu thermal=Thermal Status: 0 battery_level= level: 80 battery_temp_x10C= temperature: 377 screen= mWakefulness=Dozing",
         "# gradle rc=0 end=2026-10-05T02:23:44Z thermal_end=Thermal Status: 1 battery_temp_end_x10C= temperature: 388",
         "resolve litert-community/Open-Decision-DeBERTa-v3-Large-LiteRT: commit=7a276235 via EXPLICIT_REVISION, descriptor=caller@explicit/hfmodels.json sha=b9226bd1",
@@ -334,7 +334,7 @@
         "latency_p50_ms = the parity step's forward_ms_median: one LiteRtDecisionModel.scores call per captured request (host float16 table lookup, input writes, CompiledModel run, output readback on the model thread), after one warm forward.",
         "output_match null: the gate compares with the publisher's outputs under its own criterion (argmax and max |dp| <= 0.01, in metrics) and keeps no raw per-element outputs. full_delegation from the delegate line the gate's logcat filter now keeps ('Replacing 1 out of 1 node(s) with delegate (DispatchDelegate)').",
         "conditions (the gate's header and footer): thermal status 0 -> 1, battery 37.7 -> 38.8 C, battery level 80 %, display mWakefulness=Dozing at the start.",
-        "source: hfmodels-android/litert/results/2026-10-05-1118-RFGL80R6A6H-litert2.2.0-decide-opendecision-s256_npu_wfp16-npu.log (main 3e1fcd8)."
+        "source: hfmodels-android/litert/results/2026-10-05-1118-galaxy-s26-litert2.2.0-decide-opendecision-s256_npu_wfp16-npu.log (main 3e1fcd8)."
       ],
       "failure_class": null,
       "full_delegation": true,
@@ -460,7 +460,7 @@
       "error": null,
       "evidence": [
         "hfmodels-android SDK device check: androidTest DebertaDecisionDeviceTest of the litert module (git 4706851), run by tools/decide_gate.sh on the Galaxy S26, one instrumentation process per run; the SDK (hfmodels-litert EncoderDecisions, family deberta_decision) resolved litert-community/Open-Decision-DeBERTa-v3-Large-LiteRT through the dev descriptor catalog/dev/litert-community__Open-Decision-DeBERTa-v3-Large-LiteRT.hfmodels.json at that commit (the log's descriptor sha256 prefix b9226bd1 = `git show 4706851:catalog/dev/litert-community__Open-Decision-DeBERTa-v3-Large-LiteRT.hfmodels.json`); graph deberta_v3_large_decision_s256_npu_wfp16.tflite sha256 e4eedb0098a7727196184960c3c5fd47972921c8ded3981832c217f054357da0 = the published deberta_v3_large_decision_s256_npu_wfp16.tflite (litert-community/Open-Decision-DeBERTa-v3-Large-LiteRT@26a2b642; r21-report.md §F: the Hub at 26a2b642 lists it, LFS sha256 e4eedb00, 712,671,952 B).",
-        "# hfmodels typed-decisions device check  date=2026-10-05T02:24:49Z serial=RFGL80R6A6H device=SM-S942Q build=BP4A.251205.006.S942QOPS1AZH9 android=16",
+        "# hfmodels typed-decisions device check  date=2026-10-05T02:24:49Z serial=<serial> device=SM-S942Q build=BP4A.251205.006.S942QOPS1AZH9 android=16",
         "# git=4706851 test=DebertaDecisionDeviceTest variant=s256_npu_wfp16 backend=npu thermal=Thermal Status: 0 battery_level= level: 80 battery_temp_x10C= temperature: 375 screen= mWakefulness=Dozing",
         "# gradle rc=0 end=2026-10-05T02:25:24Z thermal_end=Thermal Status: 1 battery_temp_end_x10C= temperature: 388",
         "resolve litert-community/Open-Decision-DeBERTa-v3-Large-LiteRT: commit=7a276235 via EXPLICIT_REVISION, descriptor=caller@explicit/hfmodels.json sha=b9226bd1",
@@ -481,7 +481,7 @@
         "latency_p50_ms = the parity step's forward_ms_median: one LiteRtDecisionModel.scores call per captured request (host float16 table lookup, input writes, CompiledModel run, output readback on the model thread), after one warm forward.",
         "output_match null: the gate compares with the publisher's outputs under its own criterion (argmax and max |dp| <= 0.01, in metrics) and keeps no raw per-element outputs. full_delegation from the delegate line the gate's logcat filter now keeps ('Replacing 1 out of 1 node(s) with delegate (DispatchDelegate)').",
         "conditions (the gate's header and footer): thermal status 0 -> 1, battery 37.5 -> 38.8 C, battery level 80 %, display mWakefulness=Dozing at the start.",
-        "source: hfmodels-android/litert/results/2026-10-05-1124-RFGL80R6A6H-litert2.2.0-decide-opendecision-cached-s256_npu_wfp16-npu.log (main 3e1fcd8)."
+        "source: hfmodels-android/litert/results/2026-10-05-1124-galaxy-s26-litert2.2.0-decide-opendecision-cached-s256_npu_wfp16-npu.log (main 3e1fcd8)."
       ],
       "failure_class": null,
       "full_delegation": true,
