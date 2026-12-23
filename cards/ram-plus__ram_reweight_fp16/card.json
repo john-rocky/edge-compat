@@ -10,7 +10,7 @@
   "conversion": {
     "command": "python build_head.py reweight",
     "quantization": "fp16",
-    "tool": "litert-torch (ramplus-work build scripts, litert_torch.convert; fp16 via ai_edge_quantizer float_casting)",
+    "tool": "litert-torch (litert_torch.convert; fp16 via ai_edge_quantizer float_casting)",
     "tool_version": "0.10.0 (editable dev checkout 115a136 + local patches)"
   },
   "cross_runtime": [],

@@ -23,7 +23,7 @@
       },
       "error": null,
       "evidence": [
-        "the LiteRT C API runner tools/r3_rt_runner.cc (private; binary sha256 7e7539e5…, built against the 2.3.0 libLiteRt.so); per call = input write + run + read back, the median of 20 rounds after 2 warm-up calls, profiler off; runs alternated with the CPU arm in one hold, each started clean",
+        "a LiteRT C API runner (binary sha256 7e7539e5…, built against the 2.3.0 libLiteRt.so); per call = input write + run + read back, the median of 20 rounds after 2 warm-up calls, profiler off; runs alternated with the CPU arm in one run, each started clean",
         "Status DONE, verdict PASS, per-call median 91.516 ms, signature=encode index=0 inputs=1 outputs=1 out0_elems=64512 compile_ms=423.5 fully_accelerated=true",
         "Status DONE, verdict PASS, per-call median 89.1785 ms, signature=encode index=0 inputs=1 outputs=1 out0_elems=64512 compile_ms=429.7 fully_accelerated=true",
         "Status DONE, verdict PASS, per-call median 89.923 ms, signature=encode index=0 inputs=1 outputs=1 out0_elems=64512 compile_ms=452.8 fully_accelerated=true",

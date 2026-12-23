@@ -25,7 +25,7 @@
       "ttft_ms": null,
       "peak_mem_mb": null,
       "context_length": null,
-      "signature": "CPU XNNPACK 4 threads; fp16 token table in the graph (input_ids); gate app com.mlboydaisuke.d1omni.gate (generic mode)",
+      "signature": "CPU XNNPACK 4 threads; fp16 token table in the graph (input_ids); test app",
       "metrics": {
         "fixtures": 140,
         "nonfinite_rows": 0,
@@ -55,11 +55,11 @@
         "threads": 4
       },
       "evidence": [
-        "gate app com.mlboydaisuke.d1omni.gate in generic mode (Kotlin CompiledModel, LiteRT 2.2.0), one cold process per run, the fixture rows pushed as raw tensors, the host token-table lookup (embeds form) done on the Mac before the push; measured interval = input writes + run + output read-back per row.",
+        "test app (Kotlin CompiledModel, LiteRT 2.2.0), one cold process per run, the fixture rows pushed as raw tensors, the host token-table lookup (embeds form) done on the Mac before the push; measured interval = input writes + run + output read-back per row.",
         "parity vs the publisher's fp32 stack (sentence-transformers 5.1.2 + transformers 4.57.6, CPU, SDPA math) on the 140 device rows of this window (20 edge512, 40 long256, 80 long512): cosine min 0.999974 (p01 0.999997, mean 0.999999), top-1 retrieval 70/70 on non-near-tie queries (0 near ties, reference top-2 gap <= 0.01), pair Spearman 0.999895 over 70 pairs, mask liveness moved, finite True; bar (cos >= 0.999 on every row, top-1 100 %, Spearman >= 0.999, live, finite): PASS.",
-        "output_match = the Mac CPU run of the same file on the same rows (ai-edge-litert 2.2.0 XNNPACK, the chain's mac-baseline step): max |out - mac| 0.00e+00, min cos 1.00000000 over 141 rows; rule max_abs <= 1e-4 and cos >= 0.9999 on the unit-norm 768-d vectors -> True. max_rel_diff is not computed by the chain (null).",
-        "latency_p50_ms = this check run's warm median over 136 rows (2044.82 ms; min 2015.09, max 2100.13; write + run + read-back per text, the gate app's own clock) on a working phone (thermal status before the run: Thermal Status: 1) — INFORMATIONAL: no rested timing run was run on this device for this form, and marks these numbers as check-run medians.",
-        "conditions: screen on (the gate activity over the keyguard), USB powered, one process per run; thermal status before the run: Thermal Status: 1; compile 1295 ms.",
+        "output_match = the Mac CPU run of the same file on the same rows (ai-edge-litert 2.2.0 XNNPACK): max |out - mac| 0.00e+00, min cos 1.00000000 over 141 rows; rule max_abs <= 1e-4 and cos >= 0.9999 on the unit-norm 768-d vectors -> True. max_rel_diff is not computed (null).",
+        "latency_p50_ms = this check run's warm median over 136 rows (2044.82 ms; min 2015.09, max 2100.13; write + run + read-back per text, the test app's own clock) on a working phone (thermal status before the run: Thermal Status: 1) — INFORMATIONAL: no rested timing run was run on this device for this form; these numbers are check-run medians.",
+        "conditions: screen on (the test activity over the keyguard), USB powered, one process per run; thermal status before the run: Thermal Status: 1; compile 1295 ms.",
         "10-18 10:34:15.044 19784 19817 I tflite  : Replacing 1687 out of 1690 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 2 partitions for subgraph 0 (main)."
       ],
       "env": {
@@ -69,7 +69,7 @@
         "runtime_version": "2.2.0",
         "vendor_sdk": null,
         "machine_label": "pixel-8a-vela-gate",
-        "os_build": "Android SDK 36 (Build.VERSION.SDK_INT read by the gate app; Build.MODEL Pixel 8a)"
+        "os_build": "Android SDK 36 (Build.VERSION.SDK_INT read by the test app; Build.MODEL Pixel 8a)"
       },
       "date": "2026-10-18",
       "provenance": "measured"

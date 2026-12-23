@@ -54,7 +54,7 @@ Model-level on-device results — measured behavior of this exact artifact on th
 - GPU sampler: every GPU run logs `TopK requires src tensor C dimension to be divisible by 4.` (vocabulary 100,278); the last two ids (<|endofprompt|>, <|pad|>) can never be sampled on the GPU (card L51).
 - Precision: the same weights with fp32 GPU activations declared took 41 % more time (13.60 vs 9.64 s) and gave the same eight check answers, so the file keeps the runtime's fp16 default (card L96).
 - Graph: the exporter's graph (no GPU composites): the GPU-composites rewrite that sped up two dense 8B files of the same converter refuses this graph (the attention-mask input also feeds the sliding-window mask); every layer keeps a full-length 4,096 cache, which equals the sliding window (card L25, L107).
-- Galaxy S26: the int8 file was not started on the phone's GPU (a sibling 8B-class int8 file restarted the phone during its GPU engine warm-up) and the CPU was not run (peak arithmetic above the phone's memory); Pixel 8a not run; not run on an NPU (card L100-L102).
+- Galaxy S26: the int8 file was not started on the phone's GPU (an 8B-class int8 file restarted the phone during its GPU engine warm-up) and the CPU was not run (estimated peak memory above the phone's memory); Pixel 8a not run; not run on an NPU (card L100-L102).
 - iOS not measured: the decoder graph is one 6.53 GiB TFLite section, over the ~2 GiB single-section limit (card L45).
 - Mac CPU: without --cache, `run` writes a compiled-weights cache next to the model on its first CPU run (6.90 GB for this file); the int8 file is the faster file on the Mac CPU (46.04 vs 51.97 s), the int4 file on the GPU (card L45, L79).
 

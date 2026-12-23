@@ -3,7 +3,7 @@
   "artifact_sha256": "71b68529124ef770a495554ea6928f42a66c8c0f2756df2452b15b22bdbc707d",
   "device": "pixel-11-pro",
   "model_id": "lfm3-omni-2b__lfm3-omni-2b_frame_embed_f32",
-  "notes": "speech/LFM3-Omni-2B_frame_embed_f32.tflite of litert-community/LFM3-Omni-2B-LiteRT (LiquidAI/LFM3-Omni-2B at revision ce2458cb, LFM Open License v1.0): speech output: a frame's 12 audio codes -> the LM's next input (the 12 codebook rows summed). Published as litert-community/LFM3-Omni-2B-LiteRT (upload commit 6450f061, main 7e4f3d23 at the anonymous Hub read 2026-11-01T04:39:11+09:00, each LFS oid and size = artifact_sha256 and the hold's model list). App rows: the photo voice chat sample (a litert-samples app; the builds of its tree, the APK in each signature) opens the bundle's sections and the speech graphs with LiteRT 2.3.0's Kotlin CompiledModel, not through LiteRT-LM; its engine also held the hold's other depth graphs open, and only the graphs named in a signature ran in those answers or readings; airplane mode, a heat gate before each answer or reading (the gate lines in the score files and run.log); the holds' logcat and delegate files hold the delegation lines, which these records do not parse; os_build = the Android version in the app's report (no build id).",
+  "notes": "speech/LFM3-Omni-2B_frame_embed_f32.tflite of litert-community/LFM3-Omni-2B-LiteRT (LiquidAI/LFM3-Omni-2B at revision ce2458cb, LFM Open License v1.0): speech output: a frame's 12 audio codes -> the LM's next input (the 12 codebook rows summed). Published as litert-community/LFM3-Omni-2B-LiteRT (upload commit 6450f061, main 7e4f3d23 at the anonymous Hub read 2026-11-01T04:39:11+09:00, each LFS oid and size = artifact_sha256 and the run's model list). App rows: the photo voice chat sample (a litert-samples app; the builds of its tree, the APK in each signature) opens the bundle's sections and the speech graphs with LiteRT 2.3.0's Kotlin CompiledModel, not through LiteRT-LM; its engine also held the run's other depth graphs open, and only the graphs named in a signature ran in those answers or readings; airplane mode, a heat gate before each answer or reading (the gate lines in the score files and run.log); the runs' logcat and delegate files hold the delegation lines, which these records do not parse; os_build = the Android version in the app's report (no build id).",
   "quantization": "float32",
   "results": [
     {
@@ -27,7 +27,7 @@
         "model files: = the Hub's LFS oids; the phone's sha256 read-back of each",
         "answer 1: gate m1_step PASS waited=0s thermal=0 batt=326",
         "answer 6: gate m6_step PASS waited=0s thermal=0 batt=354",
-        "speech_out_1s_ms = the generation loop's ms per second of speech (the app's report); the per-part figures are means over the answers' steps / frames / calls, so latency_p50_ms stays null; the other forms of the order ran depth graphs that are not published and have no record"
+        "speech_out_1s_ms = the generation loop's ms per second of speech (the app's report); the per-part figures are means over the answers' steps / frames / calls, so latency_p50_ms stays null"
       ],
       "failure_class": null,
       "full_delegation": null,

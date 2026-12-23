@@ -37,7 +37,7 @@
           "error": null,
           "evidence": [
             "binary: Google's prebuilt litert_lm_advanced_main + 6 .so (gs://litert/binaries/latest/android_arm64/litert_lm/, object dated 2026-09-18, 40,382,152 B, sha256 adac974b…)",
-            "r4 hold 2026-10-13 11:12:54-11:37:52 JST: [11:30:44] bundle on device: ea2c773ec678d44ffca43c0fca21a46622fd812fb9b53706f82d966d02e3c468 (1834436960 B, push 46.7 s) = Mac",
+            "2026-10-13 11:12:54-11:37:52 JST: [11:30:44] bundle on device: ea2c773ec678d44ffca43c0fca21a46622fd812fb9b53706f82d966d02e3c468 (1834436960 B, push 46.7 s) = Mac",
             "file pushed: G9v3-3B_int4_b_fp16decl.litertlm (sha256 = the Hub file)",
             "bench args: --backend=gpu --model_path=/data/local/tmp/aa5_g9v3/G9v3-3B_int4_b_fp16decl.litertlm --benchmark=true --benchmark_prefill_tokens=1024 --benchmark_decode_tokens=256 --max_num_tokens=2048 --num_iterations=3 --report_peak_memory_footprint=true --metric_proto_file_path=/data/local/tmp/aa5_g9v3/metrics.pb",
             "VERBOSE: Replacing 2323 out of 2323 node(s) with delegate (LITERT_CL) node, yielding 1 partitions for subgraph 0 (prefill_1024).",
@@ -215,7 +215,7 @@
           "error": null,
           "evidence": [
             "binary: Google's prebuilt litert_lm_advanced_main + 6 .so (gs://litert/binaries/latest/android_arm64/litert_lm/, object dated 2026-09-18, 40,382,152 B, sha256 adac974b…)",
-            "g2p hold 4 2026-10-18 10:03:35-10:20:58 JST: [10:12:13] bundle on device: ea2c773ec678d44ffca43c0fca21a46622fd812fb9b53706f82d966d02e3c468 (1834436960 B, push 0 s) = Mac",
+            "2026-10-18 10:03:35-10:20:58 JST: [10:12:13] bundle on device: ea2c773ec678d44ffca43c0fca21a46622fd812fb9b53706f82d966d02e3c468 (1834436960 B, push 0 s) = Mac",
             "file pushed: G9v3-3B_int4_ship.litertlm (sha256 = the Hub file's)",
             "bench args: --backend=cpu --model_path=/data/local/tmp/aa5_g9v3/G9v3-3B_int4_ship.litertlm --benchmark=true --benchmark_prefill_tokens=1024 --benchmark_decode_tokens=256 --max_num_tokens=2048 --num_iterations=3 --report_peak_memory_footprint=true --metric_proto_file_path=/data/local/tmp/aa5_g9v3/metrics.pb",
             "VERBOSE: Replacing 2109 out of 2323 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 309 partitions for subgraph 0 (prefill_1024).",
@@ -286,7 +286,7 @@
           "error": null,
           "evidence": [
             "binary: Google's prebuilt litert_lm_advanced_main + 6 .so (gs://litert/binaries/latest/android_arm64/litert_lm/, object dated 2026-09-18, 40,382,152 B, sha256 adac974b…)",
-            "r6 hold 2026-10-13 11:37:33-12:03:55 JST: [11:38:28] bundle on device: ea2c773ec678d44ffca43c0fca21a46622fd812fb9b53706f82d966d02e3c468 (1834436960 B, push 42.6 s) = Mac",
+            "2026-10-13 11:37:33-12:03:55 JST: [11:38:28] bundle on device: ea2c773ec678d44ffca43c0fca21a46622fd812fb9b53706f82d966d02e3c468 (1834436960 B, push 42.6 s) = Mac",
             "file pushed: G9v3-3B_int4_b_fp16decl.litertlm (sha256 = the Hub file)",
             "bench args: --backend=gpu --model_path=/data/local/tmp/aa5_g9v3/G9v3-3B_int4_b_fp16decl.litertlm --benchmark=true --benchmark_prefill_tokens=1024 --benchmark_decode_tokens=256 --max_num_tokens=2048 --num_iterations=3 --report_peak_memory_footprint=true --metric_proto_file_path=/data/local/tmp/aa5_g9v3/metrics.pb",
             "VERBOSE: Replacing 2323 out of 2323 node(s) with delegate (LITERT_CL) node, yielding 1 partitions for subgraph 0 (prefill_1024).",
@@ -351,11 +351,11 @@
   },
   "pitfalls": [
     "Calibrated int4: a data-free blockwise int4 export of this checkpoint scored 58 on GSM8K and its zero and subnormal block scales did not load on the CPU, so this file is GPTQ-calibrated; the calibration set is rebuilt by the script, not redistributed (alpaca's licence) (card L59, L115).",
-    "Graph form: this file keeps the plain graph; the GPU-composite rewrite applied to the int8 file on 2026-10-18 was measured on this file and not shipped: it ran the Mac GPU 21 % and the Galaxy S26 GPU 6.6 % faster but the Pixel 8a GPU 10 % slower, and with this file's fp16 activations it scored 79 on GSM8K against 81, 8 questions differing (card L37, L114).",
+    "Graph form: this file keeps the plain graph; with the GPU-composite rewrite the Mac GPU and the Galaxy S26 GPU were faster but the Pixel 8a GPU slower, and with this file's fp16 activations it scored lower on GSM8K (card L37, L114).",
     "GPU precision: this file declares fp16 GPU activations (GSM8K 81 with fp16, 78 with fp32) and runs fastest that way; the same weights declared fp32 took 5.29 s on the Mac GPU against 4.84 s and 25.09 s on the Galaxy S26 GPU against 16.41 s (card L37, L55-L56, L80, L98).",
     "Thinking on: in a three-turn conversation the third turn of this file returned no answer - its trace ran to the turn's 1536-token output limit without closing (the int8 file passed) (card L43).",
-    "Galaxy S26 (our own phone): before each run the phone rested until its clocks were at their top and the thermal status was 0 (up to 300 s); the clocks still lowered during every run (the GPU ceiling in 18 of 26 samples, the CPU clock in 45 of 47 for this file) (card L89, L98).",
-    "Pixel 8a CPU: the row is one run of a 2026-10-18 hold that ran both files (this file second; the CPU clock lowered in 88 of 93 samples); with the same rest before each run this phone's CPU results move by up to 9 % between holds (this file read 107.36 s for the workload in a hold nine hours earlier), and the 2026-10-13 card row (130.37 s) is not comparable (card L100, L109).",
+    "Galaxy S26: before each run the phone rested until its clocks were at their top and the thermal status was 0 (up to 300 s); the clocks still lowered during every run (the GPU ceiling in 18 of 26 samples, the CPU clock in 45 of 47 for this file) (card L89, L98).",
+    "Pixel 8a CPU: the row is one run of a 2026-10-18 series that ran both files (this file second; the CPU clock lowered in 88 of 93 samples); with the same rest before each run this phone's CPU results move by up to 9 % from one series to another (this file read 107.36 s for the workload in a series nine hours earlier), and the 2026-10-13 card row (130.37 s) is not comparable (card L100, L109).",
     "Thinking: off by default and switched on per request; with thinking on the trace goes to the bundle's thought channel (<think> … </think>); a request that does not set the thinking switch is treated as thinking off, where the vendor template leaves it to the model (card L21, L74).",
     "Template: built on LiteRT-LM's models/qwen3 template, reading message content as parts; renders the same text as AI9Stars's template for 10 of 11 kinds of conversation; stops ids 1 and 130073, start token <s> (card L74).",
     "Conversation preface with tools and no messages: LiteRT-LM renders the chat template with an empty message list, and the template reads messages[0] without checking that the list is non-empty, so the render fails with 'Failed to apply template: undefined value' when the preface is prefilled at creation (prefillPrefaceOnInit, default false; creating the conversation fails) and in the preface render (renderPrefaceIntoString and its C++ and C API forms); the same with extra context (such as enable_thinking) and no messages, and in the preface render with an empty preface (run in the runtime on one Qwen3 template; the other templates rendered with minijinja 2.14 and jinja2); read in the source of LiteRT-LM 0.17.0, 0.18.1 and main, measured with the 0.18.1 PyPI package through its C API on these files' template text; the default path, where the first message is rendered with the preface, is not affected (the 0.18.1 Python API and CLI expose neither the flag nor the preface render); a system message or any initial message in the conversation config avoids it (card L120).",

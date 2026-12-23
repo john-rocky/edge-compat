@@ -47,9 +47,8 @@ Model-level on-device results — measured behavior of this exact artifact on th
 
 ## Pitfalls
 
-- Re-upload: since 2026-10-16 the file carries the GPU-composite graph, the retrofit of the 2026-10-13 file with the same weights; against that file the Mac GPU takes 17 % less time for the 1024 / 256 workload and the Galaxy S26 GPU 13 % less (two holds on the own phone, both orders) with the first token about 1.2 s later (prefill 335.6 -> 235.6 tok/s, decode 15.7 -> 20.2); on the Pixel 8a GPU about the same (two same-hold pairs within 2 % on their mean) (card L36, L93).
-- Galaxy S26: the card's rows come from Google's Developer Device Platform (device m1q-36, one session per row, the litert CLI); the own Galaxy S26 (SM-S942Q) measured this file's GPU row within 3 % of them (two holds, both orders, the same binary) (card L84).
-- The bool-mask form of the retrofit ran the Mac GPU 3 % and the Galaxy S26 GPU 10 % faster still but cost the CPU 8 % (Mac) to 9-23 % (Galaxy S26) and 1.2 GB of RSS, so it was not shipped (card L109).
+- The file carries the GPU-composite graph; it makes the 1024 / 256 workload faster on the Mac GPU and on the Galaxy S26 GPU (decode faster, the first token later); on the Pixel 8a GPU it makes no difference (card L36, L93).
+- Galaxy S26: the card's rows were measured with the litert CLI; a Galaxy S26 (SM-S942Q) measured this file's GPU row within 3 % of them (two runs, both orders, the same binary) (card L84).
 - Tool calling: with a get_weather tool the file writes <tool_call>{...} </tool_call> as text, which the app has to parse (the bundle's generic model type has no tool-call parser); a tool result passed as a Python-API content part renders empty, passed as the tool message's text it was used (card L69, L71).
 - Template: IBM's chat_template.jinja byte for byte with its default system message (replaced when you pass one); no start token, the only stop token <|end_of_text|> (id 100257), no thinking declared (card L69).
 - Second turn of a conversation: from the second turn on, LiteRT-LM puts the previous answer's stop token into the KV cache with a zero embedding, because the files hold the embedding table in its own section and the decoder takes embeddings, so later answers can differ from the answer to the same messages in one prompt (read in the source of LiteRT-LM 0.16.0 to 0.18.1; measured with 0.18.1 on WeVisOne-VL-2B and Qwen2.5-Coder-1.5B-Instruct, not on these files); one question per conversation, or a new conversation that starts with the earlier messages and the new question, avoids it (card L116).
@@ -58,7 +57,7 @@ Model-level on-device results — measured behavior of this exact artifact on th
 - Cache: without --cache, `run` writes a compiled-weights cache next to the model (1.92 GB for this file); without --backend, `run` uses the CPU (card L67).
 - Speed: this file is the faster one on every GPU (Mac 3.04 vs 3.61 s, Galaxy S26 16.70 vs 21.83 s, Pixel 8a 47.92 s with no int8 GPU row) and the slower on every CPU; 41.7 % smaller than the int8 file; not measured on iOS, not run on the NPU (card L27-L36, L104).
 - Accuracy: GSM8K questions 0-99 (greedy, at most 1024 output tokens, litert-lm 0.18.0 Python API): this file 84 on the Mac GPU (the same 84 as the 2026-10-13 file; bf16 86); 8-question check 8/8 on CPU and GPU, bf16 8/8; IFEval-lite not run (card L40, L46-L55).
-- Pixel 8a GPU: no gain from the composite graph on the Mali GPU; this row (a different day and hold) reads 15 % slower than the 2026-10-13 file's (card L104).
+- Pixel 8a GPU: no gain from the composite graph on the Mali GPU; this row (a different day) reads 15 % slower than the 2026-10-13 file's (card L104).
 
 ---
 

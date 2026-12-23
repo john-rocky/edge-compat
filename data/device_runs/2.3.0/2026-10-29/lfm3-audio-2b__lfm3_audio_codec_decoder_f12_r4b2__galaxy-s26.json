@@ -3,7 +3,7 @@
   "artifact_sha256": "9dbbbcf870c1be4e166b77c1948ca4e34e8e069780236c15066f1d3c8ed52cbd",
   "device": "galaxy-s26",
   "model_id": "lfm3-audio-2b__lfm3_audio_codec_decoder_f12_r4b2",
-  "notes": "lfm3_audio_codec_decoder_f12_r4b2.tflite of litert-community/LFM3-Audio-2B-LiteRT (LiquidAI/LFM3-Audio-2B at revision 9d49701c, LFM Open License v1.0): speech output: the audio codec decoder, 12 frames (0.96 s) of codes to 24 kHz audio frames per call, its state carried between calls. Published as litert-community/LFM3-Audio-2B-LiteRT (upload commit 976325ac, main 32c07192; anonymous Hub read 2026-10-30T21:51:09+09:00, each LFS oid and size = artifact_sha256). App rows (Galaxy S26 <serial>, Android 16, holds s7a / s7b / s7c on 2026-10-29): the Android app reads the bundle and the graphs with LiteRT 2.3.0's Kotlin CompiledModel (the bundle's decoder, embedder and audio sections copied out once and checked by sha256), not through LiteRT-LM; the runs' logcat files hold the delegation lines, which these records do not parse. os_build: the app runs do not record it. The Mac timing rows and the Pixel 8a text decode on the card ran earlier builds with the same decoder bytes that were not published, so they have no record.",
+  "notes": "lfm3_audio_codec_decoder_f12_r4b2.tflite of litert-community/LFM3-Audio-2B-LiteRT (LiquidAI/LFM3-Audio-2B at revision 9d49701c, LFM Open License v1.0): speech output: the audio codec decoder, 12 frames (0.96 s) of codes to 24 kHz audio frames per call, its state carried between calls. Published as litert-community/LFM3-Audio-2B-LiteRT (upload commit 976325ac, main 32c07192; anonymous Hub read 2026-10-30T21:51:09+09:00, each LFS oid and size = artifact_sha256). App rows (Galaxy S26 <serial>, Android 16, on 2026-10-29): the Android app reads the bundle and the graphs with LiteRT 2.3.0's Kotlin CompiledModel (the bundle's decoder, embedder and audio sections copied out once and checked by sha256), not through LiteRT-LM; the runs' logcat files hold the delegation lines, which these records do not parse. os_build: the app runs do not record it.",
   "quantization": "float32",
   "results": [
     {
@@ -25,7 +25,7 @@
       "evidence": [
         "harness: runner 2cf45694ed3c3a6a… 3254040 B and libs: 12/12 OK; one process per run; one call = write the inputs + run + read the outputs back (latency_p50_ms = that median; run_ms = the run alone)",
         "Replacing [910, 916, 'TfLiteXNNPackDelegate', 4], ready 'clean; rested 23s since 12:16:19', memory 'VmHWM_max_kB 34436 VmSwap_max_kB 0 MemAvailable_min_kB 6919276 kgsl_page_alloc_max_B 188526592'",
-        "output_match = the part line R7: frames SNR min 110.2 dB >= 50 dB against the same graph on the Mac CPU"
+        "output_match = frames SNR min 110.2 dB >= 50 dB against the same graph on the Mac CPU"
       ],
       "failure_class": null,
       "full_delegation": false,
@@ -51,7 +51,7 @@
       "prefill_tokens_per_s": null,
       "provenance": "measured",
       "runs": true,
-      "signature": "C-API runner, CPU (XNNPACK, the runner's default threads), 15 timed calls after the parity pass (run r6b hold h2, run H2_cpu_c12)",
+      "signature": "C-API runner, CPU (XNNPACK, the runner's default threads), 15 timed calls after the parity pass (run H2_cpu_c12)",
       "total_ops": 916,
       "ttft_ms": null
     },
@@ -72,10 +72,10 @@
       },
       "error": null,
       "evidence": [
-        "harness: the app (app/kotlin_cpu_gpu) with APK sha256 f29353c33b3235e84612a6db6cae9ec40f056354b30bc4333bf8e66d6210a524 (LiteRT 2.3.0 from Maven: litert, litert-gpu, litert-npu-runtime-qualcomm + the QAIRT 2.50.0.260828 QNN libraries); the hold's inputs = the published digests",
-        "speech check (hold s7b run s7x = arm D with the sampler check): the 20 English sentences, seed 0, round-trip WER (Whisper base.en) mean 0.0124 against the HF float32 speech 0.0256, bar 0.0556 (the L-speech (iii) line, R14), 0 bad pairs, median length ratio 1.0",
-        "greedy check (identity of s7b run g7x): 3 / 3 sentences equal in frames, tokens and PCM bytes to r6a:s6b/g3nb (the app before the four host-side changes)",
-        "other arms in metrics (arm_<letter>_<hold>): b = the app before the four host-side changes, s = + state in place, c = + codec on its own thread, h = + fast sampler, p / l = arm D with fewer helper threads / 6 decoder threads, g = arm D with the decoder on the GPU (its own result in the bundle file); every arm read the same published files"
+        "harness: the app (app/kotlin_cpu_gpu) with APK sha256 f29353c33b3235e84612a6db6cae9ec40f056354b30bc4333bf8e66d6210a524 (LiteRT 2.3.0 from Maven: litert, litert-gpu, litert-npu-runtime-qualcomm + the QAIRT 2.50.0.260828 QNN libraries); the run's inputs = the published digests",
+        "speech check (a separate run): the 20 English sentences, seed 0, round-trip WER (Whisper base.en) mean 0.0124 against the HF float32 speech 0.0256, limit 0.0556, median length ratio 1.0",
+        "greedy check: 3 / 3 sentences equal in frames, tokens and PCM bytes to the app without the four host-side changes",
+        "other arms in metrics (arm_<letter>_<run>): b = the app without the four host-side changes, s = + state in place, c = + codec on its own thread, h = + fast sampler, p / l = the app with fewer helper threads / 6 decoder threads, g = the app with the decoder on the GPU (its own result in the bundle file); every arm read the same published files"
       ],
       "failure_class": null,
       "full_delegation": null,
@@ -119,7 +119,7 @@
       "prefill_tokens_per_s": null,
       "provenance": "measured",
       "runs": true,
-      "signature": "Android app (the Kotlin host loop, LiteRT 2.3.0 CompiledModel; APK sha256 f29353c33b32), speech out at the app's default (decoder CPU 4 threads with the state in place and the text head only before text slots, depth projection CPU, depth pass HTP AOT in burst mode, frame embed CPU, codec GPU fp32 on its own thread); one English sentence of about 10 s, warm-up 1 + 3 measured answers per run, hold s7a runs t7d1 / t7d2",
+      "signature": "Android app (the Kotlin host loop, LiteRT 2.3.0 CompiledModel; APK sha256 f29353c33b32), speech out at the app's default (decoder CPU 4 threads with the state in place and the text head only before text slots, depth projection CPU, depth pass HTP AOT in burst mode, frame embed CPU, codec GPU fp32 on its own thread); one English sentence of about 10 s, warm-up 1 + 3 measured answers per run, runs t7d1 / t7d2",
       "total_ops": null,
       "ttft_ms": null
     },
@@ -142,7 +142,7 @@
       "evidence": [
         "harness: runner 2cf45694ed3c3a6a… 3254040 B and libs: 12/12 OK; one process per run; one call = write the inputs + run + read the outputs back (latency_p50_ms = that median; run_ms = the run alone)",
         "Replacing [916, 916, 'LITERT_CL', 1], ready 'clean; rested 10s since 12:15:10', memory 'VmHWM_max_kB 91988 VmSwap_max_kB 0 MemAvailable_min_kB 6896236 kgsl_page_alloc_max_B 206397440'",
-        "output_match = the part line R7: frames SNR min 108.8 dB >= 50 dB against the same graph on the Mac CPU"
+        "output_match = frames SNR min 108.8 dB >= 50 dB against the same graph on the Mac CPU"
       ],
       "failure_class": null,
       "full_delegation": true,
@@ -168,7 +168,7 @@
       "prefill_tokens_per_s": null,
       "provenance": "measured",
       "runs": true,
-      "signature": "C-API runner, GPU accelerator at fp32 precision, 15 timed calls after the parity pass (run r6b hold h2, run H2_g32_c12)",
+      "signature": "C-API runner, GPU accelerator at fp32 precision, 15 timed calls after the parity pass (run H2_g32_c12)",
       "total_ops": 916,
       "ttft_ms": null
     }

@@ -78,7 +78,7 @@
           "prefill_tokens_per_s": null,
           "provenance": "measured",
           "runs": true,
-          "signature": "the line: 16 questions of the L2048 set against the source model's reference; the C-API runner build 7e7539e5 (LiteRT 2.3.0), CPU XNNPACK, 1 thread (this build passed the thread count under an option name LiteRT 2.3.0 does not read)",
+          "signature": "check: 16 questions of the L2048 set against the source model's reference; the C-API runner (LiteRT 2.3.0), CPU XNNPACK, 1 thread (this build passed the thread count under an option name LiteRT 2.3.0 does not read)",
           "total_ops": 2432,
           "ttft_ms": null
         },
@@ -143,7 +143,7 @@
           "prefill_tokens_per_s": null,
           "provenance": "measured",
           "runs": true,
-          "signature": "the line: 16 questions of the L2048 set against the source model's reference; the C-API runner build 7e7539e5 (LiteRT 2.3.0), GPU OpenCL, GpuOptions precision FP16_WITH_FP32_ACCUM",
+          "signature": "check: 16 questions of the L2048 set against the source model's reference; the C-API runner (LiteRT 2.3.0), GPU OpenCL, GpuOptions precision FP16_WITH_FP32_ACCUM",
           "total_ops": 2432,
           "ttft_ms": null
         },
@@ -208,7 +208,7 @@
           "prefill_tokens_per_s": null,
           "provenance": "measured",
           "runs": true,
-          "signature": "the line: 16 questions of the L2048 set against the source model's reference; the C-API runner build 7e7539e5 (LiteRT 2.3.0), GPU OpenCL, GpuOptions precision FP32",
+          "signature": "check: 16 questions of the L2048 set against the source model's reference; the C-API runner (LiteRT 2.3.0), GPU OpenCL, GpuOptions precision FP32",
           "total_ops": 2432,
           "ttft_ms": null
         },
@@ -269,7 +269,7 @@
           "prefill_tokens_per_s": null,
           "provenance": "measured",
           "runs": true,
-          "signature": "the line: 2409 questions (the requests that fit L2048) against the source model's reference; Python CompiledModel (ai-edge-litert 2.3.0), CPU XNNPACK, 4 threads",
+          "signature": "check: 2409 questions (the requests that fit L2048) against the source model's reference; Python CompiledModel (ai-edge-litert 2.3.0), CPU XNNPACK, 4 threads",
           "total_ops": null,
           "ttft_ms": null
         },
@@ -329,7 +329,7 @@
           "prefill_tokens_per_s": null,
           "provenance": "measured",
           "runs": true,
-          "signature": "the line: 2409 questions (the requests that fit L2048) against the source model's reference; Python CompiledModel (ai-edge-litert 2.3.0), GPU Metal, GpuOptions(enforce_f32=True)",
+          "signature": "check: 2409 questions (the requests that fit L2048) against the source model's reference; Python CompiledModel (ai-edge-litert 2.3.0), GPU Metal, GpuOptions(enforce_f32=True)",
           "total_ops": null,
           "ttft_ms": null
         },
@@ -396,7 +396,7 @@
           "prefill_tokens_per_s": null,
           "provenance": "measured",
           "runs": true,
-          "signature": "the line: 16 questions of the L2048 set against the source model's reference; the C-API runner build 7e7539e5 (LiteRT 2.3.0), CPU XNNPACK, 1 thread (this build passed the thread count under an option name LiteRT 2.3.0 does not read)",
+          "signature": "check: 16 questions of the L2048 set against the source model's reference; the C-API runner (LiteRT 2.3.0), CPU XNNPACK, 1 thread (this build passed the thread count under an option name LiteRT 2.3.0 does not read)",
           "total_ops": 2432,
           "ttft_ms": null
         },
@@ -461,7 +461,7 @@
           "prefill_tokens_per_s": null,
           "provenance": "measured",
           "runs": true,
-          "signature": "the line: 16 questions of the L2048 set against the source model's reference; the C-API runner build 7e7539e5 (LiteRT 2.3.0), GPU OpenCL, GpuOptions precision FP32",
+          "signature": "check: 16 questions of the L2048 set against the source model's reference; the C-API runner (LiteRT 2.3.0), GPU OpenCL, GpuOptions precision FP32",
           "total_ops": 2432,
           "ttft_ms": null
         },

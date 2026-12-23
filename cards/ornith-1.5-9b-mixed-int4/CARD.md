@@ -50,14 +50,14 @@ Model-level on-device results — measured behavior of this exact artifact on th
 - Thinking off, no switch: the template writes the empty think block that Ornith's template writes at enable_thinking=False into every assistant turn and the generation prompt; a switch template would drop the think blocks Ornith writes into past turns, so none is shipped (card L27, L77).
 - One stop token, <|im_end|> (248046): the repo has no generation config and its model config lists that one end token (card L77).
 - Tokenizer: the tokenizer section is the repo's tokenizer.json byte for byte (174 of 174 probes equal the tokenizers library on litert-lm 0.18.0 and 0.17.1) (card L105).
-- Galaxy S26 GPU: the engine of this file does not build on a phone of this memory class: on a Galaxy S26 unit of the Developer Device Platform its benchmark session ended during the engine build after the delegate had taken prefill_1024 / prefill_256 / prefill_64, with an allocator failure and the low-memory killer removing other apps, as the same-recipe Ornith-1.0-9B files did in four sessions; the CPU was not run (12.1 GB by the earlier CPU peak factor against 11.66 GB) (card L38, L98).
-- fp32 GPU activations are declared (the int8 sibling answered 0 of 8 with the runtime's fp16 default) (card L47).
+- Galaxy S26 GPU: the engine of this file does not build on a phone of this memory class: on a Galaxy S26 its benchmark run ended during the engine build after the delegate had taken prefill_1024 / prefill_256 / prefill_64, with an allocator failure and the low-memory killer removing other apps, as the same-recipe Ornith-1.0-9B files did; the CPU was not run (an estimated 12.1 GB against 11.66 GB) (card L38, L98).
+- fp32 GPU activations are declared (the int8 file answered 0 of 8 with the runtime's fp16 default) (card L47).
 - Tool calling: the model writes the call in Qwen3.5's XML form as text only when given Ornith's own tool block; the runtime does not parse or run it (LiteRT-LM issue 3927); a tool result sent back as a `tool` message was not used (card L79).
 - One Engine per conversation (LiteRT-LM issue 3165): no carry-over seen in the probe on this file, but the recurrent state is carried all the same (card L81).
 - Long outputs: 3 of 8 replies of a 512-token long-output check reached the cap (answers longer than 512 tokens, cut mid-sentence, none repeating); no reply looped (card L51).
-- Pixel 8a: not run (no Qwen3.5 Hub file built a GPU engine on this Mali phone under a memory guard). iOS not measured: one 5.64 GiB TFLite section, over the ~2 GiB single-section limit (card L43, L99).
+- Pixel 8a: not run. iOS not measured: the file is 5.64 GiB (card L43, L99).
 - Accuracy: GSM8K n=100 (thinking off, greedy, at most 2,048 output tokens, Mac GPU): bf16 94 / Mixed INT4 92, agreeing on 92 of 100 questions; the file is 34 % smaller than the int8 file (card L34, L57-L63).
-- Mac: the faster file on the GPU (7.28 vs 8.16 s, decode 45.6 vs 39.6 tok/s) and the slower on the CPU (blockwise prefill 68 tok/s against 234); without --cache, the first CPU `run` writes a 4.96 GB compiled-weights cache next to the model; a three-signature variant passed the Mac 8 questions but did not build on the Galaxy S26 either (card L38-L43, L75, L94).
+- Mac: the faster file on the GPU (7.28 vs 8.16 s, decode 45.6 vs 39.6 tok/s) and the slower on the CPU (blockwise prefill 68 tok/s against 234); without --cache, the first CPU `run` writes a 4.96 GB compiled-weights cache next to the model (card L38-L43, L75, L94).
 
 ---
 

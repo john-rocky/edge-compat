@@ -3,7 +3,7 @@
   "artifact_sha256": "d042be62b439630e55feed86bc9ae630db70674ba924d4752c4d5dfc3a44472d",
   "device": "galaxy-s26",
   "model_id": "lfm3-audio-2b__lfm3_audio_frame_embed_f32",
-  "notes": "lfm3_audio_frame_embed_f32.tflite of litert-community/LFM3-Audio-2B-LiteRT (LiquidAI/LFM3-Audio-2B at revision 9d49701c, LFM Open License v1.0): speech output: a frame's 12 codes -> the decoder's next input (the 12 codebook rows summed). Published as litert-community/LFM3-Audio-2B-LiteRT (upload commit 976325ac, main 32c07192; anonymous Hub read 2026-10-30T21:51:09+09:00, each LFS oid and size = artifact_sha256). App rows (Galaxy S26 <serial>, Android 16, holds s7a / s7b / s7c on 2026-10-29): the Android app reads the bundle and the graphs with LiteRT 2.3.0's Kotlin CompiledModel (the bundle's decoder, embedder and audio sections copied out once and checked by sha256), not through LiteRT-LM; the runs' logcat files hold the delegation lines, which these records do not parse. os_build: the app runs do not record it. The Mac timing rows and the Pixel 8a text decode on the card ran earlier builds with the same decoder bytes that were not published, so they have no record.",
+  "notes": "lfm3_audio_frame_embed_f32.tflite of litert-community/LFM3-Audio-2B-LiteRT (LiquidAI/LFM3-Audio-2B at revision 9d49701c, LFM Open License v1.0): speech output: a frame's 12 codes -> the decoder's next input (the 12 codebook rows summed). Published as litert-community/LFM3-Audio-2B-LiteRT (upload commit 976325ac, main 32c07192; anonymous Hub read 2026-10-30T21:51:09+09:00, each LFS oid and size = artifact_sha256). App rows (Galaxy S26 <serial>, Android 16, on 2026-10-29): the Android app reads the bundle and the graphs with LiteRT 2.3.0's Kotlin CompiledModel (the bundle's decoder, embedder and audio sections copied out once and checked by sha256), not through LiteRT-LM; the runs' logcat files hold the delegation lines, which these records do not parse. os_build: the app runs do not record it.",
   "quantization": "float32",
   "results": [
     {
@@ -23,10 +23,10 @@
       },
       "error": null,
       "evidence": [
-        "harness: the app (app/kotlin_cpu_gpu) with APK sha256 f29353c33b3235e84612a6db6cae9ec40f056354b30bc4333bf8e66d6210a524 (LiteRT 2.3.0 from Maven: litert, litert-gpu, litert-npu-runtime-qualcomm + the QAIRT 2.50.0.260828 QNN libraries); the hold's inputs = the published digests",
-        "speech check (hold s7b run s7x = arm D with the sampler check): the 20 English sentences, seed 0, round-trip WER (Whisper base.en) mean 0.0124 against the HF float32 speech 0.0256, bar 0.0556 (the L-speech (iii) line, R14), 0 bad pairs, median length ratio 1.0",
-        "greedy check (identity of s7b run g7x): 3 / 3 sentences equal in frames, tokens and PCM bytes to r6a:s6b/g3nb (the app before the four host-side changes)",
-        "other arms in metrics (arm_<letter>_<hold>): b = the app before the four host-side changes, s = + state in place, c = + codec on its own thread, h = + fast sampler, p / l = arm D with fewer helper threads / 6 decoder threads, g = arm D with the decoder on the GPU (its own result in the bundle file); every arm read the same published files"
+        "harness: the app (app/kotlin_cpu_gpu) with APK sha256 f29353c33b3235e84612a6db6cae9ec40f056354b30bc4333bf8e66d6210a524 (LiteRT 2.3.0 from Maven: litert, litert-gpu, litert-npu-runtime-qualcomm + the QAIRT 2.50.0.260828 QNN libraries); the run's inputs = the published digests",
+        "speech check (a separate run): the 20 English sentences, seed 0, round-trip WER (Whisper base.en) mean 0.0124 against the HF float32 speech 0.0256, limit 0.0556, median length ratio 1.0",
+        "greedy check: 3 / 3 sentences equal in frames, tokens and PCM bytes to the app without the four host-side changes",
+        "other arms in metrics (arm_<letter>_<run>): b = the app without the four host-side changes, s = + state in place, c = + codec on its own thread, h = + fast sampler, p / l = the app with fewer helper threads / 6 decoder threads, g = the app with the decoder on the GPU (its own result in the bundle file); every arm read the same published files"
       ],
       "failure_class": null,
       "full_delegation": null,
@@ -70,7 +70,7 @@
       "prefill_tokens_per_s": null,
       "provenance": "measured",
       "runs": true,
-      "signature": "Android app (the Kotlin host loop, LiteRT 2.3.0 CompiledModel; APK sha256 f29353c33b32), speech out at the app's default (decoder CPU 4 threads with the state in place and the text head only before text slots, depth projection CPU, depth pass HTP AOT in burst mode, frame embed CPU, codec GPU fp32 on its own thread); one English sentence of about 10 s, warm-up 1 + 3 measured answers per run, hold s7a runs t7d1 / t7d2",
+      "signature": "Android app (the Kotlin host loop, LiteRT 2.3.0 CompiledModel; APK sha256 f29353c33b32), speech out at the app's default (decoder CPU 4 threads with the state in place and the text head only before text slots, depth projection CPU, depth pass HTP AOT in burst mode, frame embed CPU, codec GPU fp32 on its own thread); one English sentence of about 10 s, warm-up 1 + 3 measured answers per run, runs t7d1 / t7d2",
       "total_ops": null,
       "ttft_ms": null
     },
@@ -93,7 +93,7 @@
       "evidence": [
         "harness: runner 2cf45694ed3c3a6a… 3254040 B and libs: 12/12 OK; one process per run; one call = write the inputs + run + read the outputs back (latency_p50_ms = that median; run_ms = the run alone)",
         "Replacing [2, 7, 'TfLiteXNNPackDelegate', 2], ready 'clean; rested 21s since 12:17:41', memory 'VmHWM_max_kB  VmSwap_max_kB  MemAvailable_min_kB 6868608 kgsl_page_alloc_max_B 188526592'",
-        "output_match = the part line R7: max |d| 0.0 <= 1e-5 against the same graph on the Mac CPU"
+        "output_match = max |d| 0.0 <= 1e-5 against the same graph on the Mac CPU"
       ],
       "failure_class": null,
       "full_delegation": false,
@@ -117,7 +117,7 @@
       "prefill_tokens_per_s": null,
       "provenance": "measured",
       "runs": true,
-      "signature": "C-API runner, CPU (XNNPACK, the runner's default threads), 30 timed calls after the parity pass (run r6b hold h2, run H2_cpu_frame)",
+      "signature": "C-API runner, CPU (XNNPACK, the runner's default threads), 30 timed calls after the parity pass (run H2_cpu_frame)",
       "total_ops": 7,
       "ttft_ms": null
     }

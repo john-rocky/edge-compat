@@ -3,7 +3,7 @@
   "artifact_sha256": "62dccd241bd5890db447e74abec836dbc25d5ca7aff54211f28f9f69666d293c",
   "device": "galaxy-s26",
   "model_id": "d1-2b__d1-2b_decide_l512_fp16fc",
-  "notes": "d1-2B (litert-community/d1-2B-LiteRT main df449772, created 2026-11-02; card license other (lfm1.0), base model LiquidAI/d1-2B; anonymous Hub API read 2026-11-03T02:46:35+0900): the `decide` graph, bucket `L512`, form `fp16fc` (the fp16-FC). Hub file `d1-2b_decide_L512_fp16fc.tflite` 2,938,800,160 B; artifact_sha256 = its LFS oid = the phone's read-back in each run's hold. Signature `decide`; its I/O as the app read it: inputs embeds float32 [1,512,2048], sees_q float32 [1,512,66], sees_k float32 [1,512,66] -> outputs hidden float32 [1,512,2048]. Measured on the Galaxy S26 (SM-S942Q) (device holds of runs r6): one result per run, and per timing set in a timing run. output_match is null on every result: the work compares each row with its own Mac Metal fp32 run of the same rows (metrics.vs_mac_metal_fp32_*: max |d| and the smallest cosine over the rows with the same input bytes), not with a CPU reference of the same bytes under the element rule.",
+  "notes": "d1-2B (litert-community/d1-2B-LiteRT main df449772, created 2026-11-02; card license other (lfm1.0), base model LiquidAI/d1-2B; anonymous Hub API read 2026-11-03T02:46:35+0900): the `decide` graph, bucket `L512`, form `fp16fc`. Hub file `d1-2b_decide_L512_fp16fc.tflite` 2,938,800,160 B; artifact_sha256 = its LFS oid = the phone's read-back in each run. Signature `decide`; its I/O as the app read it: inputs embeds float32 [1,512,2048], sees_q float32 [1,512,66], sees_k float32 [1,512,66] -> outputs hidden float32 [1,512,2048]. Measured on the Galaxy S26 (SM-S942Q): one result per run, and per timing set in a timing run. output_match is null on every result: each row is compared with its own Mac Metal fp32 run of the same rows (metrics.vs_mac_metal_fp32_*: max |d| and the smallest cosine over the rows with the same input bytes), not with a CPU reference of the same bytes under the element rule.",
   "quantization": null,
   "results": [
     {
@@ -23,7 +23,7 @@
       },
       "error": null,
       "evidence": [
-        "the gate app r10 (com.mlboydaisuke.d1omni.gate, Kotlin CompiledModel on LiteRT 2.2.0 from Maven; APK sha256 0b6d6f70ac0cf4c7…, the APK its run config installs), one app process per run; per call = write every input + CompiledModel.run() + read every output (the app's write_run_read_ms; the GPU's run() returns before the compute ends and the read waits for it)",
+        "the test app (com.mlboydaisuke.d1omni.gate, Kotlin CompiledModel on LiteRT 2.2.0 from Maven; APK sha256 0b6d6f70ac0cf4c7…, the APK its run config installs), one app process per run; per call = write every input + CompiledModel.run() + read every output (the app's write_run_read_ms; the GPU's run() returns before the compute ends and the read waits for it)",
         "file measured: d1-2b_decide_L512_fp16fc.tflite = litert-community/d1-2B-LiteRT `d1-2b_decide_L512_fp16fc.tflite` (2,938,800,160 B), LFS oid 62dccd241bd5890db447e74abec836dbc25d5ca7aff54211f28f9f69666d293c (Hub tree read 2026-11-03T02:46:35+0900); the phone's copy read back equal (MATCH)",
         "(app pid 27049): `11-02 09:22:02.021 27049 27072 I tflite  : Replacing 2123 out of 2123 node(s) with delegate (LITERT_CL) node, yielding 1 partitions for subgraph 0 (main).`",
         "Run s1t_tmL512 started 2026-11-02 09:22:01 JST, ready check `clean; rested 123s since 09:19:57`; build Android 16 BP4A.251205.006.S942QOPS1AZH9",
@@ -59,7 +59,7 @@
       "prefill_tokens_per_s": null,
       "provenance": "measured",
       "runs": true,
-      "signature": "GPU (ML Drift OpenCL) precision FP32, constant tensor sharing on; gate app r10; timing mode, set box (single, 1 row(s) per request); run r6 hold s6b run s1t_tmL512",
+      "signature": "GPU (ML Drift OpenCL) precision FP32, constant tensor sharing on; test app; timing mode, set box (single, 1 row(s) per request); run s1t_tmL512",
       "total_ops": 2123,
       "ttft_ms": null
     },
@@ -80,7 +80,7 @@
       },
       "error": null,
       "evidence": [
-        "the gate app r10 (com.mlboydaisuke.d1omni.gate, Kotlin CompiledModel on LiteRT 2.2.0 from Maven; APK sha256 0b6d6f70ac0cf4c7…, the APK its run config installs), one app process per run; per call = write every input + CompiledModel.run() + read every output (the app's write_run_read_ms; the GPU's run() returns before the compute ends and the read waits for it)",
+        "the test app (com.mlboydaisuke.d1omni.gate, Kotlin CompiledModel on LiteRT 2.2.0 from Maven; APK sha256 0b6d6f70ac0cf4c7…, the APK its run config installs), one app process per run; per call = write every input + CompiledModel.run() + read every output (the app's write_run_read_ms; the GPU's run() returns before the compute ends and the read waits for it)",
         "file measured: d1-2b_decide_L512_fp16fc.tflite = litert-community/d1-2B-LiteRT `d1-2b_decide_L512_fp16fc.tflite` (2,938,800,160 B), LFS oid 62dccd241bd5890db447e74abec836dbc25d5ca7aff54211f28f9f69666d293c (Hub tree read 2026-11-03T02:46:35+0900); the phone's copy read back equal (MATCH)",
         "(app pid 27049): `11-02 09:22:02.021 27049 27072 I tflite  : Replacing 2123 out of 2123 node(s) with delegate (LITERT_CL) node, yielding 1 partitions for subgraph 0 (main).`",
         "Run s1t_tmL512 started 2026-11-02 09:22:01 JST, ready check `clean; rested 123s since 09:19:57`; build Android 16 BP4A.251205.006.S942QOPS1AZH9",
@@ -116,7 +116,7 @@
       "prefill_tokens_per_s": null,
       "provenance": "measured",
       "runs": true,
-      "signature": "GPU (ML Drift OpenCL) precision FP32, constant tensor sharing on; gate app r10; timing mode, set boxes (single, 1 row(s) per request); run r6 hold s6b run s1t_tmL512",
+      "signature": "GPU (ML Drift OpenCL) precision FP32, constant tensor sharing on; test app; timing mode, set boxes (single, 1 row(s) per request); run s1t_tmL512",
       "total_ops": 2123,
       "ttft_ms": null
     }

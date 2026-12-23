@@ -19,9 +19,9 @@ task: image-text-to-text
 
 | | |
 |---|---|
-| **Tool** | litert-torch (LiteRT-LM fast_vlm bundle: VISION_ENCODER + VISION_ADAPTER + single-token EMBEDDER + PREFILL_DECODE with embeddings input) (HF card Conversion notes) TODO (the HF card names the converter but not its version; no export log in the sources) |
-| **Command** | `TODO (the HF card states the bundle layout and rewrites, not the invocation)` |
-| **Quantization** | TODO — the HF card states no quantization recipe for this bundle; sections: VISION_ENCODER [1,448,448,3]->[1,256,4096], VISION_ADAPTER [1,256,4096]->[1,256,1536], externalized embedder, PREFILL_DECODE (HF card Conversion notes) |
+| **Tool** | litert-torch (LiteRT-LM fast_vlm bundle: VISION_ENCODER + VISION_ADAPTER + single-token EMBEDDER + PREFILL_DECODE with embeddings input) (HF card Conversion notes) not recorded |
+| **Command** | `not recorded` |
+| **Quantization** | not recorded; sections: VISION_ENCODER [1,448,448,3]->[1,256,4096], VISION_ADAPTER [1,256,4096]->[1,256,1536], externalized embedder, PREFILL_DECODE (HF card Conversion notes) |
 
 ## Artifacts
 

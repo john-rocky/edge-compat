@@ -30,9 +30,6 @@ guess. To verify an install, run the shipped example after `uv sync` in a clone:
 `uv run edge-lint data/examples/model_mixed_example.tflite --matrix data/examples/matrix_example.json`
 (exit 0, "40.0% of 5 ops delegated · 3 blocking ops").
 
-**Public mirror.** The public repository is a scrubbed export of the project's private lab
-repository, produced by `tools/export_public.sh`; `EXPORT.md` in the mirror names the source
-commit.
 Site: https://john-rocky.github.io/edge-compat/ — `llms.txt` at the site root.
 
 Developer tooling built around one shared data asset: a **delegate compatibility matrix**
@@ -51,7 +48,7 @@ mirrored in `site/src/shared/branding.ts`, rendered on every public surface and 
 
 ## Not to be confused with
 
-Release-day bundle checks (`compat_check.py`, `quant_scan.py`, kept outside this repo) check a **different axis**:
+Release-day bundle checks check a **different axis**:
 release-day *runtime-version × shipped-artifact loadability*. This repo's matrix is
 **op-level delegate support** per (backend × LiteRT version). The two are complementary
 and stay separate.

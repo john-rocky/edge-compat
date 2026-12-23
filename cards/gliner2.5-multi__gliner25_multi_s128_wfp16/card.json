@@ -111,7 +111,7 @@
           },
           "error": null,
           "evidence": [
-            "Debug gate app com.gliner25multi.gate (android/gate/, Kotlin CompiledModel 2.2.0, Environment.create(context, BuiltinNpuAcceleratorProvider(Qualcomm)) with the Qualcomm dispatch/compiler libraries in jniLibs), one process per (graph, accelerator), inputs pushed as raw float32 files built on the Mac from the float16 host table (rows upcast to float32); timed interval = the five input writes + run + packed-output readback per input, 2 warm-ups + 5 timed repetitions, median per input.",
+            "Debug test app (Kotlin CompiledModel 2.2.0, Environment.create(context, BuiltinNpuAcceleratorProvider(Qualcomm)) with the Qualcomm dispatch/compiler libraries in jniLibs), one process per (graph, accelerator), inputs pushed as raw float32 files built on the Mac from the float16 host table (rows upcast to float32); timed interval = the five input writes + run + packed-output readback per input, 2 warm-ups + 5 timed repetitions, median per input.",
             "conditions: job start thermal status 0, battery 37.6 C; job end status 1, battery 38.8 C; first timed input at status 0, 37.6 C; screen on (FLAG_KEEP_SCREEN_ON, setShowWhenLocked), USB powered, gate activity top-resumed (warm).",
             "parity vs the official gliner2 2.0.0 fp32 CPU implementation (whitespace splitter for English / char splitter for Japanese, threshold 0.5): identical span sets on 70/70 inputs, span micro-F1 1.000, max |dconfidence| 0.001377, non-finite inputs 0.",
             "output_match = shared element rule |out - ref| <= max(1e-5, 1e-3 * |ref|) over the packed output (5467700 elements over 70 inputs) against the Mac ai-edge-litert 2.1.6 CPU run of the same graph bytes on the same float16-table inputs (recomputed by scripts/litert_compat_records.py 2026-10-02): 1572 violating elements, max |d| 0.0002432, max |d|/|ref| 2.098.",
@@ -156,7 +156,7 @@
           "prefill_tokens_per_s": null,
           "provenance": "measured",
           "runs": true,
-          "signature": "CpuOptions numThreads=4 (XNNPACK); debug gate app com.gliner25multi.gate",
+          "signature": "CpuOptions numThreads=4 (XNNPACK); debug test app",
           "total_ops": 1148,
           "ttft_ms": null
         },
@@ -181,7 +181,7 @@
           },
           "error": null,
           "evidence": [
-            "Debug gate app com.gliner25multi.gate (android/gate/, Kotlin CompiledModel 2.2.0, Environment.create(context, BuiltinNpuAcceleratorProvider(Qualcomm)) with the Qualcomm dispatch/compiler libraries in jniLibs), one process per (graph, accelerator), inputs pushed as raw float32 files built on the Mac from the float16 host table (rows upcast to float32); timed interval = the five input writes + run + packed-output readback per input, 2 warm-ups + 5 timed repetitions, median per input.",
+            "Debug test app (Kotlin CompiledModel 2.2.0, Environment.create(context, BuiltinNpuAcceleratorProvider(Qualcomm)) with the Qualcomm dispatch/compiler libraries in jniLibs), one process per (graph, accelerator), inputs pushed as raw float32 files built on the Mac from the float16 host table (rows upcast to float32); timed interval = the five input writes + run + packed-output readback per input, 2 warm-ups + 5 timed repetitions, median per input.",
             "conditions: job start thermal status 0, battery 36.6 C; job end status 0, battery 36.6 C; first timed input at status 0, 36.6 C; screen on (FLAG_KEEP_SCREEN_ON, setShowWhenLocked), USB powered, gate activity top-resumed (foreground).",
             "parity vs the official gliner2 2.0.0 fp32 CPU implementation (whitespace splitter for English / char splitter for Japanese, threshold 0.5): identical span sets on 69/70 inputs, span micro-F1 0.998, max |dconfidence| 0.03256, non-finite inputs 0.",
             "output_match = shared element rule |out - ref| <= max(1e-5, 1e-3 * |ref|) over the packed output (5467700 elements over 70 inputs) against the Mac ai-edge-litert 2.1.6 CPU run of the same graph bytes on the same float16-table inputs (recomputed by scripts/litert_compat_records.py 2026-10-02): 2682186 violating elements, max |d| 2.281, max |d|/|ref| 2.031e+04.",
@@ -225,7 +225,7 @@
           "prefill_tokens_per_s": null,
           "provenance": "measured",
           "runs": true,
-          "signature": "GpuOptions precision=DEFAULT (fp16 compute) — diagnostic probe, not a shipping setting; debug gate app com.gliner25multi.gate",
+          "signature": "GpuOptions precision=DEFAULT (fp16 compute) — diagnostic probe, not a shipping setting; debug test app",
           "total_ops": 1148,
           "ttft_ms": null
         },
@@ -250,7 +250,7 @@
           },
           "error": null,
           "evidence": [
-            "Debug gate app com.gliner25multi.gate (android/gate/, Kotlin CompiledModel 2.2.0, Environment.create(context, BuiltinNpuAcceleratorProvider(Qualcomm)) with the Qualcomm dispatch/compiler libraries in jniLibs), one process per (graph, accelerator), inputs pushed as raw float32 files built on the Mac from the float16 host table (rows upcast to float32); timed interval = the five input writes + run + packed-output readback per input, 2 warm-ups + 5 timed repetitions, median per input.",
+            "Debug test app (Kotlin CompiledModel 2.2.0, Environment.create(context, BuiltinNpuAcceleratorProvider(Qualcomm)) with the Qualcomm dispatch/compiler libraries in jniLibs), one process per (graph, accelerator), inputs pushed as raw float32 files built on the Mac from the float16 host table (rows upcast to float32); timed interval = the five input writes + run + packed-output readback per input, 2 warm-ups + 5 timed repetitions, median per input.",
             "conditions: job start thermal status 0, battery 34.1 C; job end status 0, battery 34.1 C; first timed input at status 0, 34.1 C; screen on (FLAG_KEEP_SCREEN_ON, setShowWhenLocked), USB powered, gate activity top-resumed (foreground).",
             "parity vs the official gliner2 2.0.0 fp32 CPU implementation (whitespace splitter for English / char splitter for Japanese, threshold 0.5): identical span sets on 70/70 inputs, span micro-F1 1.000, max |dconfidence| 0.001369, non-finite inputs 0.",
             "output_match = shared element rule |out - ref| <= max(1e-5, 1e-3 * |ref|) over the packed output (5467700 elements over 70 inputs) against the Mac ai-edge-litert 2.1.6 CPU run of the same graph bytes on the same float16-table inputs (recomputed by scripts/litert_compat_records.py 2026-10-02): 2152 violating elements, max |d| 0.0001841, max |d|/|ref| 3.052.",
@@ -294,7 +294,7 @@
           "prefill_tokens_per_s": null,
           "provenance": "measured",
           "runs": true,
-          "signature": "GpuOptions precision=FP32; debug gate app com.gliner25multi.gate",
+          "signature": "GpuOptions precision=FP32; debug test app",
           "total_ops": 1148,
           "ttft_ms": null
         },
@@ -319,11 +319,11 @@
           },
           "error": null,
           "evidence": [
-            "Debug gate app com.gliner25multi.gate (android/gate/, Kotlin CompiledModel 2.2.0, Environment.create(context, BuiltinNpuAcceleratorProvider(Qualcomm)) with the Qualcomm dispatch/compiler libraries in jniLibs), one process per (graph, accelerator), inputs pushed as raw float32 files built on the Mac from the float16 host table (rows upcast to float32); timed interval = the five input writes + run + packed-output readback per input, 2 warm-ups + 5 timed repetitions, median per input.",
+            "Debug test app (Kotlin CompiledModel 2.2.0, Environment.create(context, BuiltinNpuAcceleratorProvider(Qualcomm)) with the Qualcomm dispatch/compiler libraries in jniLibs), one process per (graph, accelerator), inputs pushed as raw float32 files built on the Mac from the float16 host table (rows upcast to float32); timed interval = the five input writes + run + packed-output readback per input, 2 warm-ups + 5 timed repetitions, median per input.",
             "conditions: job start thermal status 0, battery 36 C; job end status 0, battery 36 C; first timed input at status 0, 36 C; screen on (FLAG_KEEP_SCREEN_ON, setShowWhenLocked), USB powered, gate activity top-resumed (foreground).",
             "parity vs the official gliner2 2.0.0 fp32 CPU implementation (whitespace splitter for English / char splitter for Japanese, threshold 0.5): identical span sets on 69/70 inputs, span micro-F1 0.998, max |dconfidence| 0.04781, non-finite inputs 0.",
             "output_match = shared element rule |out - ref| <= max(1e-5, 1e-3 * |ref|) over the packed output (5467700 elements over 70 inputs) against the Mac ai-edge-litert 2.1.6 CPU run of the same graph bytes on the same float16-table inputs (recomputed by scripts/litert_compat_records.py 2026-10-02): 2655666 violating elements, max |d| 1.06, max |d|/|ref| 1.936e+04.",
-            "The whole graph ran as one DispatchDelegate node ('Replacing 1 out of 1 node(s) with delegate (DispatchDelegate)' after 'Partitioned subgraph<0>, selected N ops, from a total of N ops'); load_compile_ms is the on-device JIT compile. Every span-set difference is a 0.5-threshold near-tie: official confidences 0.502 (fixture 71 product) and 0.503 (fixture 46 location) dropped, one extra span at NPU confidence 0.519 (fixture 72 location); the work reports the NPU on the card but does not call it a validated path.",
+            "The whole graph ran as one DispatchDelegate node ('Replacing 1 out of 1 node(s) with delegate (DispatchDelegate)' after 'Partitioned subgraph<0>, selected N ops, from a total of N ops'); load_compile_ms is the on-device JIT compile. Every span-set difference is a 0.5-threshold near-tie: official confidences 0.502 (fixture 71 product) and 0.503 (fixture 46 location) dropped, one extra span at NPU confidence 0.519 (fixture 72 location); the NPU is reported on the card but not called a validated path.",
             "10-02 12:47:28.583 20944 20971 I litert  : [npu_registry.cc:30] NPU accelerator registered.",
             "10-02 12:47:28.851 20944 20971 I litert  : [compiler_plugin.cc:741] Partitioned subgraph<0>, selected 1148 ops, from a total of 1148 ops. resulted in 1 partitions.",
             "10-02 12:47:33.943 20944 20971 I tflite  : Replacing 1 out of 1 node(s) with delegate (DispatchDelegate) node, yielding 1 partitions for subgraph 0 (main)."
@@ -364,7 +364,7 @@
           "prefill_tokens_per_s": null,
           "provenance": "measured",
           "runs": true,
-          "signature": "QualcommOptions htpPerformanceMode=BURST, JIT (first compile, cache dir of a fresh app process); debug gate app com.gliner25multi.gate",
+          "signature": "QualcommOptions htpPerformanceMode=BURST, JIT (first compile, cache dir of a fresh app process); debug test app",
           "total_ops": 1148,
           "ttft_ms": null
         },

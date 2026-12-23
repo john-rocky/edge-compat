@@ -3,7 +3,7 @@
   "artifact_sha256": "6b071a7b40c367134578229d5cad9c8a3f9d85578cf80612ff437cc35aad3181",
   "device": "pixel-11-pro",
   "model_id": "minicpm-ocr-decision-2b__multi_tower_n4096_fp16fc",
-  "notes": "MiniCPM-OCR-Decision-2B (litert-community/MiniCPM-OCR-Decision-2B-LiteRT main 7f589bb7, created 2026-11-06; card license apache-2.0, base model openbmb/MiniCPM-OCR-Jev; anonymous Hub API read 2026-11-07 12:54:30 JST): the multi-signature `tower` graph, buckets up to `N4096`, form `fp16fc`. Hub file `multi_tower_N4096_fp16fc.tflite` 660,721,136 B at Hub commit(s) be1043e2, 4105cd32, 672db2e3, 7f589bb7; artifact_sha256 = its LFS oid = the phone's read-back in each run's hold. One file with 6 signatures (tower_N1024, tower_N1600, tower_N2304, tower_N400, tower_N4096_qb1024, tower_N576: the subgraph names of the delegate lines); each result names the signature it ran. tower_N1024: inputs patches float32 [1,1024,1536], valid float32 [1,1024], pos float32 [1,1024,1024], cos float32 [1,1024,64], sin float32 [1,1024,64] -> outputs rows float32 [1,256,2048]. tower_N1600: inputs patches float32 [1,1600,1536], valid float32 [1,1600], pos float32 [1,1600,1024], cos float32 [1,1600,64], sin float32 [1,1600,64] -> outputs rows float32 [1,400,2048]. tower_N2304: inputs patches float32 [1,2304,1536], valid float32 [1,2304], pos float32 [1,2304,1024], cos float32 [1,2304,64], sin float32 [1,2304,64] -> outputs rows float32 [1,576,2048]. tower_N400: inputs patches float32 [1,400,1536], valid float32 [1,400], pos float32 [1,400,1024], cos float32 [1,400,64], sin float32 [1,400,64] -> outputs rows float32 [1,100,2048]. tower_N4096_qb1024: inputs patches float32 [1,4096,1536], valid float32 [1,4096], pos float32 [1,4096,1024], cos float32 [1,4096,64], sin float32 [1,4096,64] -> outputs rows float32 [1,1024,2048]. tower_N576: inputs patches float32 [1,576,1536], valid float32 [1,576], pos float32 [1,576,1024], cos float32 [1,576,64], sin float32 [1,576,64] -> outputs rows float32 [1,144,2048]. Measured on the Pixel 11 Pro (device holds of runs r3): one result per run, and per timing set in a timing run. output_match is null on every result: the work compares each row with its own Mac Metal fp32 run of the same rows (metrics.vs_mac_metal_fp32_*: max |d| and the smallest cosine over the rows with the same input bytes), not with a CPU reference of the same bytes under the element rule.",
+  "notes": "MiniCPM-OCR-Decision-2B (litert-community/MiniCPM-OCR-Decision-2B-LiteRT main 7f589bb7, created 2026-11-06; card license apache-2.0, base model openbmb/MiniCPM-OCR-Jev; anonymous Hub API read 2026-11-07 12:54:30 JST): the multi-signature `tower` graph, buckets up to `N4096`, form `fp16fc`. Hub file `multi_tower_N4096_fp16fc.tflite` 660,721,136 B at Hub commit(s) be1043e2, 4105cd32, 672db2e3, 7f589bb7; artifact_sha256 = its LFS oid = the phone's read-back in each run. One file with 6 signatures (tower_N1024, tower_N1600, tower_N2304, tower_N400, tower_N4096_qb1024, tower_N576: the subgraph names of the delegate lines); each result names the signature it ran. tower_N1024: inputs patches float32 [1,1024,1536], valid float32 [1,1024], pos float32 [1,1024,1024], cos float32 [1,1024,64], sin float32 [1,1024,64] -> outputs rows float32 [1,256,2048]. tower_N1600: inputs patches float32 [1,1600,1536], valid float32 [1,1600], pos float32 [1,1600,1024], cos float32 [1,1600,64], sin float32 [1,1600,64] -> outputs rows float32 [1,400,2048]. tower_N2304: inputs patches float32 [1,2304,1536], valid float32 [1,2304], pos float32 [1,2304,1024], cos float32 [1,2304,64], sin float32 [1,2304,64] -> outputs rows float32 [1,576,2048]. tower_N400: inputs patches float32 [1,400,1536], valid float32 [1,400], pos float32 [1,400,1024], cos float32 [1,400,64], sin float32 [1,400,64] -> outputs rows float32 [1,100,2048]. tower_N4096_qb1024: inputs patches float32 [1,4096,1536], valid float32 [1,4096], pos float32 [1,4096,1024], cos float32 [1,4096,64], sin float32 [1,4096,64] -> outputs rows float32 [1,1024,2048]. tower_N576: inputs patches float32 [1,576,1536], valid float32 [1,576], pos float32 [1,576,1024], cos float32 [1,576,64], sin float32 [1,576,64] -> outputs rows float32 [1,144,2048]. Measured on the Pixel 11 Pro: one result per run, and per timing set in a timing run. output_match is null on every result: each row is compared with its own Mac Metal fp32 run of the same rows (metrics.vs_mac_metal_fp32_*: max |d| and the smallest cosine over the rows with the same input bytes), not with a CPU reference of the same bytes under the element rule.",
   "quantization": null,
   "results": [
     {
@@ -23,7 +23,7 @@
       },
       "error": null,
       "evidence": [
-        "the d1 gate app (com.mlboydaisuke.d1omni.gate, Kotlin CompiledModel on LiteRT 2.2.0 from Maven; APK sha256 0b6d6f70ac0cf4c7…, the APK the run config installs), one app process per run; per call = write every input + CompiledModel.run() + read every output (the app's write_run_read_ms; the GPU's run() returns before the compute ends and the read waits for it)",
+        "the d1 test app (com.mlboydaisuke.d1omni.gate, Kotlin CompiledModel on LiteRT 2.2.0 from Maven; APK sha256 0b6d6f70ac0cf4c7…, the APK the run config installs), one app process per run; per call = write every input + CompiledModel.run() + read every output (the app's write_run_read_ms; the GPU's run() returns before the compute ends and the read waits for it)",
         "file measured: multi_tower_phone_fp16fc.tflite = litert-community/MiniCPM-OCR-Decision-2B-LiteRT `multi_tower_N4096_fp16fc.tflite` (660,721,136 B) at Hub commit(s) be1043e2, 4105cd32, 672db2e3, 7f589bb7, LFS oid 6b071a7b40c367134578229d5cad9c8a3f9d85578cf80612ff437cc35aad3181 (Hub tree read 2026-11-07 12:54:30 JST); the phone's copy read back equal (MATCH)",
         "(app pid 1796): `11-05 21:24:13.298  1796  1926 I tflite  : Replacing 1732 out of 1732 node(s) with delegate (LITERT_CL) node, yielding 1 partitions for subgraph 0 (tower_N400).` / `11-05 21:24:31.516  1796  1926 I tflite  : Replacing 1732 out of 1732 node(s) with delegate (LITERT_CL) node, yielding 1 partitions for subgraph 1 (tower_N576).` / `11-05 21:24:32.270  1796  1926 I tflite  : Replacing 1732 out of 1732 node(s) with delegate (LITERT_CL) node, yielding 1 partitions for subgraph 2 (tower_N1024).` / `11-05 21:24:33.087  1796  1926 I tflite  : Replacing 1732 out of 1732 node(s) with delegate (LITERT_CL) node, yielding 1 partitions for subgraph 3 (tower_N1600).` / `11-05 21:24:33.962  1796  1926 I tflite  : Replacing 1732 out of 1732 node(s) with delegate (LITERT_CL) node, yielding 1 partitions for subgraph 4 (tower_N2304).` / `11-05 21:24:34.922  1796  1926 I tflite  : Replacing 2356 out of 2356 node(s) with delegate (LITERT_CL) node, yielding 1 partitions for subgraph 5 (tower_N4096_qb1024).`",
         "Run m32_touchT started 2026-11-05 21:24:10 JST, ready check `check run, not waited for clean (thermal 2, cap thermal-uclamp-2=20 thermal-uclamp-6=20 thermal-uclamp-0=20 , gpu_cooling 583000 (budget 4031000 of 4614000)); rested 12s since 21:23:57`; build Android 17 CD1A.260905.001.B1 (`ro.build.fingerprint = google/grizzly/grizzly:17/CD1A.260905.001.B1/16238327:user/release-keys`)",
@@ -73,7 +73,7 @@
       "prefill_tokens_per_s": null,
       "provenance": "measured",
       "runs": true,
-      "signature": "GPU (ML Drift OpenCL) precision FP32, constant tensor sharing on; gate app r10; gate mode, 1 row(s) of twN400.json on signature tower_N400; run r3 hold p3 run m32_touchT",
+      "signature": "GPU (ML Drift OpenCL) precision FP32, constant tensor sharing on; test app; gate mode, 1 row(s) of twN400.json on signature tower_N400; run m32_touchT",
       "total_ops": 1732,
       "ttft_ms": null
     },
@@ -94,7 +94,7 @@
       },
       "error": null,
       "evidence": [
-        "the d1 gate app (com.mlboydaisuke.d1omni.gate, Kotlin CompiledModel on LiteRT 2.2.0 from Maven; APK sha256 0b6d6f70ac0cf4c7…, the APK the run config installs), one app process per run; per call = write every input + CompiledModel.run() + read every output (the app's write_run_read_ms; the GPU's run() returns before the compute ends and the read waits for it)",
+        "the d1 test app (com.mlboydaisuke.d1omni.gate, Kotlin CompiledModel on LiteRT 2.2.0 from Maven; APK sha256 0b6d6f70ac0cf4c7…, the APK the run config installs), one app process per run; per call = write every input + CompiledModel.run() + read every output (the app's write_run_read_ms; the GPU's run() returns before the compute ends and the read waits for it)",
         "file measured: multi_tower_phone_fp16fc.tflite = litert-community/MiniCPM-OCR-Decision-2B-LiteRT `multi_tower_N4096_fp16fc.tflite` (660,721,136 B) at Hub commit(s) be1043e2, 4105cd32, 672db2e3, 7f589bb7, LFS oid 6b071a7b40c367134578229d5cad9c8a3f9d85578cf80612ff437cc35aad3181 (Hub tree read 2026-11-07 12:54:30 JST); the phone's copy read back equal (MATCH)",
         "(app pid 27473): `11-05 21:16:54.457 27473 27498 I tflite  : Replacing 1732 out of 1732 node(s) with delegate (LITERT_CL) node, yielding 1 partitions for subgraph 0 (tower_N400).` / `11-05 21:17:12.833 27473 27498 I tflite  : Replacing 1732 out of 1732 node(s) with delegate (LITERT_CL) node, yielding 1 partitions for subgraph 1 (tower_N576).` / `11-05 21:17:13.600 27473 27498 I tflite  : Replacing 1732 out of 1732 node(s) with delegate (LITERT_CL) node, yielding 1 partitions for subgraph 2 (tower_N1024).` / `11-05 21:17:14.355 27473 27498 I tflite  : Replacing 1732 out of 1732 node(s) with delegate (LITERT_CL) node, yielding 1 partitions for subgraph 3 (tower_N1600).` / `11-05 21:17:15.132 27473 27498 I tflite  : Replacing 1732 out of 1732 node(s) with delegate (LITERT_CL) node, yielding 1 partitions for subgraph 4 (tower_N2304).` / `11-05 21:17:16.001 27473 27498 I tflite  : Replacing 2356 out of 2356 node(s) with delegate (LITERT_CL) node, yielding 1 partitions for subgraph 5 (tower_N4096_qb1024).`",
         "Run m32_twN2304 started 2026-11-05 21:16:51 JST, ready check `check run, not waited for clean (thermal 1, cap thermal-uclamp-2=20 thermal-uclamp-6=20 thermal-uclamp-0=20 , gpu_cooling 583000 (budget 4031000 of 4614000)); rested 10s since 21:16:40`; build Android 17 CD1A.260905.001.B1 (`ro.build.fingerprint = google/grizzly/grizzly:17/CD1A.260905.001.B1/16238327:user/release-keys`)",
@@ -139,7 +139,7 @@
       "prefill_tokens_per_s": null,
       "provenance": "measured",
       "runs": true,
-      "signature": "GPU (ML Drift OpenCL) precision FP32, constant tensor sharing on; gate app r10; gate mode, 15 row(s) of twN2304.json on signature tower_N2304; run r3 hold p3 run m32_twN2304",
+      "signature": "GPU (ML Drift OpenCL) precision FP32, constant tensor sharing on; test app; gate mode, 15 row(s) of twN2304.json on signature tower_N2304; run m32_twN2304",
       "total_ops": 1732,
       "ttft_ms": null
     },
@@ -160,7 +160,7 @@
       },
       "error": null,
       "evidence": [
-        "the d1 gate app (com.mlboydaisuke.d1omni.gate, Kotlin CompiledModel on LiteRT 2.2.0 from Maven; APK sha256 0b6d6f70ac0cf4c7…, the APK the run config installs), one app process per run; per call = write every input + CompiledModel.run() + read every output (the app's write_run_read_ms; the GPU's run() returns before the compute ends and the read waits for it)",
+        "the d1 test app (com.mlboydaisuke.d1omni.gate, Kotlin CompiledModel on LiteRT 2.2.0 from Maven; APK sha256 0b6d6f70ac0cf4c7…, the APK the run config installs), one app process per run; per call = write every input + CompiledModel.run() + read every output (the app's write_run_read_ms; the GPU's run() returns before the compute ends and the read waits for it)",
         "file measured: multi_tower_phone_fp16fc.tflite = litert-community/MiniCPM-OCR-Decision-2B-LiteRT `multi_tower_N4096_fp16fc.tflite` (660,721,136 B) at Hub commit(s) be1043e2, 4105cd32, 672db2e3, 7f589bb7, LFS oid 6b071a7b40c367134578229d5cad9c8a3f9d85578cf80612ff437cc35aad3181 (Hub tree read 2026-11-07 12:54:30 JST); the phone's copy read back equal (MATCH)",
         "(app pid 23692): `11-05 21:12:53.032 23692 23716 I tflite  : Replacing 1732 out of 1732 node(s) with delegate (LITERT_CL) node, yielding 1 partitions for subgraph 0 (tower_N400).` / `11-05 21:13:06.556 23692 23716 I tflite  : Replacing 1732 out of 1732 node(s) with delegate (LITERT_CL) node, yielding 1 partitions for subgraph 1 (tower_N576).` / `11-05 21:13:07.036 23692 23716 I tflite  : Replacing 1732 out of 1732 node(s) with delegate (LITERT_CL) node, yielding 1 partitions for subgraph 2 (tower_N1024).` / `11-05 21:13:07.585 23692 23716 I tflite  : Replacing 1732 out of 1732 node(s) with delegate (LITERT_CL) node, yielding 1 partitions for subgraph 3 (tower_N1600).` / `11-05 21:13:08.049 23692 23716 I tflite  : Replacing 1732 out of 1732 node(s) with delegate (LITERT_CL) node, yielding 1 partitions for subgraph 4 (tower_N2304).` / `11-05 21:13:08.566 23692 23716 I tflite  : Replacing 2356 out of 2356 node(s) with delegate (LITERT_CL) node, yielding 1 partitions for subgraph 5 (tower_N4096_qb1024).`",
         "Run m32_twN576 started 2026-11-05 21:12:50 JST, ready check `check run, not waited for clean (thermal 1, cap thermal-uclamp-2=16 thermal-uclamp-6=19 thermal-uclamp-0=18 , gpu_cooling 1811000 (budget 2803000 of 4614000)); rested 6s since 21:12:43`; build Android 17 CD1A.260905.001.B1 (`ro.build.fingerprint = google/grizzly/grizzly:17/CD1A.260905.001.B1/16238327:user/release-keys`)",
@@ -205,7 +205,7 @@
       "prefill_tokens_per_s": null,
       "provenance": "measured",
       "runs": true,
-      "signature": "GPU (ML Drift OpenCL) precision FP32, constant tensor sharing on; gate app r10; gate mode, 16 row(s) of twN576.json on signature tower_N576; run r3 hold p3 run m32_twN576",
+      "signature": "GPU (ML Drift OpenCL) precision FP32, constant tensor sharing on; test app; gate mode, 16 row(s) of twN576.json on signature tower_N576; run m32_twN576",
       "total_ops": 1732,
       "ttft_ms": null
     },
@@ -226,7 +226,7 @@
       },
       "error": null,
       "evidence": [
-        "the d1 gate app (com.mlboydaisuke.d1omni.gate, Kotlin CompiledModel on LiteRT 2.2.0 from Maven; APK sha256 0b6d6f70ac0cf4c7…, the APK the run config installs), one app process per run; per call = write every input + CompiledModel.run() + read every output (the app's write_run_read_ms; the GPU's run() returns before the compute ends and the read waits for it)",
+        "the d1 test app (com.mlboydaisuke.d1omni.gate, Kotlin CompiledModel on LiteRT 2.2.0 from Maven; APK sha256 0b6d6f70ac0cf4c7…, the APK the run config installs), one app process per run; per call = write every input + CompiledModel.run() + read every output (the app's write_run_read_ms; the GPU's run() returns before the compute ends and the read waits for it)",
         "file measured: multi_tower_phone_fp16fc.tflite = litert-community/MiniCPM-OCR-Decision-2B-LiteRT `multi_tower_N4096_fp16fc.tflite` (660,721,136 B) at Hub commit(s) be1043e2, 4105cd32, 672db2e3, 7f589bb7, LFS oid 6b071a7b40c367134578229d5cad9c8a3f9d85578cf80612ff437cc35aad3181 (Hub tree read 2026-11-07 12:54:30 JST); the phone's copy read back equal (MATCH)",
         "Run m32_twN4096 started 2026-11-05 21:18:44 JST, ready check `check run, not waited for clean (thermal 2, cap thermal-uclamp-2=20 thermal-uclamp-6=20 thermal-uclamp-0=20 , gpu_cooling 1470000 (budget 3144000 of 4614000)); rested 7s since 21:18:36`; build Android 17 CD1A.260905.001.B1 (`ro.build.fingerprint = google/grizzly/grizzly:17/CD1A.260905.001.B1/16238327:user/release-keys`)",
         "Verdict PASS (PASS = every output finite and no kill line for the app's pid (the run-check rule; the answers are scored over the whole pass by the replay)); each row's output against the Mac Metal fp32 run of the same rows (by key; rows whose input bytes equal the Mac's: metrics.vs_mac_metal_fp32_same_input_rows)",
@@ -270,7 +270,7 @@
       "prefill_tokens_per_s": null,
       "provenance": "measured",
       "runs": true,
-      "signature": "GPU (ML Drift OpenCL) precision FP32, constant tensor sharing on; gate app r10; gate mode, 19 row(s) of twN4096.json on signature tower_N4096_qb1024; run r3 hold p3 run m32_twN4096",
+      "signature": "GPU (ML Drift OpenCL) precision FP32, constant tensor sharing on; test app; gate mode, 19 row(s) of twN4096.json on signature tower_N4096_qb1024; run m32_twN4096",
       "total_ops": null,
       "ttft_ms": null
     },
@@ -291,7 +291,7 @@
       },
       "error": null,
       "evidence": [
-        "the d1 gate app (com.mlboydaisuke.d1omni.gate, Kotlin CompiledModel on LiteRT 2.2.0 from Maven; APK sha256 0b6d6f70ac0cf4c7…, the APK the run config installs), one app process per run; per call = write every input + CompiledModel.run() + read every output (the app's write_run_read_ms; the GPU's run() returns before the compute ends and the read waits for it)",
+        "the d1 test app (com.mlboydaisuke.d1omni.gate, Kotlin CompiledModel on LiteRT 2.2.0 from Maven; APK sha256 0b6d6f70ac0cf4c7…, the APK the run config installs), one app process per run; per call = write every input + CompiledModel.run() + read every output (the app's write_run_read_ms; the GPU's run() returns before the compute ends and the read waits for it)",
         "file measured: multi_tower_phone_fp16fc.tflite = litert-community/MiniCPM-OCR-Decision-2B-LiteRT `multi_tower_N4096_fp16fc.tflite` (660,721,136 B) at Hub commit(s) be1043e2, 4105cd32, 672db2e3, 7f589bb7, LFS oid 6b071a7b40c367134578229d5cad9c8a3f9d85578cf80612ff437cc35aad3181 (Hub tree read 2026-11-07 12:54:30 JST); the phone's copy read back equal (MATCH)",
         "(app pid 24425): `11-05 21:13:37.922 24425 24450 I tflite  : Replacing 1732 out of 1732 node(s) with delegate (LITERT_CL) node, yielding 1 partitions for subgraph 0 (tower_N400).` / `11-05 21:13:46.115 24425 24450 I tflite  : Replacing 1732 out of 1732 node(s) with delegate (LITERT_CL) node, yielding 1 partitions for subgraph 1 (tower_N576).` / `11-05 21:13:46.478 24425 24450 I tflite  : Replacing 1732 out of 1732 node(s) with delegate (LITERT_CL) node, yielding 1 partitions for subgraph 2 (tower_N1024).` / `11-05 21:13:46.874 24425 24450 I tflite  : Replacing 1732 out of 1732 node(s) with delegate (LITERT_CL) node, yielding 1 partitions for subgraph 3 (tower_N1600).` / `11-05 21:13:47.300 24425 24450 I tflite  : Replacing 1732 out of 1732 node(s) with delegate (LITERT_CL) node, yielding 1 partitions for subgraph 4 (tower_N2304).` / `11-05 21:13:47.774 24425 24450 I tflite  : Replacing 2356 out of 2356 node(s) with delegate (LITERT_CL) node, yielding 1 partitions for subgraph 5 (tower_N4096_qb1024).`",
         "Run m32_twN1024 started 2026-11-05 21:13:35 JST, ready check `check run, not waited for clean (thermal 1, cap thermal-uclamp-2=6 thermal-uclamp-6=11 thermal-uclamp-0=10 , gpu_cooling 0 (budget 4614000 of 4614000)); rested 8s since 21:13:26`; build Android 17 CD1A.260905.001.B1 (`ro.build.fingerprint = google/grizzly/grizzly:17/CD1A.260905.001.B1/16238327:user/release-keys`)",
@@ -336,7 +336,7 @@
       "prefill_tokens_per_s": null,
       "provenance": "measured",
       "runs": true,
-      "signature": "GPU (ML Drift OpenCL) precision FP32, constant tensor sharing on; gate app r10; gate mode, 24 row(s) of twN1024.json on signature tower_N1024; run r3 hold p3 run m32_twN1024",
+      "signature": "GPU (ML Drift OpenCL) precision FP32, constant tensor sharing on; test app; gate mode, 24 row(s) of twN1024.json on signature tower_N1024; run m32_twN1024",
       "total_ops": 1732,
       "ttft_ms": null
     },
@@ -357,7 +357,7 @@
       },
       "error": null,
       "evidence": [
-        "the d1 gate app (com.mlboydaisuke.d1omni.gate, Kotlin CompiledModel on LiteRT 2.2.0 from Maven; APK sha256 0b6d6f70ac0cf4c7…, the APK the run config installs), one app process per run; per call = write every input + CompiledModel.run() + read every output (the app's write_run_read_ms; the GPU's run() returns before the compute ends and the read waits for it)",
+        "the d1 test app (com.mlboydaisuke.d1omni.gate, Kotlin CompiledModel on LiteRT 2.2.0 from Maven; APK sha256 0b6d6f70ac0cf4c7…, the APK the run config installs), one app process per run; per call = write every input + CompiledModel.run() + read every output (the app's write_run_read_ms; the GPU's run() returns before the compute ends and the read waits for it)",
         "file measured: multi_tower_phone_fp16fc.tflite = litert-community/MiniCPM-OCR-Decision-2B-LiteRT `multi_tower_N4096_fp16fc.tflite` (660,721,136 B) at Hub commit(s) be1043e2, 4105cd32, 672db2e3, 7f589bb7, LFS oid 6b071a7b40c367134578229d5cad9c8a3f9d85578cf80612ff437cc35aad3181 (Hub tree read 2026-11-07 12:54:30 JST); the phone's copy read back equal (MATCH)",
         "(app pid 25276): `11-05 21:14:34.851 25276 25303 I tflite  : Replacing 1732 out of 1732 node(s) with delegate (LITERT_CL) node, yielding 1 partitions for subgraph 0 (tower_N400).` / `11-05 21:14:52.027 25276 25303 I tflite  : Replacing 1732 out of 1732 node(s) with delegate (LITERT_CL) node, yielding 1 partitions for subgraph 1 (tower_N576).` / `11-05 21:14:52.681 25276 25303 I tflite  : Replacing 1732 out of 1732 node(s) with delegate (LITERT_CL) node, yielding 1 partitions for subgraph 2 (tower_N1024).` / `11-05 21:14:53.417 25276 25303 I tflite  : Replacing 1732 out of 1732 node(s) with delegate (LITERT_CL) node, yielding 1 partitions for subgraph 3 (tower_N1600).` / `11-05 21:14:54.168 25276 25303 I tflite  : Replacing 1732 out of 1732 node(s) with delegate (LITERT_CL) node, yielding 1 partitions for subgraph 4 (tower_N2304).` / `11-05 21:14:55.012 25276 25303 I tflite  : Replacing 2356 out of 2356 node(s) with delegate (LITERT_CL) node, yielding 1 partitions for subgraph 5 (tower_N4096_qb1024).`",
         "Run m32_twN1600 started 2026-11-05 21:14:31 JST, ready check `check run, not waited for clean (thermal 1, cap thermal-uclamp-2=17 thermal-uclamp-6=20 thermal-uclamp-0=20 , gpu_cooling 0 (budget 4614000 of 4614000)); rested 6s since 21:14:25`; build Android 17 CD1A.260905.001.B1 (`ro.build.fingerprint = google/grizzly/grizzly:17/CD1A.260905.001.B1/16238327:user/release-keys`)",
@@ -402,7 +402,7 @@
       "prefill_tokens_per_s": null,
       "provenance": "measured",
       "runs": true,
-      "signature": "GPU (ML Drift OpenCL) precision FP32, constant tensor sharing on; gate app r10; gate mode, 33 row(s) of twN1600.json on signature tower_N1600; run r3 hold p3 run m32_twN1600",
+      "signature": "GPU (ML Drift OpenCL) precision FP32, constant tensor sharing on; test app; gate mode, 33 row(s) of twN1600.json on signature tower_N1600; run m32_twN1600",
       "total_ops": 1732,
       "ttft_ms": null
     },
@@ -423,7 +423,7 @@
       },
       "error": null,
       "evidence": [
-        "the d1 gate app (com.mlboydaisuke.d1omni.gate, Kotlin CompiledModel on LiteRT 2.2.0 from Maven; APK sha256 0b6d6f70ac0cf4c7…, the APK the run config installs), one app process per run; per call = write every input + CompiledModel.run() + read every output (the app's write_run_read_ms; the GPU's run() returns before the compute ends and the read waits for it)",
+        "the d1 test app (com.mlboydaisuke.d1omni.gate, Kotlin CompiledModel on LiteRT 2.2.0 from Maven; APK sha256 0b6d6f70ac0cf4c7…, the APK the run config installs), one app process per run; per call = write every input + CompiledModel.run() + read every output (the app's write_run_read_ms; the GPU's run() returns before the compute ends and the read waits for it)",
         "file measured: multi_tower_phone_fp16fc.tflite = litert-community/MiniCPM-OCR-Decision-2B-LiteRT `multi_tower_N4096_fp16fc.tflite` (660,721,136 B) at Hub commit(s) be1043e2, 4105cd32, 672db2e3, 7f589bb7, LFS oid 6b071a7b40c367134578229d5cad9c8a3f9d85578cf80612ff437cc35aad3181 (Hub tree read 2026-11-07 12:54:30 JST); the phone's copy read back equal (MATCH)",
         "(app pid 22874): `11-05 21:11:49.355 22874 22898 I tflite  : Replacing 1732 out of 1732 node(s) with delegate (LITERT_CL) node, yielding 1 partitions for subgraph 0 (tower_N400).` / `11-05 21:11:54.457 22874 22898 I tflite  : Replacing 1732 out of 1732 node(s) with delegate (LITERT_CL) node, yielding 1 partitions for subgraph 1 (tower_N576).` / `11-05 21:11:54.706 22874 22898 I tflite  : Replacing 1732 out of 1732 node(s) with delegate (LITERT_CL) node, yielding 1 partitions for subgraph 2 (tower_N1024).` / `11-05 21:11:55.061 22874 22898 I tflite  : Replacing 1732 out of 1732 node(s) with delegate (LITERT_CL) node, yielding 1 partitions for subgraph 3 (tower_N1600).` / `11-05 21:11:55.361 22874 22898 I tflite  : Replacing 1732 out of 1732 node(s) with delegate (LITERT_CL) node, yielding 1 partitions for subgraph 4 (tower_N2304).` / `11-05 21:11:55.748 22874 22898 I tflite  : Replacing 2356 out of 2356 node(s) with delegate (LITERT_CL) node, yielding 1 partitions for subgraph 5 (tower_N4096_qb1024).`",
         "Run m32_twN400 started 2026-11-05 21:11:46 JST, ready check `clean; rested 7s since 21:11:38`; build Android 17 CD1A.260905.001.B1 (`ro.build.fingerprint = google/grizzly/grizzly:17/CD1A.260905.001.B1/16238327:user/release-keys`)",
@@ -468,7 +468,7 @@
       "prefill_tokens_per_s": null,
       "provenance": "measured",
       "runs": true,
-      "signature": "GPU (ML Drift OpenCL) precision FP32, constant tensor sharing on; gate app r10; gate mode, 73 row(s) of twN400.json on signature tower_N400; run r3 hold p3 run m32_twN400",
+      "signature": "GPU (ML Drift OpenCL) precision FP32, constant tensor sharing on; test app; gate mode, 73 row(s) of twN400.json on signature tower_N400; run m32_twN400",
       "total_ops": 1732,
       "ttft_ms": null
     },
@@ -489,7 +489,7 @@
       },
       "error": null,
       "evidence": [
-        "the d1 gate app (com.mlboydaisuke.d1omni.gate, Kotlin CompiledModel on LiteRT 2.2.0 from Maven; APK sha256 0b6d6f70ac0cf4c7…, the APK the run config installs), one app process per run; per call = write every input + CompiledModel.run() + read every output (the app's write_run_read_ms; the GPU's run() returns before the compute ends and the read waits for it)",
+        "the d1 test app (com.mlboydaisuke.d1omni.gate, Kotlin CompiledModel on LiteRT 2.2.0 from Maven; APK sha256 0b6d6f70ac0cf4c7…, the APK the run config installs), one app process per run; per call = write every input + CompiledModel.run() + read every output (the app's write_run_read_ms; the GPU's run() returns before the compute ends and the read waits for it)",
         "file measured: multi_tower_phone_fp16fc.tflite = litert-community/MiniCPM-OCR-Decision-2B-LiteRT `multi_tower_N4096_fp16fc.tflite` (660,721,136 B) at Hub commit(s) be1043e2, 4105cd32, 672db2e3, 7f589bb7, LFS oid 6b071a7b40c367134578229d5cad9c8a3f9d85578cf80612ff437cc35aad3181 (Hub tree read 2026-11-07 12:54:30 JST); the phone's copy read back equal (MATCH)",
         "(app pid 3877): `11-05 23:26:31.551  3877  3917 I tflite  : Replacing 1732 out of 1732 node(s) with delegate (LITERT_CL) node, yielding 1 partitions for subgraph 0 (tower_N400).` / `11-05 23:26:36.930  3877  3917 I tflite  : Replacing 1732 out of 1732 node(s) with delegate (LITERT_CL) node, yielding 1 partitions for subgraph 1 (tower_N576).` / `11-05 23:26:37.189  3877  3917 I tflite  : Replacing 1732 out of 1732 node(s) with delegate (LITERT_CL) node, yielding 1 partitions for subgraph 2 (tower_N1024).` / `11-05 23:26:37.546  3877  3917 I tflite  : Replacing 1732 out of 1732 node(s) with delegate (LITERT_CL) node, yielding 1 partitions for subgraph 3 (tower_N1600).` / `11-05 23:26:37.844  3877  3917 I tflite  : Replacing 1732 out of 1732 node(s) with delegate (LITERT_CL) node, yielding 1 partitions for subgraph 4 (tower_N2304).` / `11-05 23:26:38.215  3877  3917 I tflite  : Replacing 2356 out of 2356 node(s) with delegate (LITERT_CL) node, yielding 1 partitions for subgraph 5 (tower_N4096_qb1024).`",
         "Run tg_tmN400 started 2026-11-05 23:26:28 JST, ready check `clean; rested 363s since 23:20:24`; build Android 17 CD1A.260905.001.B1 (`ro.build.fingerprint = google/grizzly/grizzly:17/CD1A.260905.001.B1/16238327:user/release-keys`)",
@@ -525,7 +525,7 @@
       "prefill_tokens_per_s": null,
       "provenance": "measured",
       "runs": true,
-      "signature": "GPU (ML Drift OpenCL) precision FP32, constant tensor sharing on; gate app r10; timing mode, set formula (single, 1 row(s) per request) on signature tower_N400; run r3 hold p3 run tg_tmN400",
+      "signature": "GPU (ML Drift OpenCL) precision FP32, constant tensor sharing on; test app; timing mode, set formula (single, 1 row(s) per request) on signature tower_N400; run tg_tmN400",
       "total_ops": 1732,
       "ttft_ms": null
     },
@@ -546,7 +546,7 @@
       },
       "error": null,
       "evidence": [
-        "the d1 gate app (com.mlboydaisuke.d1omni.gate, Kotlin CompiledModel on LiteRT 2.2.0 from Maven; APK sha256 0b6d6f70ac0cf4c7…, the APK the run config installs), one app process per run; per call = write every input + CompiledModel.run() + read every output (the app's write_run_read_ms; the GPU's run() returns before the compute ends and the read waits for it)",
+        "the d1 test app (com.mlboydaisuke.d1omni.gate, Kotlin CompiledModel on LiteRT 2.2.0 from Maven; APK sha256 0b6d6f70ac0cf4c7…, the APK the run config installs), one app process per run; per call = write every input + CompiledModel.run() + read every output (the app's write_run_read_ms; the GPU's run() returns before the compute ends and the read waits for it)",
         "file measured: multi_tower_phone_fp16fc.tflite = litert-community/MiniCPM-OCR-Decision-2B-LiteRT `multi_tower_N4096_fp16fc.tflite` (660,721,136 B) at Hub commit(s) be1043e2, 4105cd32, 672db2e3, 7f589bb7, LFS oid 6b071a7b40c367134578229d5cad9c8a3f9d85578cf80612ff437cc35aad3181 (Hub tree read 2026-11-07 12:54:30 JST); the phone's copy read back equal (MATCH)",
         "(app pid 4919): `11-05 23:32:37.252  4919  4972 I tflite  : Replacing 1732 out of 1732 node(s) with delegate (LITERT_CL) node, yielding 1 partitions for subgraph 0 (tower_N400).` / `11-05 23:32:42.131  4919  4972 I tflite  : Replacing 1732 out of 1732 node(s) with delegate (LITERT_CL) node, yielding 1 partitions for subgraph 1 (tower_N576).` / `11-05 23:32:42.341  4919  4972 I tflite  : Replacing 1732 out of 1732 node(s) with delegate (LITERT_CL) node, yielding 1 partitions for subgraph 2 (tower_N1024).` / `11-05 23:32:42.580  4919  4972 I tflite  : Replacing 1732 out of 1732 node(s) with delegate (LITERT_CL) node, yielding 1 partitions for subgraph 3 (tower_N1600).` / `11-05 23:32:42.838  4919  4972 I tflite  : Replacing 1732 out of 1732 node(s) with delegate (LITERT_CL) node, yielding 1 partitions for subgraph 4 (tower_N2304).` / `11-05 23:32:43.130  4919  4972 I tflite  : Replacing 2356 out of 2356 node(s) with delegate (LITERT_CL) node, yielding 1 partitions for subgraph 5 (tower_N4096_qb1024).`",
         "Run tg_tmN576 started 2026-11-05 23:32:34 JST, ready check `clean; rested 313s since 23:27:20`; build Android 17 CD1A.260905.001.B1 (`ro.build.fingerprint = google/grizzly/grizzly:17/CD1A.260905.001.B1/16238327:user/release-keys`)",
@@ -582,7 +582,7 @@
       "prefill_tokens_per_s": null,
       "provenance": "measured",
       "runs": true,
-      "signature": "GPU (ML Drift OpenCL) precision FP32, constant tensor sharing on; gate app r10; timing mode, set formula (single, 1 row(s) per request) on signature tower_N576; run r3 hold p3 run tg_tmN576",
+      "signature": "GPU (ML Drift OpenCL) precision FP32, constant tensor sharing on; test app; timing mode, set formula (single, 1 row(s) per request) on signature tower_N576; run tg_tmN576",
       "total_ops": 1732,
       "ttft_ms": null
     },
@@ -603,7 +603,7 @@
       },
       "error": null,
       "evidence": [
-        "the d1 gate app (com.mlboydaisuke.d1omni.gate, Kotlin CompiledModel on LiteRT 2.2.0 from Maven; APK sha256 0b6d6f70ac0cf4c7…, the APK the run config installs), one app process per run; per call = write every input + CompiledModel.run() + read every output (the app's write_run_read_ms; the GPU's run() returns before the compute ends and the read waits for it)",
+        "the d1 test app (com.mlboydaisuke.d1omni.gate, Kotlin CompiledModel on LiteRT 2.2.0 from Maven; APK sha256 0b6d6f70ac0cf4c7…, the APK the run config installs), one app process per run; per call = write every input + CompiledModel.run() + read every output (the app's write_run_read_ms; the GPU's run() returns before the compute ends and the read waits for it)",
         "file measured: multi_tower_phone_fp16fc.tflite = litert-community/MiniCPM-OCR-Decision-2B-LiteRT `multi_tower_N4096_fp16fc.tflite` (660,721,136 B) at Hub commit(s) be1043e2, 4105cd32, 672db2e3, 7f589bb7, LFS oid 6b071a7b40c367134578229d5cad9c8a3f9d85578cf80612ff437cc35aad3181 (Hub tree read 2026-11-07 12:54:30 JST); the phone's copy read back equal (MATCH)",
         "(app pid 3877): `11-05 23:26:31.551  3877  3917 I tflite  : Replacing 1732 out of 1732 node(s) with delegate (LITERT_CL) node, yielding 1 partitions for subgraph 0 (tower_N400).` / `11-05 23:26:36.930  3877  3917 I tflite  : Replacing 1732 out of 1732 node(s) with delegate (LITERT_CL) node, yielding 1 partitions for subgraph 1 (tower_N576).` / `11-05 23:26:37.189  3877  3917 I tflite  : Replacing 1732 out of 1732 node(s) with delegate (LITERT_CL) node, yielding 1 partitions for subgraph 2 (tower_N1024).` / `11-05 23:26:37.546  3877  3917 I tflite  : Replacing 1732 out of 1732 node(s) with delegate (LITERT_CL) node, yielding 1 partitions for subgraph 3 (tower_N1600).` / `11-05 23:26:37.844  3877  3917 I tflite  : Replacing 1732 out of 1732 node(s) with delegate (LITERT_CL) node, yielding 1 partitions for subgraph 4 (tower_N2304).` / `11-05 23:26:38.215  3877  3917 I tflite  : Replacing 2356 out of 2356 node(s) with delegate (LITERT_CL) node, yielding 1 partitions for subgraph 5 (tower_N4096_qb1024).`",
         "Run tg_tmN400 started 2026-11-05 23:26:28 JST, ready check `clean; rested 363s since 23:20:24`; build Android 17 CD1A.260905.001.B1 (`ro.build.fingerprint = google/grizzly/grizzly:17/CD1A.260905.001.B1/16238327:user/release-keys`)",
@@ -643,7 +643,7 @@
       "prefill_tokens_per_s": null,
       "provenance": "measured",
       "runs": true,
-      "signature": "GPU (ML Drift OpenCL) precision FP32, constant tensor sharing on; gate app r10; timing mode, set text (request, 2 row(s) per request) on signature tower_N400; run r3 hold p3 run tg_tmN400",
+      "signature": "GPU (ML Drift OpenCL) precision FP32, constant tensor sharing on; test app; timing mode, set text (request, 2 row(s) per request) on signature tower_N400; run tg_tmN400",
       "total_ops": 1732,
       "ttft_ms": null
     }

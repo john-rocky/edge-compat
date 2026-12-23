@@ -36,9 +36,9 @@
           },
           "error": null,
           "evidence": [
-            "bytes: every row ran qwen3_32b_int8_ekv4096.litertlm (each run's command or meta names that path), written 11:39:02 JST by the int8 build and not modified after (mtime), hashed by the upload (preupload_qwen3_32b_int8_ekv4096.litertlm.json: sha256 c4d505aa0339e4e9fe5a6974b6e915e2dcfd2c441f2c865b6518df06b4b6008a, 32892029424 B) = the Hub's LFS oid at upload commit d8c78c1d and at main d8aa56b3",
-            "runtime: the PyPI litert-lm 0.19.1 macOS arm64 wheel (Python 3.13, liblitert-lm.dylib sha256 c61e0faa...), its own CLI through tools/release_run.sh: `litert-lm run <file> --backend cpu --top-k 1 --cache disk --verbose --prompt 'What is 17 + 25? Answer briefly.'` (the XNNPACK weight cache the run wrote next to the file, 32,040,421,144 B, removed after the run)",
-            "/ .out.txt: started 12:08:36 JST, ended 12:11:03 JST, rc 0, the reply's last line '17 + 25 = 42.'; a loadability check of the released runtime (output_match null: one fixed question, not a comparison with a reference)"
+            "bytes: every row ran qwen3_32b_int8_ekv4096.litertlm (each run's command names that path), written 11:39:02 JST by the int8 build and not modified after (mtime), hashed at upload (sha256 c4d505aa0339e4e9fe5a6974b6e915e2dcfd2c441f2c865b6518df06b4b6008a, 32892029424 B) = the Hub's LFS oid at upload commit d8c78c1d and at main d8aa56b3",
+            "runtime: the PyPI litert-lm 0.19.1 macOS arm64 wheel (Python 3.13, liblitert-lm.dylib sha256 c61e0faa...), its own CLI: `litert-lm run <file> --backend cpu --top-k 1 --cache disk --verbose --prompt 'What is 17 + 25? Answer briefly.'` (the XNNPACK weight cache the run wrote next to the file, 32,040,421,144 B, removed after the run)",
+            "started 12:08:36 JST, ended 12:11:03 JST, rc 0, the reply's last line '17 + 25 = 42.'; a loadability check of the released runtime (output_match null: one fixed question, not a comparison with a reference)"
           ],
           "failure_class": null,
           "full_delegation": null,
@@ -80,10 +80,10 @@
           },
           "error": null,
           "evidence": [
-            "bytes: every row ran qwen3_32b_int8_ekv4096.litertlm (each run's command or meta names that path), written 11:39:02 JST by the int8 build and not modified after (mtime), hashed by the upload (preupload_qwen3_32b_int8_ekv4096.litertlm.json: sha256 c4d505aa0339e4e9fe5a6974b6e915e2dcfd2c441f2c865b6518df06b4b6008a, 32892029424 B) = the Hub's LFS oid at upload commit d8c78c1d and at main d8aa56b3",
+            "bytes: every row ran qwen3_32b_int8_ekv4096.litertlm (each run's command names that path), written 11:39:02 JST by the int8 build and not modified after (mtime), hashed at upload (sha256 c4d505aa0339e4e9fe5a6974b6e915e2dcfd2c441f2c865b6518df06b4b6008a, 32892029424 B) = the Hub's LFS oid at upload commit d8c78c1d and at main d8aa56b3",
             "runtime: litert_lm_advanced_main built from the LiteRT-LM v0.19.1 tag (7a03724c; sha256 6f0eba84..., env/b0191/run/SHA256SUMS, with the tag's prebuilt macos_arm64 libwebgpu_dawn.dylib and libGemmaModelConstraintProvider.dylib); `--backend=cpu --benchmark --benchmark_prefill_tokens=1024 --benchmark_decode_tokens=256 --num_iterations=2 --max_num_tokens=2048 --cache_dir= --report_peak_memory_footprint`; CPU = XNNPACK, number_of_threads 4 (the runtime's default; the log prints it), which quantizes each int8 layer's input to int8 at run time; the log prints no node count",
             "window w1 of 2026-11-09: the cell (the CPU arm ran one process): iteration 2 of 2 of one engine (iteration 1 = the warm-up); ttft_ms = iteration 2's; peak_mem_mb = the largest 'Peak system ram usage' the runtime printed (--report_peak_memory_footprint)",
-            "(started 2026-11-09 12:48:01 JST, CPU 89 % idle): iterations 54.26 / 4.84 tok/s, TTFT 19.08 s; 50.41 / 5.03 tok/s, TTFT 20.51 s; Init Total 79914.75 ms; Peak system ram usage up to 5557.46 MB; the guard's peak physical footprint 5.8 GB (vmmap)"
+            "(started 2026-11-09 12:48:01 JST, CPU 89 % idle): iterations 54.26 / 4.84 tok/s, TTFT 19.08 s; 50.41 / 5.03 tok/s, TTFT 20.51 s; Init Total 79914.75 ms; Peak system ram usage up to 5557.46 MB; peak physical footprint 5.8 GB (vmmap)"
           ],
           "failure_class": null,
           "full_delegation": null,
@@ -139,9 +139,62 @@
           },
           "error": null,
           "evidence": [
-            "bytes: every row ran qwen3_32b_int8_ekv4096.litertlm (each run's command or meta names that path), written 11:39:02 JST by the int8 build and not modified after (mtime), hashed by the upload (preupload_qwen3_32b_int8_ekv4096.litertlm.json: sha256 c4d505aa0339e4e9fe5a6974b6e915e2dcfd2c441f2c865b6518df06b4b6008a, 32892029424 B) = the Hub's LFS oid at upload commit d8c78c1d and at main d8aa56b3",
-            "runtime: the PyPI litert-lm 0.19.1 macOS arm64 wheel (Python 3.13, liblitert-lm.dylib sha256 c61e0faa...), its own CLI through tools/release_run.sh: `litert-lm run <file> --backend gpu --top-k 1 --cache no --verbose --prompt 'What is 17 + 25? Answer briefly.'` (GPU = WebGPU on Metal)",
-            "/ .out.txt: started 12:07:39 JST, ended 12:08:35 JST, rc 0, the reply's last line '42.'; a loadability check of the released runtime (output_match null: one fixed question, not a comparison with a reference)"
+            "bytes: every row ran qwen3_32b_int8_ekv4096.litertlm (each run's command names that path), written 11:39:02 JST by the int8 build and not modified after (mtime), hashed at upload (sha256 c4d505aa0339e4e9fe5a6974b6e915e2dcfd2c441f2c865b6518df06b4b6008a, 32892029424 B) = the Hub's LFS oid at upload commit d8c78c1d and at main d8aa56b3",
+            "runtime: litert_lm_advanced_main built from the LiteRT-LM v0.19.1 tag (7a03724c; sha256 6f0eba84...), one process per question: `--backend=gpu --max_output_tokens=2048 --sampler_top_k=1 --sampler_handles_input=false --disable_cache=true --input_prompt=<question>` (the conversation: the three user turns on stdin to one process); the file's own chat template with thinking on (its default)",
+            "output_match = the pass mark set before any output (2026-11-09): (a) every question's verdict (its regex on the answer after the thought) equals the reference's, (b) every question the reference ends with the stop token ends with it here, (c) the 3-turn conversation recalls turn 1's number in turn 3; reference = Transformers with the bf16 checkpoint on the Mac's GPU (MPS), greedy, whose token choices agree with a float32 CPU run at 729 of 733 positions",
+            "12 / 12 verdicts equal, 12 / 12 stopped, the conversation passed (turn 3: 'Your lucky number is **37**.'), verdict PASS; = the card's Accuracy table (README at main d8aa56b3)"
+          ],
+          "failure_class": null,
+          "full_delegation": null,
+          "latency_p50_ms": null,
+          "loads": true,
+          "max_abs_diff": null,
+          "max_rel_diff": null,
+          "metrics": {
+            "answers_right": 12.0,
+            "conversation_turns": 3.0,
+            "conversation_turns_right": 3.0,
+            "ended_with_stop_token": 12.0,
+            "max_new_tokens": 2048.0,
+            "peak_footprint_gb_max": 36.75,
+            "questions": 12.0,
+            "reply_tokens_max": 1685.0,
+            "run_seconds_max": 160.7,
+            "verdicts_equal_transformers_bf16": 12.0
+          },
+          "output_match": true,
+          "peak_mem_mb": null,
+          "prefill_tokens_per_s": null,
+          "provenance": "measured",
+          "runs": true,
+          "signature": "12 check questions (arithmetic, facts, two translations, a rhyme, 0.9 vs 0.11, a word problem, fib(10) in Python, the planets in order) and a 3-turn conversation, greedy (--sampler_top_k=1), thinking on, at most 2,048 new tokens per answer, one process per question; verdicts against Transformers (bf16)",
+          "total_ops": null,
+          "ttft_ms": null
+        },
+        "source": "data/device_runs/0.19.1/2026-11-09/qwen3-32b-int8-ekv4096__mac-studio-m4-max.json"
+      },
+      {
+        "device": "mac-studio-m4-max",
+        "run": {
+          "accelerator": "gpu",
+          "context_length": null,
+          "date": "2026-11-09",
+          "decode_tokens_per_s": null,
+          "delegated_ops": null,
+          "env": {
+            "device": "Mac Studio (M4 Max, Mac16,9)",
+            "machine_label": "mac-studio-m4-max",
+            "os_build": "macOS 27.0 (26A428)",
+            "runtime": "litert-lm",
+            "runtime_version": "0.19.1",
+            "soc": "Apple M4 Max",
+            "vendor_sdk": null
+          },
+          "error": null,
+          "evidence": [
+            "bytes: every row ran qwen3_32b_int8_ekv4096.litertlm (each run's command names that path), written 11:39:02 JST by the int8 build and not modified after (mtime), hashed at upload (sha256 c4d505aa0339e4e9fe5a6974b6e915e2dcfd2c441f2c865b6518df06b4b6008a, 32892029424 B) = the Hub's LFS oid at upload commit d8c78c1d and at main d8aa56b3",
+            "runtime: the PyPI litert-lm 0.19.1 macOS arm64 wheel (Python 3.13, liblitert-lm.dylib sha256 c61e0faa...), its own CLI: `litert-lm run <file> --backend gpu --top-k 1 --cache no --verbose --prompt 'What is 17 + 25? Answer briefly.'` (GPU = WebGPU on Metal)",
+            "started 12:07:39 JST, ended 12:08:35 JST, rc 0, the reply's last line '42.'; a loadability check of the released runtime (output_match null: one fixed question, not a comparison with a reference)"
           ],
           "failure_class": null,
           "full_delegation": null,
@@ -168,59 +221,6 @@
         "device": "mac-studio-m4-max",
         "run": {
           "accelerator": "gpu",
-          "context_length": null,
-          "date": "2026-11-09",
-          "decode_tokens_per_s": null,
-          "delegated_ops": null,
-          "env": {
-            "device": "Mac Studio (M4 Max, Mac16,9)",
-            "machine_label": "mac-studio-m4-max",
-            "os_build": "macOS 27.0 (26A428)",
-            "runtime": "litert-lm",
-            "runtime_version": "0.19.1",
-            "soc": "Apple M4 Max",
-            "vendor_sdk": null
-          },
-          "error": null,
-          "evidence": [
-            "bytes: every row ran qwen3_32b_int8_ekv4096.litertlm (each run's command or meta names that path), written 11:39:02 JST by the int8 build and not modified after (mtime), hashed by the upload (preupload_qwen3_32b_int8_ekv4096.litertlm.json: sha256 c4d505aa0339e4e9fe5a6974b6e915e2dcfd2c441f2c865b6518df06b4b6008a, 32892029424 B) = the Hub's LFS oid at upload commit d8c78c1d and at main d8aa56b3",
-            "runtime: litert_lm_advanced_main built from the LiteRT-LM v0.19.1 tag (7a03724c; sha256 6f0eba84...), one process per question: `--backend=gpu --max_output_tokens=2048 --sampler_top_k=1 --sampler_handles_input=false --disable_cache=true --input_prompt=<question>` (the conversation: the three user turns on stdin to one process); the file's own chat template with thinking on (its default)",
-            "output_match = line 3 as written before any output (the dated lines of 2026-11-09): (a) every question's verdict (its regex on the answer after the thought) equals the reference's, (b) every question the reference ends with the stop token ends with it here, (c) the 3-turn conversation recalls turn 1's number in turn 3; reference = Transformers with the bf16 checkpoint on the Mac's GPU (MPS), greedy, whose token choices agree with a float32 CPU run at 729 of 733 positions (line R)",
-            "/ .md: 12 / 12 verdicts equal, 12 / 12 stopped, the conversation passed (turn 3: 'Your lucky number is **37**.'), verdict PASS; = the card's Accuracy table (README at main d8aa56b3)"
-          ],
-          "failure_class": null,
-          "full_delegation": null,
-          "latency_p50_ms": null,
-          "loads": true,
-          "max_abs_diff": null,
-          "max_rel_diff": null,
-          "metrics": {
-            "answers_right": 12.0,
-            "conversation_turns": 3.0,
-            "conversation_turns_right": 3.0,
-            "ended_with_stop_token": 12.0,
-            "max_new_tokens": 2048.0,
-            "peak_footprint_gb_max": 36.75,
-            "questions": 12.0,
-            "reply_tokens_max": 1685.0,
-            "run_seconds_max": 160.7,
-            "verdicts_equal_transformers_bf16": 12.0
-          },
-          "output_match": true,
-          "peak_mem_mb": null,
-          "prefill_tokens_per_s": null,
-          "provenance": "measured",
-          "runs": true,
-          "signature": "the 12 check questions of line 3 (arithmetic, facts, two translations, a rhyme, 0.9 vs 0.11, a word problem, fib(10) in Python, the planets in order) and a 3-turn conversation, greedy (--sampler_top_k=1), thinking on, at most 2,048 new tokens per answer, one process per question; verdicts against Transformers (bf16)",
-          "total_ops": null,
-          "ttft_ms": null
-        },
-        "source": "data/device_runs/0.19.1/2026-11-09/qwen3-32b-int8-ekv4096__mac-studio-m4-max.json"
-      },
-      {
-        "device": "mac-studio-m4-max",
-        "run": {
-          "accelerator": "gpu",
           "context_length": 2048,
           "date": "2026-11-09",
           "decode_tokens_per_s": 11.86,
@@ -236,13 +236,13 @@
           },
           "error": null,
           "evidence": [
-            "bytes: every row ran qwen3_32b_int8_ekv4096.litertlm (each run's command or meta names that path), written 11:39:02 JST by the int8 build and not modified after (mtime), hashed by the upload (preupload_qwen3_32b_int8_ekv4096.litertlm.json: sha256 c4d505aa0339e4e9fe5a6974b6e915e2dcfd2c441f2c865b6518df06b4b6008a, 32892029424 B) = the Hub's LFS oid at upload commit d8c78c1d and at main d8aa56b3",
+            "bytes: every row ran qwen3_32b_int8_ekv4096.litertlm (each run's command names that path), written 11:39:02 JST by the int8 build and not modified after (mtime), hashed at upload (sha256 c4d505aa0339e4e9fe5a6974b6e915e2dcfd2c441f2c865b6518df06b4b6008a, 32892029424 B) = the Hub's LFS oid at upload commit d8c78c1d and at main d8aa56b3",
             "runtime: litert_lm_advanced_main built from the LiteRT-LM v0.19.1 tag (7a03724c; sha256 6f0eba84..., env/b0191/run/SHA256SUMS, with the tag's prebuilt macos_arm64 libwebgpu_dawn.dylib and libGemmaModelConstraintProvider.dylib); `--backend=gpu --benchmark --benchmark_prefill_tokens=1024 --benchmark_decode_tokens=256 --num_iterations=4 --max_num_tokens=2048 --disable_cache=true --report_peak_memory_footprint --sampler_handles_input=false`; GPU = WebGPU on Metal (the log selects 'Apple M4 Max, arch=metal-3, backend=Metal'); the log prints no partition or node count",
             "window w1 of 2026-11-09: the cell: per process the mean of iterations 2-4 of one engine (iteration 1 = the warm-up), the cell = the median of the 3 processes' values, prefill and decode each; ttft_ms = the median of the processes' iteration 2-N mean TTFT; peak_mem_mb = the largest 'Peak system ram usage' the runtime printed (--report_peak_memory_footprint) in any iteration of any process",
-            "(started 2026-11-09 12:35:13 JST, CPU 91 % idle): iterations 179.29 / 12.23 tok/s, TTFT 5.79 s; 169.56 / 12.32 tok/s, TTFT 6.12 s; 184.09 / 12.31 tok/s, TTFT 5.64 s; 153.2 / 12.36 tok/s, TTFT 6.77 s; Init Total 12653.03 ms; Peak system ram usage up to 34295.6 MB; the guard's peak physical footprint 35.97 GB (vmmap)",
-            "(started 2026-11-09 12:41:24 JST, CPU 92 % idle): iterations 179.77 / 11.88 tok/s, TTFT 5.78 s; 171.1 / 12.28 tok/s, TTFT 6.07 s; 161.47 / 11.4 tok/s, TTFT 6.43 s; 136.92 / 11.9 tok/s, TTFT 7.56 s; Init Total 8724.0 ms; Peak system ram usage up to 34180.8 MB; the guard's peak physical footprint 35.86 GB (vmmap)",
-            "(started 2026-11-09 12:43:39 JST, CPU 82 % idle): iterations 148.46 / 10.31 tok/s, TTFT 6.99 s; 160.4 / 11.99 tok/s, TTFT 6.47 s; 160.74 / 10.96 tok/s, TTFT 6.46 s; 160.47 / 12.19 tok/s, TTFT 6.46 s; Init Total 10697.64 ms; Peak system ram usage up to 34185.4 MB; the guard's peak physical footprint 35.86 GB (vmmap)",
-            "the card's Performance row (README L44 at main d8aa56b3): 160.54 / 11.86 tok/s, peak footprint 35.97 GB = the largest guard reading (vmmap, decimal GB); the runtime's own peak print is the peak_mem_mb here"
+            "(started 2026-11-09 12:35:13 JST, CPU 91 % idle): iterations 179.29 / 12.23 tok/s, TTFT 5.79 s; 169.56 / 12.32 tok/s, TTFT 6.12 s; 184.09 / 12.31 tok/s, TTFT 5.64 s; 153.2 / 12.36 tok/s, TTFT 6.77 s; Init Total 12653.03 ms; Peak system ram usage up to 34295.6 MB; peak physical footprint 35.97 GB (vmmap)",
+            "(started 2026-11-09 12:41:24 JST, CPU 92 % idle): iterations 179.77 / 11.88 tok/s, TTFT 5.78 s; 171.1 / 12.28 tok/s, TTFT 6.07 s; 161.47 / 11.4 tok/s, TTFT 6.43 s; 136.92 / 11.9 tok/s, TTFT 7.56 s; Init Total 8724.0 ms; Peak system ram usage up to 34180.8 MB; peak physical footprint 35.86 GB (vmmap)",
+            "(started 2026-11-09 12:43:39 JST, CPU 82 % idle): iterations 148.46 / 10.31 tok/s, TTFT 6.99 s; 160.4 / 11.99 tok/s, TTFT 6.47 s; 160.74 / 10.96 tok/s, TTFT 6.46 s; 160.47 / 12.19 tok/s, TTFT 6.46 s; Init Total 10697.64 ms; Peak system ram usage up to 34185.4 MB; peak physical footprint 35.86 GB (vmmap)",
+            "the card's Performance row (README L44 at main d8aa56b3): 160.54 / 11.86 tok/s, peak footprint 35.97 GB = the largest vmmap reading (decimal GB); the runtime's own peak print is the peak_mem_mb here"
           ],
           "failure_class": null,
           "full_delegation": null,

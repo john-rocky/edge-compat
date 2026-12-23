@@ -3,7 +3,7 @@
   "artifact_sha256": "e24456d06bd9155470593f036d4b63e5b47d53ae7e88d8511c6ba768c6e68d6b",
   "device": "mac-studio-m4-max",
   "model_id": "nvidia-nemotron-3.5-bolt-e4b-int4",
-  "notes": "Landed 2026-10-27: the file is on the Hub at litert-community/NVIDIA-Nemotron-3.5-Bolt-E4B (upload commit 6cfb168af35bd4052fab21fe2f8ab35b656f1111, 2026-10-26 14:16:17 UTC = 2026-10-26 23:16 JST; main 3473e3fc6de480a5c9d34df808a0b789083baeaf at the read, the file unchanged there); its LFS oid equals artifact_sha256 and its size 4404768064 B (anonymous API read 2026-10-27 12:31 JST). Mac runs of 2026-10-26: r3u (GPU, 18:16-18:28 JST) and r3v (CPU, 19:44-19:58), each in its own quiet window. Not entered: the same windows' runs of the form this file extends (not shipped).",
+  "notes": "Landed 2026-10-27: the file is on the Hub at litert-community/NVIDIA-Nemotron-3.5-Bolt-E4B (upload commit 6cfb168af35bd4052fab21fe2f8ab35b656f1111, 2026-10-26 14:16:17 UTC = 2026-10-26 23:16 JST; main 3473e3fc6de480a5c9d34df808a0b789083baeaf at the read, the file unchanged there); its LFS oid equals artifact_sha256 and its size 4404768064 B (anonymous API read 2026-10-27 12:31 JST). Mac runs of 2026-10-26: GPU 18:16-18:28 JST and CPU 19:44-19:58.",
   "quantization": "int4 blockwise-32 min-max FULLY_CONNECTED weights with the block scales floored at 2^-14, int4 channelwise embedding tables (externalized embedder and per-layer embedder), KV cache 2048, prefill signatures 128 / 512 / 1024, GPU composites (odml.cache_update, odml.runtime_bmm) and the rotary composite, text only, no activation type declared (the GPU runs its fp16 default)",
   "results": [
     {
@@ -64,7 +64,7 @@
       "error": null,
       "evidence": [
         "bundle: NVIDIA-Nemotron-3.5-Bolt-E4B_int4.litertlm (4404768064 B, sha256 e24456d06bd9155470593f036d4b63e5b47d53ae7e88d8511c6ba768c6e68d6b)",
-        "litert-lm 0.18.0 from PyPI (hf-to-litertlm .venv), the C API called the way litert_lm.Benchmark.run calls it (no compile cache = --cache no), 1 warm-up + 3 rounds per process, a new engine per round; prefill = the runtime's prefill turn of 512 tokens; decode = the wall-clock difference of the -d 80 and -d 16 generates; two passes in one quiet window, AB / BA with the form this file extends (not entered); peak_mem_mb = max RSS (/usr/bin/time -l, GB x 1000)",
+        "litert-lm 0.18.0 from PyPI, the C API called the way litert_lm.Benchmark.run calls it (no compile cache = --cache no), 1 warm-up + 3 rounds per process, a new engine per round; prefill = the runtime's prefill turn of 512 tokens; decode = the wall-clock difference of the -d 80 and -d 16 generates; two passes; peak_mem_mb = max RSS (/usr/bin/time -l, GB x 1000)",
         "runs.W512: {\"pass1\": {\"prefill_tok_s\": 175.9, \"ttft_s\": 2.9794, \"decode_tok_s_wallclock\": 23.8, \"file\": \"turnsnc512p1_cpu.jsonl\"}, \"pass2\": {\"prefill_tok_s\": 175.7, \"ttft_s\": 2.9805, \"decode_tok_s_wallclock\": 24.04, \"file\": \"turnsnc512p2_cpu.jsonl\"}}"
       ],
       "failure_class": null,
@@ -109,7 +109,7 @@
       "error": null,
       "evidence": [
         "bundle: NVIDIA-Nemotron-3.5-Bolt-E4B_int4.litertlm (4404768064 B, sha256 e24456d06bd9155470593f036d4b63e5b47d53ae7e88d8511c6ba768c6e68d6b)",
-        "litert-lm 0.18.0 from PyPI (hf-to-litertlm .venv), the C API called the way litert_lm.Benchmark.run calls it (no compile cache = --cache no), 1 warm-up + 3 rounds per process, a new engine per round; prefill = the runtime's prefill turn of 1024 tokens; decode = the wall-clock difference of the -d 80 and -d 16 generates; two passes in one quiet window, AB / BA with the form this file extends (not entered); peak_mem_mb = max RSS (/usr/bin/time -l, GB x 1000)",
+        "litert-lm 0.18.0 from PyPI, the C API called the way litert_lm.Benchmark.run calls it (no compile cache = --cache no), 1 warm-up + 3 rounds per process, a new engine per round; prefill = the runtime's prefill turn of 1024 tokens; decode = the wall-clock difference of the -d 80 and -d 16 generates; two passes; peak_mem_mb = max RSS (/usr/bin/time -l, GB x 1000)",
         "runs.W1024: {\"pass1\": {\"prefill_tok_s\": 193.3, \"ttft_s\": 5.3613, \"decode_tok_s_wallclock\": 23.93, \"file\": \"turnsnc1024p1_cpu.jsonl\"}, \"pass2\": {\"prefill_tok_s\": 193.2, \"ttft_s\": 5.3798, \"decode_tok_s_wallclock\": 23.82, \"file\": \"turnsnc1024p2_cpu.jsonl\"}}"
       ],
       "failure_class": null,
@@ -239,7 +239,7 @@
       "error": null,
       "evidence": [
         "bundle: NVIDIA-Nemotron-3.5-Bolt-E4B_int4.litertlm (4404768064 B, sha256 e24456d06bd9155470593f036d4b63e5b47d53ae7e88d8511c6ba768c6e68d6b)",
-        "litert-lm 0.18.0 from PyPI (hf-to-litertlm .venv), the C API called the way litert_lm.Benchmark.run calls it (no compile cache = --cache no), 1 warm-up + 3 rounds per process, a new engine per round; prefill = the runtime's prefill turn of 512 tokens; decode = the wall-clock difference of the -d 272 and -d 16 generates; two passes in one quiet window, AB / BA with the form this file extends (not entered); peak_mem_mb = max RSS (/usr/bin/time -l, GB x 1000)",
+        "litert-lm 0.18.0 from PyPI, the C API called the way litert_lm.Benchmark.run calls it (no compile cache = --cache no), 1 warm-up + 3 rounds per process, a new engine per round; prefill = the runtime's prefill turn of 512 tokens; decode = the wall-clock difference of the -d 272 and -d 16 generates; two passes; peak_mem_mb = max RSS (/usr/bin/time -l, GB x 1000)",
         "runs.W512: {\"pass1\": {\"prefill_tok_s\": 2540.6, \"ttft_s\": 0.2141, \"decode_tok_s_wallclock\": 90.17, \"file\": \"turnsnc512p1_gpu.jsonl\"}, \"pass2\": {\"prefill_tok_s\": 2526.4, \"ttft_s\": 0.2142, \"decode_tok_s_wallclock\": 89.61, \"file\": \"turnsnc512p2_gpu.jsonl\"}}"
       ],
       "failure_class": null,
@@ -284,7 +284,7 @@
       "error": null,
       "evidence": [
         "bundle: NVIDIA-Nemotron-3.5-Bolt-E4B_int4.litertlm (4404768064 B, sha256 e24456d06bd9155470593f036d4b63e5b47d53ae7e88d8511c6ba768c6e68d6b)",
-        "litert-lm 0.18.0 from PyPI (hf-to-litertlm .venv), the C API called the way litert_lm.Benchmark.run calls it (no compile cache = --cache no), 1 warm-up + 3 rounds per process, a new engine per round; prefill = the runtime's prefill turn of 1024 tokens; decode = the wall-clock difference of the -d 272 and -d 16 generates; two passes in one quiet window, AB / BA with the form this file extends (not entered); peak_mem_mb = max RSS (/usr/bin/time -l, GB x 1000)",
+        "litert-lm 0.18.0 from PyPI, the C API called the way litert_lm.Benchmark.run calls it (no compile cache = --cache no), 1 warm-up + 3 rounds per process, a new engine per round; prefill = the runtime's prefill turn of 1024 tokens; decode = the wall-clock difference of the -d 272 and -d 16 generates; two passes; peak_mem_mb = max RSS (/usr/bin/time -l, GB x 1000)",
         "runs.W1024: {\"pass1\": {\"prefill_tok_s\": 2669.5, \"ttft_s\": 0.3959, \"decode_tok_s_wallclock\": 89.16, \"file\": \"turnsnc1024p1_gpu.jsonl\"}, \"pass2\": {\"prefill_tok_s\": 2665.0, \"ttft_s\": 0.3968, \"decode_tok_s_wallclock\": 89.16, \"file\": \"turnsnc1024p2_gpu.jsonl\"}}"
       ],
       "failure_class": null,

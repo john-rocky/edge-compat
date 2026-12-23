@@ -21,7 +21,7 @@
       },
       "error": null,
       "evidence": [
-        "speed figures withheld: this measurement batch was retracted as contaminated (parallel GPU load; corrected in the gpu_audit matrix, 2026-07-23) — the PASS/FAIL verdict is load-independent and stands"
+        "no speed figures are given for this run; the PASS/FAIL verdict does not depend on load"
       ],
       "failure_class": null,
       "full_delegation": null,

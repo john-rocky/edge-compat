@@ -112,7 +112,7 @@
           },
           "error": null,
           "evidence": [
-            "Debug gate app com.phocinae.gate (android/gate/, Kotlin CompiledModel 2.2.0), one cold process per run, fixture ids + markers pushed as JSON, the host token-table lookup (embeds form) outside the measured interval; measured interval = input writes + run + output readback per row.",
+            "Debug test app (Kotlin CompiledModel 2.2.0), one cold process per run, fixture ids + markers pushed as JSON, the host token-table lookup (embeds form) outside the measured interval; measured interval = input writes + run + output readback per row.",
             "parity vs the publisher's fp32 PyTorch (phocinae-server 0.1.5 Engine; scripts/device_compare.py): same answer on 602/602 non-near-tie test rows and 19/20 near ties (reference top-2 gap <= 0.02), max |dp| 0.0066, mean 7.1e-04 over 853 rows (test + reversed-order + control); bar (argmax 100 % on non-near-tie rows, max |dp| <= 0.02, mean <= 0.002): PASS.",
             "output_match = element rule |out - ref| <= max(1e-5, 1e-3 * |ref|) over 2186 option logits of the 622 test rows against the PyTorch logits: 1815 violations (fp16 weights move logits by up to 0.0297; the bar is on probabilities).",
             "latency_p50_ms = the rested run (thermal status 0, CPU / GPU caps off, 45 s rest): a 181-token row, median of 20 calls after 5 warm-ups = 38.96 ms (min 36.90, max 40.43); the 853-row parity run's warm median was 58.03 ms (a long run caps the GPU to 461 MHz and the CPU to ~1.5 GHz by its end).",
@@ -160,7 +160,7 @@
           "prefill_tokens_per_s": null,
           "provenance": "measured",
           "runs": true,
-          "signature": "CPU XNNPACK 4 threads; int8 EMBEDDING_LOOKUP table in the graph (input_ids); debug gate app com.phocinae.gate",
+          "signature": "CPU XNNPACK 4 threads; int8 EMBEDDING_LOOKUP table in the graph (input_ids); a debug test app",
           "total_ops": 1804,
           "ttft_ms": null
         },
@@ -185,7 +185,7 @@
           },
           "error": null,
           "evidence": [
-            "Debug gate app com.phocinae.gate (android/gate/, Kotlin CompiledModel 2.2.0), one cold process per run, fixture ids + markers pushed as JSON, the host token-table lookup (embeds form) outside the measured interval; measured interval = input writes + run + output readback per row.",
+            "Debug test app (Kotlin CompiledModel 2.2.0), one cold process per run, fixture ids + markers pushed as JSON, the host token-table lookup (embeds form) outside the measured interval; measured interval = input writes + run + output readback per row.",
             "parity vs the publisher's fp32 PyTorch (phocinae-server 0.1.5 Engine; scripts/device_compare.py): same answer on 602/602 non-near-tie test rows and 18/20 near ties (reference top-2 gap <= 0.02), max |dp| 0.0141, mean 1.4e-03 over 853 rows (test + reversed-order + control); bar (argmax 100 % on non-near-tie rows, max |dp| <= 0.02, mean <= 0.002): PASS.",
             "output_match = element rule |out - ref| <= max(1e-5, 1e-3 * |ref|) over 2186 option logits of the 622 test rows against the PyTorch logits: 1994 violations (fp16 weights move logits by up to 0.0427; the bar is on probabilities).",
             "latency_p50_ms = the rested run (thermal status 0, CPU / GPU caps off, 45 s rest): a 181-token row, median of 20 calls after 5 warm-ups = 15.82 ms (min 15.58, max 17.04); the 853-row parity run's warm median was 15.51 ms (a long run caps the GPU to 461 MHz and the CPU to ~1.5 GHz by its end).",
@@ -232,7 +232,7 @@
           "prefill_tokens_per_s": null,
           "provenance": "measured",
           "runs": true,
-          "signature": "GpuOptions precision=FP16; int8 EMBEDDING_LOOKUP table in the graph (input_ids); debug gate app com.phocinae.gate",
+          "signature": "GpuOptions precision=FP16; int8 EMBEDDING_LOOKUP table in the graph (input_ids); a debug test app",
           "total_ops": 1804,
           "ttft_ms": null
         },
@@ -257,7 +257,7 @@
           },
           "error": null,
           "evidence": [
-            "Debug gate app com.phocinae.gate (android/gate/, Kotlin CompiledModel 2.2.0), one cold process per run, fixture ids + markers pushed as JSON, the host token-table lookup (embeds form) outside the measured interval; measured interval = input writes + run + output readback per row.",
+            "Debug test app (Kotlin CompiledModel 2.2.0), one cold process per run, fixture ids + markers pushed as JSON, the host token-table lookup (embeds form) outside the measured interval; measured interval = input writes + run + output readback per row.",
             "parity vs the publisher's fp32 PyTorch (phocinae-server 0.1.5 Engine; scripts/device_compare.py): same answer on 602/602 non-near-tie test rows and 19/20 near ties (reference top-2 gap <= 0.02), max |dp| 0.0080, mean 7.6e-04 over 853 rows (test + reversed-order + control); bar (argmax 100 % on non-near-tie rows, max |dp| <= 0.02, mean <= 0.002): PASS.",
             "output_match = element rule |out - ref| <= max(1e-5, 1e-3 * |ref|) over 2186 option logits of the 622 test rows against the PyTorch logits: 1829 violations (fp16 weights move logits by up to 0.0331; the bar is on probabilities).",
             "latency_p50_ms = the rested run (thermal status 0, CPU / GPU caps off, 45 s rest): a 181-token row, median of 20 calls after 5 warm-ups = 20.82 ms (min 20.40, max 21.04); the 853-row parity run's warm median was 20.46 ms (a long run caps the GPU to 461 MHz and the CPU to ~1.5 GHz by its end).",
@@ -304,7 +304,7 @@
           "prefill_tokens_per_s": null,
           "provenance": "measured",
           "runs": true,
-          "signature": "GpuOptions precision=FP16_WITH_FP32_ACCUM; int8 EMBEDDING_LOOKUP table in the graph (input_ids); debug gate app com.phocinae.gate",
+          "signature": "GpuOptions precision=FP16_WITH_FP32_ACCUM; int8 EMBEDDING_LOOKUP table in the graph (input_ids); a debug test app",
           "total_ops": 1804,
           "ttft_ms": null
         },
@@ -329,7 +329,7 @@
           },
           "error": null,
           "evidence": [
-            "Debug gate app com.phocinae.gate (android/gate/, Kotlin CompiledModel 2.2.0), one cold process per run, fixture ids + markers pushed as JSON, the host token-table lookup (embeds form) outside the measured interval; measured interval = input writes + run + output readback per row.",
+            "Debug test app (Kotlin CompiledModel 2.2.0), one cold process per run, fixture ids + markers pushed as JSON, the host token-table lookup (embeds form) outside the measured interval; measured interval = input writes + run + output readback per row.",
             "parity vs the publisher's fp32 PyTorch (phocinae-server 0.1.5 Engine; scripts/device_compare.py): same answer on 602/602 non-near-tie test rows and 19/20 near ties (reference top-2 gap <= 0.02), max |dp| 0.0066, mean 7.1e-04 over 853 rows (test + reversed-order + control); bar (argmax 100 % on non-near-tie rows, max |dp| <= 0.02, mean <= 0.002): PASS.",
             "output_match = element rule |out - ref| <= max(1e-5, 1e-3 * |ref|) over 2186 option logits of the 622 test rows against the PyTorch logits: 1815 violations (fp16 weights move logits by up to 0.0297; the bar is on probabilities).",
             "latency_p50_ms = the rested run (thermal status 0, CPU / GPU caps off, 45 s rest): a 181-token row, median of 20 calls after 5 warm-ups = 26.85 ms (min 26.27, max 27.52); the 853-row parity run's warm median was 26.45 ms (a long run caps the GPU to 461 MHz and the CPU to ~1.5 GHz by its end).",
@@ -376,7 +376,7 @@
           "prefill_tokens_per_s": null,
           "provenance": "measured",
           "runs": true,
-          "signature": "GpuOptions precision=FP32; int8 EMBEDDING_LOOKUP table in the graph (input_ids); debug gate app com.phocinae.gate",
+          "signature": "GpuOptions precision=FP32; int8 EMBEDDING_LOOKUP table in the graph (input_ids); a debug test app",
           "total_ops": 1804,
           "ttft_ms": null
         },
@@ -401,7 +401,7 @@
           },
           "error": null,
           "evidence": [
-            "Debug gate app com.phocinae.gate (android/gate/, Kotlin CompiledModel 2.2.0), one cold process per run, fixture ids + markers pushed as JSON, the host token-table lookup (embeds form) outside the measured interval; measured interval = input writes + run + output readback per row.",
+            "Debug test app (Kotlin CompiledModel 2.2.0), one cold process per run, fixture ids + markers pushed as JSON, the host token-table lookup (embeds form) outside the measured interval; measured interval = input writes + run + output readback per row.",
             "parity vs the publisher's fp32 PyTorch (phocinae-server 0.1.5 Engine; scripts/device_compare.py): same answer on 602/602 non-near-tie test rows and 19/20 near ties (reference top-2 gap <= 0.02), max |dp| 0.0090, mean 7.7e-04 over 853 rows (test + reversed-order + control); bar (argmax 100 % on non-near-tie rows, max |dp| <= 0.02, mean <= 0.002): PASS.",
             "output_match = element rule |out - ref| <= max(1e-5, 1e-3 * |ref|) over 2186 option logits of the 622 test rows against the PyTorch logits: 1889 violations (fp16 weights move logits by up to 0.0283; the bar is on probabilities).",
             "latency_p50_ms = the parity run's warm median (17.51 ms over 853 rows, min 16.72, max 19.78); no rested run for this form (the parity run heats the phone).",
@@ -442,7 +442,7 @@
           "prefill_tokens_per_s": null,
           "provenance": "measured",
           "runs": true,
-          "signature": "QualcommOptions JIT (HTP, BURST); int8 EMBEDDING_LOOKUP table in the graph (input_ids); debug gate app com.phocinae.gate",
+          "signature": "QualcommOptions JIT (HTP, BURST); int8 EMBEDDING_LOOKUP table in the graph (input_ids); a debug test app",
           "total_ops": 1804,
           "ttft_ms": null
         },

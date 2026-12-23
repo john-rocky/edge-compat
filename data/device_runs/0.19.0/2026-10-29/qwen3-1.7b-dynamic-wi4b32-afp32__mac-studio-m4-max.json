@@ -3,7 +3,7 @@
   "artifact_sha256": "2a72330b504a6596d53a2c00923c57173b10f1b83e6a541213ffec08d1fc5de8",
   "device": "mac-studio-m4-max",
   "model_id": "qwen3-1.7b-dynamic-wi4b32-afp32",
-  "notes": "The 1.7B file the dashboard's GPU row keeps; unchanged by the replacement.",
+  "notes": "The 1.7B file.",
   "quantization": "dynamic INT4 (block-32 weights, FP32 activations), the card's LiteRT Torch export with composite ops for RoPE, fused QKV and fused gate / up, static prefill memory allocation",
   "results": [
     {

@@ -11,7 +11,7 @@
     "command": "from litert_torch.generative.export_hf.export import export; export(model='Qwen/Qwen3-4B-Thinking-2507', output_dir='out', quantization_recipe='qwen3_int4_block128_octav.json', cache_length=4096, externalize_embedder=True) (HF card Conversion snippet)",
     "quantization": "int4 blockwise-128 + OCTAV, symmetric; embeddings INT8 (externalized); KV cache 4096 (HF card Conversion)",
     "tool": "litert-torch export_hf (official converter; standard Qwen3ForCausalLM on the existing Qwen3 path, no custom graph code) (HF card Conversion)",
-    "tool_version": "TODO (the HF card names the converter but not its version; no export log in the sources)"
+    "tool_version": "not recorded"
   },
   "cross_runtime": [],
   "delegation": null,
@@ -359,7 +359,7 @@
             "749 composite decomposition subgraphs (odml.*) delegated to TfLiteXNNPackDelegate one by one (lines not repeated here); the larger line per signature is the graph after the composite inline that runs the prompt",
             "process 2026-10-05T21:01:54+09:00: Prefill speed:        96.35 tokens/s; Decode speed:         15.99 tokens/s; Init time:            2.0929 s; Time to first token:  0.4791 s (load averages before: 4.27 3.94 3.74)",
             "process 2026-10-05T21:02:12+09:00: Prefill speed:        96.13 tokens/s; Decode speed:         16.00 tokens/s; Init time:            2.0966 s; Time to first token:  0.4777 s (load averages before: 4.36 3.99 3.77)",
-            "command: litert-lm benchmark model.litertlm --backend cpu -p 16 -d 32 --cache no --verbose (one process per run, 2 runs, median taken; harness sup_cardbench_mac.sh, GPU runs inside the shared _GPU_LOCK window)",
+            "command: litert-lm benchmark model.litertlm --backend cpu -p 16 -d 32 --cache no --verbose (one process per run, 2 runs, median taken)",
             "litert-lm benchmark runs the prefill twice: 'Time to first token' is the first prefill plus one decode step, 'Prefill speed' is the second (v0.17.1 runtime/core/session_advanced.cc)"
           ],
           "failure_class": null,
@@ -418,7 +418,7 @@
             "749 composite decomposition subgraphs (odml.*) delegated to TfLiteXNNPackDelegate one by one (lines not repeated here); the larger line per signature is the graph after the composite inline that runs the prompt",
             "process 2026-10-05T20:59:45+09:00: Prefill speed:        113.18 tokens/s; Decode speed:         18.32 tokens/s; Init time:            2.0982 s; Time to first token:  2.5671 s (load averages before: 3.31 3.77 3.67)",
             "process 2026-10-05T21:01:03+09:00: Prefill speed:        113.40 tokens/s; Decode speed:         18.51 tokens/s; Init time:            2.1151 s; Time to first token:  2.5674 s (load averages before: 4.31 3.90 3.72)",
-            "command: litert-lm benchmark model.litertlm --backend cpu -p 256 -d 256 --cache no --verbose (one process per run, 2 runs, median taken; harness sup_cardbench_mac.sh, GPU runs inside the shared _GPU_LOCK window)",
+            "command: litert-lm benchmark model.litertlm --backend cpu -p 256 -d 256 --cache no --verbose (one process per run, 2 runs, median taken)",
             "litert-lm benchmark runs the prefill twice: 'Time to first token' is the first prefill plus one decode step, 'Prefill speed' is the second (v0.17.1 runtime/core/session_advanced.cc)"
           ],
           "failure_class": null,
@@ -477,7 +477,7 @@
             "process 2026-10-05T20:58:49+09:00: Prefill speed:        695.46 tokens/s; Decode speed:         88.04 tokens/s; Init time:            2.1610 s; Time to first token:  0.0385 s (load averages before: 3.00 3.80 3.67)",
             "process 2026-10-05T20:58:56+09:00: Prefill speed:        691.92 tokens/s; Decode speed:         89.65 tokens/s; Init time:            2.1746 s; Time to first token:  0.0371 s (load averages before: 3.15 3.81 3.67)",
             "process 2026-10-05T20:59:02+09:00: Prefill speed:        704.19 tokens/s; Decode speed:         90.21 tokens/s; Init time:            2.1563 s; Time to first token:  0.0374 s (load averages before: 3.46 3.86 3.69)",
-            "command: litert-lm benchmark model.litertlm --backend gpu -p 16 -d 32 --cache no --verbose --activation-data-type fp16 (one process per run, 3 runs, median taken; harness sup_cardbench_mac.sh, GPU runs inside the shared _GPU_LOCK window)",
+            "command: litert-lm benchmark model.litertlm --backend gpu -p 16 -d 32 --cache no --verbose --activation-data-type fp16 (one process per run, 3 runs, median taken)",
             "litert-lm benchmark runs the prefill twice: 'Time to first token' is the first prefill plus one decode step, 'Prefill speed' is the second (v0.17.1 runtime/core/session_advanced.cc)"
           ],
           "failure_class": null,
@@ -536,7 +536,7 @@
             "process 2026-10-05T20:57:57+09:00: Prefill speed:        1098.19 tokens/s; Decode speed:         93.07 tokens/s; Init time:            2.1423 s; Time to first token:  0.2441 s (load averages before: 4.14 4.10 3.76)",
             "process 2026-10-05T20:58:17+09:00: Prefill speed:        1099.84 tokens/s; Decode speed:         92.09 tokens/s; Init time:            2.1747 s; Time to first token:  0.2445 s (load averages before: 3.62 3.98 3.73)",
             "process 2026-10-05T20:58:36+09:00: Prefill speed:        1104.77 tokens/s; Decode speed:         91.88 tokens/s; Init time:            2.1768 s; Time to first token:  0.2435 s (load averages before: 3.45 3.91 3.71)",
-            "command: litert-lm benchmark model.litertlm --backend gpu -p 256 -d 256 --cache no --verbose --activation-data-type fp16 (one process per run, 3 runs, median taken; harness sup_cardbench_mac.sh, GPU runs inside the shared _GPU_LOCK window)",
+            "command: litert-lm benchmark model.litertlm --backend gpu -p 256 -d 256 --cache no --verbose --activation-data-type fp16 (one process per run, 3 runs, median taken)",
             "litert-lm benchmark runs the prefill twice: 'Time to first token' is the first prefill plus one decode step, 'Prefill speed' is the second (v0.17.1 runtime/core/session_advanced.cc)"
           ],
           "failure_class": null,
@@ -637,7 +637,7 @@
     "task": "text-generation"
   },
   "pitfalls": [
-    "Reasoning model (thinking on by default in the 2507 release); this repo's rows are the Mac compat/gpu_audit runs, the S26 CPU row of 2026-09-05 and the Pi 5 CPU row (device runs).",
+    "Reasoning model (thinking on by default in the 2507 release); this repo's rows are the Mac runs, the S26 CPU row of 2026-09-05 and the Pi 5 CPU row (device runs).",
     "License Apache-2.0, inherited from Qwen/Qwen3-4B-Thinking-2507 (HF card License).",
     "LiteRT-LM .litertlm bundle: LiteRT.js cannot run it, so delegation stays null and there is no browser block; device rows come from data/device_runs/ (Pi 5 / S26 / Pixel 8a / Mac / iPhone as measured)."
   ],

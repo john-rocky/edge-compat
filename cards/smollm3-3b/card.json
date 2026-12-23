@@ -11,7 +11,7 @@
     "command": "CACHE=4096 EXTERNALIZE_EMBEDDER=1 export_simple_template.py HuggingFaceTB/SmolLM3-3B <out> templates/smollm3_think.jinja BOCTAV4",
     "quantization": "int4 weights, blockwise-32 + OCTAV optimal clipping, symmetric; embedding INT8",
     "tool": "litert-torch (hf-to-litertlm reproduce_llm.sh key `smollm3-3b`)",
-    "tool_version": "TODO"
+    "tool_version": "not recorded"
   },
   "cross_runtime": [],
   "delegation": null,
@@ -637,7 +637,7 @@
             "535 composite decomposition subgraphs (odml.*) delegated to TfLiteXNNPackDelegate one by one (lines not repeated here); the larger line per signature is the graph after the composite inline that runs the prompt",
             "process 2026-10-05T20:41:42+09:00: Prefill speed:        129.67 tokens/s; Decode speed:         21.38 tokens/s; Init time:            2.7825 s; Time to first token:  0.5350 s (load averages before: 4.36 3.43 3.19)",
             "process 2026-10-05T20:41:59+09:00: Prefill speed:        130.25 tokens/s; Decode speed:         21.54 tokens/s; Init time:            2.7331 s; Time to first token:  0.5483 s (load averages before: 4.22 3.44 3.20)",
-            "command: litert-lm benchmark SmolLM3-3B_q4_block32_ekv4096.litertlm --backend cpu -p 16 -d 32 --cache no --verbose (one process per run, 2 runs, median taken; harness sup_cardbench_mac.sh, GPU runs inside the shared _GPU_LOCK window)",
+            "command: litert-lm benchmark SmolLM3-3B_q4_block32_ekv4096.litertlm --backend cpu -p 16 -d 32 --cache no --verbose (one process per run, 2 runs, median taken)",
             "litert-lm benchmark runs the prefill twice: 'Time to first token' is the first prefill plus one decode step, 'Prefill speed' is the second (v0.17.1 runtime/core/session_advanced.cc)"
           ],
           "failure_class": null,
@@ -696,7 +696,7 @@
             "535 composite decomposition subgraphs (odml.*) delegated to TfLiteXNNPackDelegate one by one (lines not repeated here); the larger line per signature is the graph after the composite inline that runs the prompt",
             "process 2026-10-05T20:39:57+09:00: Prefill speed:        139.56 tokens/s; Decode speed:         23.84 tokens/s; Init time:            2.7838 s; Time to first token:  2.2245 s (load averages before: 3.34 2.80 2.97)",
             "process 2026-10-05T20:41:00+09:00: Prefill speed:        140.08 tokens/s; Decode speed:         25.22 tokens/s; Init time:            2.8929 s; Time to first token:  2.2335 s (load averages before: 5.23 3.39 3.17)",
-            "command: litert-lm benchmark SmolLM3-3B_q4_block32_ekv4096.litertlm --backend cpu -p 256 -d 256 --cache no --verbose (one process per run, 2 runs, median taken; harness sup_cardbench_mac.sh, GPU runs inside the shared _GPU_LOCK window)",
+            "command: litert-lm benchmark SmolLM3-3B_q4_block32_ekv4096.litertlm --backend cpu -p 256 -d 256 --cache no --verbose (one process per run, 2 runs, median taken)",
             "litert-lm benchmark runs the prefill twice: 'Time to first token' is the first prefill plus one decode step, 'Prefill speed' is the second (v0.17.1 runtime/core/session_advanced.cc)"
           ],
           "failure_class": null,
@@ -755,7 +755,7 @@
             "process 2026-10-05T20:39:09+09:00: Prefill speed:        861.41 tokens/s; Decode speed:         123.58 tokens/s; Init time:            2.6880 s; Time to first token:  0.0344 s (load averages before: 2.34 2.59 2.91)",
             "process 2026-10-05T20:39:16+09:00: Prefill speed:        833.08 tokens/s; Decode speed:         124.94 tokens/s; Init time:            2.7579 s; Time to first token:  0.0372 s (load averages before: 2.52 2.62 2.92)",
             "process 2026-10-05T20:39:23+09:00: Prefill speed:        840.01 tokens/s; Decode speed:         124.74 tokens/s; Init time:            2.6945 s; Time to first token:  0.0346 s (load averages before: 2.47 2.61 2.91)",
-            "command: litert-lm benchmark SmolLM3-3B_q4_block32_ekv4096.litertlm --backend gpu -p 16 -d 32 --cache no --verbose --activation-data-type fp16 (one process per run, 3 runs, median taken; harness sup_cardbench_mac.sh, GPU runs inside the shared _GPU_LOCK window)",
+            "command: litert-lm benchmark SmolLM3-3B_q4_block32_ekv4096.litertlm --backend gpu -p 16 -d 32 --cache no --verbose --activation-data-type fp16 (one process per run, 3 runs, median taken)",
             "litert-lm benchmark runs the prefill twice: 'Time to first token' is the first prefill plus one decode step, 'Prefill speed' is the second (v0.17.1 runtime/core/session_advanced.cc)"
           ],
           "failure_class": null,
@@ -814,7 +814,7 @@
             "process 2026-10-05T20:38:25+09:00: Prefill speed:        1481.58 tokens/s; Decode speed:         131.82 tokens/s; Init time:            2.6867 s; Time to first token:  0.1838 s (load averages before: 1.97 2.57 2.92)",
             "process 2026-10-05T20:38:41+09:00: Prefill speed:        1481.47 tokens/s; Decode speed:         130.63 tokens/s; Init time:            2.6910 s; Time to first token:  0.1846 s (load averages before: 2.10 2.57 2.92)",
             "process 2026-10-05T20:38:58+09:00: Prefill speed:        1476.53 tokens/s; Decode speed:         133.83 tokens/s; Init time:            2.6872 s; Time to first token:  0.1859 s (load averages before: 2.14 2.56 2.91)",
-            "command: litert-lm benchmark SmolLM3-3B_q4_block32_ekv4096.litertlm --backend gpu -p 256 -d 256 --cache no --verbose --activation-data-type fp16 (one process per run, 3 runs, median taken; harness sup_cardbench_mac.sh, GPU runs inside the shared _GPU_LOCK window)",
+            "command: litert-lm benchmark SmolLM3-3B_q4_block32_ekv4096.litertlm --backend gpu -p 256 -d 256 --cache no --verbose --activation-data-type fp16 (one process per run, 3 runs, median taken)",
             "litert-lm benchmark runs the prefill twice: 'Time to first token' is the first prefill plus one decode step, 'Prefill speed' is the second (v0.17.1 runtime/core/session_advanced.cc)"
           ],
           "failure_class": null,
@@ -912,7 +912,7 @@
             "pi5 LLM sweep row: `litert-lm benchmark --backend cpu --cpu-thread-count 4 -p 256 -d 256 --runs 1 --cache memory` (wave-2 driver pi5_llm_bench.py; --cache memory rather than the house --cache no, which OOM-kills every >=1.2B file on the 8 GB Pi — equivalence measured on granite-350m int8, +2-3%), 3 invocations per file with cool-down to <=52 C between them, vcgencmd measure_temp + get_throttled logged per invocation, peak RSS polled from /proc; throughput = median of the three invocations (spread in metrics); a row counts as measured only when the real-generation check (`litert-lm run`, degenerate-output check) passed and every invocation exited 0 with get_throttled 0x0",
             "versions: cpu=Raspberry Pi 5 Model B Rev 1.1, litert-lm=0.16.1, litert-lm-api=0.16.1, platform=Linux-6.18.34+rpt-rpi-2712-aarch64-with-glibc2.41, python=3.13.5",
             "cache mode 'memory'; -p 256 -d 256 --runs 1 --cpu-thread-count 4",
-            "gate ('What is 17 plus 26? Answer with the number only.'): status pass, exit 0, wall 193.1 s, output head \"[thought] Okay, let's see. The user is asking for the sum of 17 and 26. I need t\"",
+            "check ('What is 17 plus 26? Answer with the number only.'): status pass, exit 0, wall 193.1 s, output head \"[thought] Okay, let's see. The user is asking for the sum of 17 and 26. I need t\"",
             "invocation 0: exit=0 wall_s=316.2 temp 51.6->52.7C throttled=0x0 prefill_tps=18.26 decode_tps=2.48 ttft_s=16.3785 init_s=49.1304 peak_rss_mb=3193",
             "invocation 1: exit=0 wall_s=316.2 temp 48.8->54.9C throttled=0x0 prefill_tps=18.38 decode_tps=2.46 ttft_s=16.2956 init_s=48.9598 peak_rss_mb=3194",
             "invocation 2: exit=0 wall_s=318.2 temp 51.0->52.7C throttled=0x0 prefill_tps=18.32 decode_tps=2.45 ttft_s=16.3289 init_s=49.0204 peak_rss_mb=3194"
@@ -961,7 +961,7 @@
   "pitfalls": [
     "Thinking model: the bundle carries the SmolLM3 template with its /think and /no_think controls, not plain ChatML (HF card).",
     "Gallery import: only v1.0.16+ accepts .litertlm directly from Hugging Face; older 1.0.x builds (package com.google.aiedge.gallery) do not (HF card).",
-    "Measured on an 8 GB phone 2026-08-17: fully delegated on Mali OpenCL — 1476/1476 prefill nodes, 1308/1308 decode, zero rejections — and answers correctly. This refutes the earlier standing assumption that a ~2B-and-up dense model cannot use the Pixel 8a GPU at all."
+    "Measured on an 8 GB phone 2026-08-17: fully delegated on Mali OpenCL — 1476/1476 prefill nodes, 1308/1308 decode, zero rejections — and answers correctly."
   ],
   "schema_version": "1.2"
 }

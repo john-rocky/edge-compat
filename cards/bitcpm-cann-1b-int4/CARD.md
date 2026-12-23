@@ -44,11 +44,11 @@ Model-level on-device results — measured behavior of this exact artifact on th
 
 ## Pitfalls
 
-- int4-b32 min-max is a lossless container for BitCPM's ternary QAT weights: per 128-input-channel group the values are {-a, 0, +a} and map onto {-7, 0, +7} with zero rounding decisions (only fp16 per-block-scale rounding, <=4.04e-4 relative). OCTAV is unnecessary here and could deviate (REPORT.md core finding, verified on the checkpoint by verify_ternary.py).
-- Do not generalize this recipe: the same data-free wi4b32_wi8 minmax on the non-ternary MiniCPM5-1B (same family) loses 13 GSM8K points (48 vs 61) — the ternary structure is what makes data-free int4 lossless (REPORT.md results).
+- int4-b32 min-max is a lossless container for BitCPM's ternary QAT weights: per 128-input-channel group the values are {-a, 0, +a} and map onto {-7, 0, +7} with zero rounding decisions (only fp16 per-block-scale rounding, <=4.04e-4 relative). OCTAV is unnecessary here and could deviate (verified on the checkpoint by verify_ternary.py).
+- Do not generalize this recipe: the ternary structure is what makes data-free int4 lossless.
 - Tokenizer trap (MiniCPM4 family): the raw SentencePiece model lacks <|im_end|> (id 73440), so generation never hits a registered stop — the bundle must carry an SP model extended with the HF added tokens (fix_sp_added_tokens.py, +8 USER_DEFINED pieces -> 73448; convert_bitcpm.sh step 5).
 - The 1B HF repo ships no added_tokens.json (synthesized from tokenizer_config), and longrope must be made static for torch.export: long==short factors with factor 1, so stripping @dynamic_rope_update is exact (prep_bitcpm_as_llama.py + export_static_longrope.py docstring).
-- Mac GPU bench numbers for this file swing with thermal/system load (alternating runs 1015/59.9 -> 2016/105.5 tok/s): only matched back-to-back pairs or median-of-N are comparable; never compare against a bench recorded on another day (REPORT.md results).
+- Mac GPU bench numbers for this file swing with thermal/system load (alternating runs 1015/59.9 -> 2016/105.5 tok/s): only matched back-to-back pairs or median-of-N are comparable; never compare against a bench recorded on another day.
 
 ---
 

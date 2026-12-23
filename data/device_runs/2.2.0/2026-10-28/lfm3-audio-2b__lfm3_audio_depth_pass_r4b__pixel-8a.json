@@ -3,7 +3,7 @@
   "artifact_sha256": "5f684777daf8c73dc4a95b314fe559cb329f8a7976791ed7ecfdfa78ae93dfe7",
   "device": "pixel-8a",
   "model_id": "lfm3-audio-2b__lfm3_audio_depth_pass_r4b",
-  "notes": "lfm3_audio_depth_pass_r4b.tflite of litert-community/LFM3-Audio-2B-LiteRT (LiquidAI/LFM3-Audio-2B at revision 9d49701c, LFM Open License v1.0): speech output: one depth-decoder pass (three passes reveal the 12 codes of a frame). Published as litert-community/LFM3-Audio-2B-LiteRT (upload commit 976325ac, main 32c07192; anonymous Hub read 2026-10-30T21:51:09+09:00, each LFS oid and size = artifact_sha256). Runner rows (Pixel 8a <serial>): the r17 C-API runner, one process per run (run r4b p2 / p3); the app rows are on 2.3.0 / 2026-10-29. The Mac timing rows and the Pixel 8a text decode on the card ran earlier builds with the same decoder bytes that were not published, so they have no record.",
+  "notes": "lfm3_audio_depth_pass_r4b.tflite of litert-community/LFM3-Audio-2B-LiteRT (LiquidAI/LFM3-Audio-2B at revision 9d49701c, LFM Open License v1.0): speech output: one depth-decoder pass (three passes reveal the 12 codes of a frame). Published as litert-community/LFM3-Audio-2B-LiteRT (upload commit 976325ac, main 32c07192; anonymous Hub read 2026-10-30T21:51:09+09:00, each LFS oid and size = artifact_sha256). Runner rows (Pixel 8a <serial>): the C-API runner, one process per run; the app rows are on 2.3.0 / 2026-10-29.",
   "quantization": "float32",
   "results": [
     {
@@ -25,7 +25,7 @@
       "evidence": [
         "harness: runner 102a0f0a815df1a2… 3247448 B and libs: 12/12 OK; one process per run; one call = write the inputs + run + read the outputs back (latency_p50_ms = that median; run_ms = the run alone)",
         "Replacing [354, 360, 'TfLiteXNNPackDelegate', 4], ready 'clean; rested 6s since 20:57:01', memory 'VmHWM_max_kB 516980 VmSwap_max_kB 0 MemAvailable_min_kB 3845276 mali_total_gpu_mem_max_B 256622592'",
-        "output_match = the part line R7: masked argmax 48 / 48 equal and cos min 1.00000000 >= 0.9999 against the same graph on the Mac CPU"
+        "output_match = masked argmax 48 / 48 equal and cos min 1.00000000 >= 0.9999 against the same graph on the Mac CPU"
       ],
       "failure_class": null,
       "full_delegation": false,
@@ -53,7 +53,7 @@
       "prefill_tokens_per_s": null,
       "provenance": "measured",
       "runs": true,
-      "signature": "C-API runner, CPU (XNNPACK, the runner's default threads), 30 timed calls after the parity pass (run r4b hold p2, run P2_cpu_dpass)",
+      "signature": "C-API runner, CPU (XNNPACK, the runner's default threads), 30 timed calls after the parity pass (run P2_cpu_dpass)",
       "total_ops": 360,
       "ttft_ms": null
     },
@@ -76,7 +76,7 @@
       "evidence": [
         "harness: runner 102a0f0a815df1a2… 3247448 B and libs: 12/12 OK; one process per run; one call = write the inputs + run + read the outputs back (latency_p50_ms = that median; run_ms = the run alone)",
         "Replacing [354, 360, 'TfLiteXNNPackDelegate', 4], ready 'clean; rested 34s since 21:14:54', memory 'VmHWM_max_kB 516900 VmSwap_max_kB 0 MemAvailable_min_kB 3798652 mali_total_gpu_mem_max_B 296120320'",
-        "output_match = the part line R7: masked argmax 48 / 48 equal and cos min 1.00000000 >= 0.9999 against the same graph on the Mac CPU"
+        "output_match = masked argmax 48 / 48 equal and cos min 1.00000000 >= 0.9999 against the same graph on the Mac CPU"
       ],
       "failure_class": null,
       "full_delegation": false,
@@ -104,7 +104,7 @@
       "prefill_tokens_per_s": null,
       "provenance": "measured",
       "runs": true,
-      "signature": "C-API runner, CPU (XNNPACK, the runner's default threads), 30 timed calls after the parity pass (run r4b hold p3, run P3_cpu_dpass)",
+      "signature": "C-API runner, CPU (XNNPACK, the runner's default threads), 30 timed calls after the parity pass (run P3_cpu_dpass)",
       "total_ops": 360,
       "ttft_ms": null
     },
@@ -127,7 +127,7 @@
       "evidence": [
         "harness: runner 102a0f0a815df1a2… 3247448 B and libs: 12/12 OK; one process per run; one call = write the inputs + run + read the outputs back (latency_p50_ms = that median; run_ms = the run alone)",
         "Replacing [354, 360, 'TfLiteXNNPackDelegate', 4], ready 'clean; rested 35s since 21:16:51', memory 'VmHWM_max_kB 517248 VmSwap_max_kB 0 MemAvailable_min_kB 3578004 mali_total_gpu_mem_max_B 298536960'",
-        "output_match = the part line R7: masked argmax 48 / 48 equal and cos min 1.00000000 >= 0.9999 against the same graph on the Mac CPU"
+        "output_match = masked argmax 48 / 48 equal and cos min 1.00000000 >= 0.9999 against the same graph on the Mac CPU"
       ],
       "failure_class": null,
       "full_delegation": false,
@@ -155,7 +155,7 @@
       "prefill_tokens_per_s": null,
       "provenance": "measured",
       "runs": true,
-      "signature": "C-API runner, CPU (XNNPACK, the runner's default threads), 30 timed calls after the parity pass (run r4b hold p3, run P3_cpu_dpass2)",
+      "signature": "C-API runner, CPU (XNNPACK, the runner's default threads), 30 timed calls after the parity pass (run P3_cpu_dpass2)",
       "total_ops": 360,
       "ttft_ms": null
     },
@@ -178,7 +178,7 @@
       "evidence": [
         "harness: runner 102a0f0a815df1a2… 3247448 B and libs: 12/12 OK; one process per run; one call = write the inputs + run + read the outputs back (latency_p50_ms = that median; run_ms = the run alone)",
         "Replacing [360, 360, 'LITERT_CL', 1], ready 'clean; rested 14s since 20:55:16', memory 'VmHWM_max_kB 1226128 VmSwap_max_kB 0 MemAvailable_min_kB 3735484 mali_total_gpu_mem_max_B 616648704'",
-        "output_match = the part line R7: masked argmax 48 / 48 equal and cos min 1.00000000 >= 0.9999 against the same graph on the Mac CPU"
+        "output_match = masked argmax 48 / 48 equal and cos min 1.00000000 >= 0.9999 against the same graph on the Mac CPU"
       ],
       "failure_class": null,
       "full_delegation": true,
@@ -206,7 +206,7 @@
       "prefill_tokens_per_s": null,
       "provenance": "measured",
       "runs": true,
-      "signature": "C-API runner, GPU accelerator at fp32 precision, 30 timed calls after the parity pass (run r4b hold p2, run P2_g32_dpass)",
+      "signature": "C-API runner, GPU accelerator at fp32 precision, 30 timed calls after the parity pass (run P2_g32_dpass)",
       "total_ops": 360,
       "ttft_ms": null
     }

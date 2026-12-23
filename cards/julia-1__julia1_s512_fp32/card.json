@@ -109,7 +109,7 @@
           },
           "error": null,
           "evidence": [
-            "Debug gate app com.julia.gate (android_gate/, Kotlin CompiledModel 2.2.0), one cold process per run, fixture ids + markers pushed as JSON, host token-table lookup outside the timed interval; timed interval = input writes + run + output readback per row.",
+            "Debug test app (Kotlin CompiledModel 2.2.0), one cold process per run, fixture ids + markers pushed as JSON, host token-table lookup outside the timed interval; timed interval = input writes + run + output readback per row.",
             "conditions: before thermal status 0, battery 34.2 C; after thermal status 0, battery 38.6 C; screen on, USB powered, no cool-start wait.",
             "parity vs the author's implementation (scripts/device_compare.py): same winning option on 706/706 rows (306 boundary = reference top-1 < 0.9); max |dprob| 5e-05; rows over 0.01: 0.",
             "output_match = shared element rule |out - ref| <= max(1e-5, 1e-3 * |ref|) against the Mac ai-edge-litert CPU check of the same graph bytes and the same host table on the same ids: 7 violating of 2555 compared option logits, max |d| 0.0003260374069213867.",
@@ -146,7 +146,7 @@
           "prefill_tokens_per_s": null,
           "provenance": "measured",
           "runs": true,
-          "signature": "GpuOptions precision=FP32; host f32 token table; debug gate app com.julia.gate",
+          "signature": "GpuOptions precision=FP32; host f32 token table; debug test app",
           "total_ops": 1704,
           "ttft_ms": null
         },
@@ -171,7 +171,7 @@
           },
           "error": null,
           "evidence": [
-            "Debug gate app com.julia.gate (android_gate/, Kotlin CompiledModel 2.2.0), one cold process per run, fixture ids + markers pushed as JSON, host token-table lookup outside the timed interval; timed interval = input writes + run + output readback per row.",
+            "Debug test app (Kotlin CompiledModel 2.2.0), one cold process per run, fixture ids + markers pushed as JSON, host token-table lookup outside the timed interval; timed interval = input writes + run + output readback per row.",
             "conditions: before thermal status 1, battery 38.2 C; after thermal status 2, battery 41.3 C; screen on, USB powered, no cool-start wait.",
             "parity vs the author's implementation (scripts/device_compare.py): same winning option on 706/706 rows (306 boundary = reference top-1 < 0.9); max |dprob| 0.0077; rows over 0.01: 0.",
             "output_match = shared element rule |out - ref| <= max(1e-5, 1e-3 * |ref|) against the Mac ai-edge-litert CPU check of the same graph bytes and the same host table on the same ids: 6 violating of 2555 compared option logits, max |d| 0.0004076957702636719.",
@@ -209,7 +209,7 @@
           "prefill_tokens_per_s": null,
           "provenance": "measured",
           "runs": true,
-          "signature": "GpuOptions precision=FP32; host fp16 token table (shipped form); debug gate app com.julia.gate",
+          "signature": "GpuOptions precision=FP32; host fp16 token table (shipped form); debug test app",
           "total_ops": 1704,
           "ttft_ms": null
         },
@@ -234,7 +234,7 @@
           },
           "error": null,
           "evidence": [
-            "Debug gate app com.julia.gate (android_gate/, Kotlin CompiledModel 2.2.0), one cold process per run, fixture ids + markers pushed as JSON, host token-table lookup outside the timed interval; timed interval = input writes + run + output readback per row.",
+            "Debug test app (Kotlin CompiledModel 2.2.0), one cold process per run, fixture ids + markers pushed as JSON, host token-table lookup outside the timed interval; timed interval = input writes + run + output readback per row.",
             "conditions: before thermal status 2, battery 40.9 C; after thermal status 2, battery 42.8 C; screen on, USB powered, no cool-start wait.",
             "parity vs the author's implementation (scripts/device_compare.py): same winning option on 685/706 rows (306 boundary = reference top-1 < 0.9); max |dprob| 0.41806; rows over 0.01: 286.",
             "output_match = shared element rule |out - ref| <= max(1e-5, 1e-3 * |ref|) against the Mac ai-edge-litert CPU check of the same graph bytes and the same host table on the same ids: 2388 violating of 2555 compared option logits, max |d| 2.629793167114258.",
@@ -272,7 +272,7 @@
           "prefill_tokens_per_s": null,
           "provenance": "measured",
           "runs": true,
-          "signature": "QualcommOptions JIT (first compile, no cache); host f32 token table; debug gate app com.julia.gate",
+          "signature": "QualcommOptions JIT (first compile, no cache); host f32 token table; debug test app",
           "total_ops": 1,
           "ttft_ms": null
         },
@@ -292,8 +292,8 @@
     "The graph takes host-built inputs: inputs_embeds [1,512,384] from julia1_token_table_fp16.bin ([256000,384] little-endian float16 rows, padding positions included), attention_mask [1,512] (1 real / 0 pad), qtype_onehot [1,3] (choice / score / noul); output token_logits [1,512], read at the <mask> marker positions; softmax at temperature 1 runs on the host (card 'Host contract').",
     "Sequence: <bos> '{type} question: {question}' <eos> <mask> ' option0' <mask> ' option1' … <eos> state <eos>; 2 to 20 options, at most 48 tokens each; a request that does not fit raises an error, nothing is truncated (35 of the 2,000 typed-decisions questions need more than 512 tokens and fit the S1024 graph) (card 'Host contract').",
     "The graph computes LayerNorm on x*2^-k with eps*2^-2k (k = 8 in layers 12-21 and the final norm, k = 2 in the head and scorer norms), uses -1e4 attention masks and scales q by 1/8 before QK^T; exact in fp32 (bit-identical token logits), finite but not the same answers in fp16 (card 'fp16 and the NPU', 'Provenance').",
-    "The float16 token table changes no answer and moves probabilities by up to 0.0077 (desktop CPU and S26 GPU); the host lookup is outside the measured graph time (Kotlin loop 19.0 ms float32 table / 23.6 ms float16 table per question in the gate app) (card 'Files', 'Measured quality and performance').",
-    "Validated against the author's runtime (CPU FP32), not task accuracy; one phone (Galaxy S26 SM-S942Q, LiteRT 2.2.0 Kotlin CompiledModel); English text only; S26 GPU explicit FP32: 706/706 same answers with the shipped float16 table (max probability difference 0.0077, median 111.8 / 112.1 ms, second session) and 706/706 with a float32 table (0.00005, 80.7 ms, first session); desktop CPU 2,065/2,065 rows (card 'Limits', 'Measured quality and performance')."
+    "The float16 token table changes no answer and moves probabilities by up to 0.0077 (desktop CPU and S26 GPU); the host lookup is outside the measured graph time (Kotlin loop 19.0 ms float32 table / 23.6 ms float16 table per question in the test app) (card 'Files', 'Measured quality and performance').",
+    "Validated against the author's runtime (CPU FP32), not task accuracy; one phone (Galaxy S26 SM-S942Q, LiteRT 2.2.0 Kotlin CompiledModel); English text only; S26 GPU explicit FP32: 706/706 same answers with the shipped float16 table (max probability difference 0.0077, median 111.8 / 112.1 ms) and 706/706 with a float32 table (0.00005, 80.7 ms); desktop CPU 2,065/2,065 rows (card 'Limits', 'Measured quality and performance')."
   ],
   "schema_version": "1.2"
 }

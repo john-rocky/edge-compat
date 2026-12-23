@@ -3,7 +3,7 @@
   "artifact_sha256": "b1ea62f74651f4d99c9d26e52d78a698bd05687b81cbd54c4ae9cdad72b6463b",
   "device": "galaxy-s26",
   "model_id": "d1-omni-2b__d1-omni-2b_tower_g24x24_fp16fc",
-  "notes": "d1-Omni-2B (litert-community/d1-Omni-2B-LiteRT main bbbff8de, created 2026-11-02; card license other (lfm1.0), base model LiquidAI/d1-Omni-2B; anonymous Hub API read 2026-11-03T02:46:35+0900): the `tower` graph, bucket `G24x24`, form `fp16fc` (the fp16-FC). Hub file `d1-omni-2b_tower_G24x24_fp16fc.tflite` 377,915,232 B; artifact_sha256 = its LFS oid = the phone's read-back in each run's hold. Signature `tower`; its I/O as the app read it: inputs patches float32 [1,576,768], valid float32 [1,576,1] -> outputs features float32 [1,144,2048]. Measured on the Galaxy S26 (SM-S942Q) (device holds of runs r8): one result per run, and per timing set in a timing run. output_match is null on every result: the work compares each row with its own Mac Metal fp32 run of the same rows (metrics.vs_mac_metal_fp32_*: max |d| and the smallest cosine over the rows with the same input bytes), not with a CPU reference of the same bytes under the element rule.",
+  "notes": "d1-Omni-2B (litert-community/d1-Omni-2B-LiteRT main bbbff8de, created 2026-11-02; card license other (lfm1.0), base model LiquidAI/d1-Omni-2B; anonymous Hub API read 2026-11-03T02:46:35+0900): the `tower` graph, bucket `G24x24`, form `fp16fc`. Hub file `d1-omni-2b_tower_G24x24_fp16fc.tflite` 377,915,232 B; artifact_sha256 = its LFS oid = the phone's read-back in each run. Signature `tower`; its I/O as the app read it: inputs patches float32 [1,576,768], valid float32 [1,576,1] -> outputs features float32 [1,144,2048]. Measured on the Galaxy S26 (SM-S942Q): one result per run, and per timing set in a timing run. output_match is null on every result: each row is compared with its own Mac Metal fp32 run of the same rows (metrics.vs_mac_metal_fp32_*: max |d| and the smallest cosine over the rows with the same input bytes), not with a CPU reference of the same bytes under the element rule.",
   "quantization": null,
   "results": [
     {
@@ -23,7 +23,7 @@
       },
       "error": null,
       "evidence": [
-        "the gate app r10 (com.mlboydaisuke.d1omni.gate, Kotlin CompiledModel on LiteRT 2.2.0 from Maven; APK sha256 0b6d6f70ac0cf4c7…, the APK its run config installs), one app process per run; per call = write every input + CompiledModel.run() + read every output (the app's write_run_read_ms; the GPU's run() returns before the compute ends and the read waits for it)",
+        "the test app (com.mlboydaisuke.d1omni.gate, Kotlin CompiledModel on LiteRT 2.2.0 from Maven; APK sha256 0b6d6f70ac0cf4c7…, the APK its run config installs), one app process per run; per call = write every input + CompiledModel.run() + read every output (the app's write_run_read_ms; the GPU's run() returns before the compute ends and the read waits for it)",
         "file measured: d1-omni-2b_tower_G24x24_fp16fc.tflite = litert-community/d1-Omni-2B-LiteRT `d1-omni-2b_tower_G24x24_fp16fc.tflite` (377,915,232 B), LFS oid b1ea62f74651f4d99c9d26e52d78a698bd05687b81cbd54c4ae9cdad72b6463b (Hub tree read 2026-11-03T02:46:35+0900); the phone's copy read back equal (MATCH)",
         "(app pid 15536): `11-02 09:50:52.678 15536 15578 I tflite  : Replacing 824 out of 824 node(s) with delegate (LITERT_CL) node, yielding 1 partitions for subgraph 0 (main).`",
         "Run s8_twG24x24 started 2026-11-02 09:50:51 JST, ready check `clean; rested 42s since 09:50:09`; build Android 16 BP4A.251205.006.S942QOPS1AZH9",
@@ -68,7 +68,7 @@
       "prefill_tokens_per_s": null,
       "provenance": "measured",
       "runs": true,
-      "signature": "GPU (ML Drift OpenCL) precision FP32; gate app r10; gate mode, 6 row(s) of twG24x24.json; run r8 hold s8 run s8_twG24x24",
+      "signature": "GPU (ML Drift OpenCL) precision FP32; test app; gate mode, 6 row(s) of twG24x24.json; run s8_twG24x24",
       "total_ops": 824,
       "ttft_ms": null
     },
@@ -89,7 +89,7 @@
       },
       "error": null,
       "evidence": [
-        "the gate app r10 (com.mlboydaisuke.d1omni.gate, Kotlin CompiledModel on LiteRT 2.2.0 from Maven; APK sha256 0b6d6f70ac0cf4c7…, the APK its run config installs), one app process per run; per call = write every input + CompiledModel.run() + read every output (the app's write_run_read_ms; the GPU's run() returns before the compute ends and the read waits for it)",
+        "the test app (com.mlboydaisuke.d1omni.gate, Kotlin CompiledModel on LiteRT 2.2.0 from Maven; APK sha256 0b6d6f70ac0cf4c7…, the APK its run config installs), one app process per run; per call = write every input + CompiledModel.run() + read every output (the app's write_run_read_ms; the GPU's run() returns before the compute ends and the read waits for it)",
         "file measured: d1-omni-2b_tower_G24x24_fp16fc.tflite = litert-community/d1-Omni-2B-LiteRT `d1-omni-2b_tower_G24x24_fp16fc.tflite` (377,915,232 B), LFS oid b1ea62f74651f4d99c9d26e52d78a698bd05687b81cbd54c4ae9cdad72b6463b (Hub tree read 2026-11-03T02:46:35+0900); the phone's copy read back equal (MATCH)",
         "(app pid 16116): `11-02 09:52:06.023 16116 16141 I tflite  : Replacing 824 out of 824 node(s) with delegate (LITERT_CL) node, yielding 1 partitions for subgraph 0 (main).`",
         "Run s8t_tmG24x24 started 2026-11-02 09:52:04 JST, ready check `clean; rested 64s since 09:51:00`; build Android 16 BP4A.251205.006.S942QOPS1AZH9",
@@ -125,7 +125,7 @@
       "prefill_tokens_per_s": null,
       "provenance": "measured",
       "runs": true,
-      "signature": "GPU (ML Drift OpenCL) precision FP32; gate app r10; timing mode, set 384px (single, 1 row(s) per request); run r8 hold s8 run s8t_tmG24x24",
+      "signature": "GPU (ML Drift OpenCL) precision FP32; test app; timing mode, set 384px (single, 1 row(s) per request); run s8t_tmG24x24",
       "total_ops": 824,
       "ttft_ms": null
     }

@@ -24,7 +24,7 @@
       "error": null,
       "evidence": [
         "artifact: litert-community/Qwen3-0.6B `Qwen3-0.6B_dynamic_wi4b32_afp32.litertlm` at main since 2026-10-31 (commit 2670e142a0d16a1b685be6604e5b4f2b31a826d7, the replacement under the kept name): LFS sha256 bf1aba9ce8d963124407353c6aa4cbf72eba78db21ae133de983eac672ce83e0, 343490560 B (anonymous Hub API tree read 2026-10-31 14:20 JST)",
-        "input: \"input N06E Qwen3-0.6B_dynamic_wi4b32_afp32_gpu_composites.litertlm 343490560 B sha256 bf1aba9ce8d96312 = recorded\" (the R7 file Qwen3-0.6B_dynamic_wi4b32_afp32_gpu_composites.litertlm)",
+        "input: \"input N06E Qwen3-0.6B_dynamic_wi4b32_afp32_gpu_composites.litertlm 343490560 B sha256 bf1aba9ce8d96312 = recorded\"",
         "runtime: litert-lm 0.19.0 + litert-lm-api 0.19.0 from PyPI (liblitert-lm.dylib 0e1eba3a…; CPU = XNNPACK)",
         "benchmark: `litert-lm benchmark <Qwen3-0.6B_dynamic_wi4b32_afp32_gpu_composites.litertlm> --backend cpu -p 1024 -d 256 --max-num-tokens 2048 --runs 1 --cache no`, 3 fresh processes, one run each; cell = the median over the processes; in its own Mac measurement window",
         "(2026-10-30 14:08:41 JST): Prefill speed 563.88 tokens/s, Decode speed 51.42 tokens/s, Time to first token 1.8354 s, rc 0",
@@ -76,7 +76,7 @@
       "error": null,
       "evidence": [
         "artifact: litert-community/Qwen3-0.6B `Qwen3-0.6B_dynamic_wi4b32_afp32.litertlm` at main since 2026-10-31 (commit 2670e142a0d16a1b685be6604e5b4f2b31a826d7, the replacement under the kept name): LFS sha256 bf1aba9ce8d963124407353c6aa4cbf72eba78db21ae133de983eac672ce83e0, 343490560 B (anonymous Hub API tree read 2026-10-31 14:20 JST)",
-        "input: \"input N06E Qwen3-0.6B_dynamic_wi4b32_afp32_gpu_composites.litertlm 343490560 B sha256 bf1aba9ce8d96312 = recorded\" (the R7 file Qwen3-0.6B_dynamic_wi4b32_afp32_gpu_composites.litertlm)",
+        "input: \"input N06E Qwen3-0.6B_dynamic_wi4b32_afp32_gpu_composites.litertlm 343490560 B sha256 bf1aba9ce8d96312 = recorded\"",
         "runtime: litert-lm 0.19.0 + litert-lm-api 0.19.0 from PyPI (liblitert-lm.dylib 0e1eba3a…; GPU = WebGPU)",
         "benchmark: `litert-lm benchmark <Qwen3-0.6B_dynamic_wi4b32_afp32_gpu_composites.litertlm> --backend gpu -p 1024 -d 256 --max-num-tokens 2048 --runs 1 --cache no`, 3 fresh processes, one run each; cell = the median over the processes; in its own Mac measurement window",
         "(2026-10-30 14:06:44 JST): Prefill speed 10759.83 tokens/s, Decode speed 395.08 tokens/s, Time to first token 0.0977 s, rc 0",

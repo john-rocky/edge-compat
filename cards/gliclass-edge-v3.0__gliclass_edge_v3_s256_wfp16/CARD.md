@@ -62,11 +62,11 @@ Model-level on-device results — measured behavior of this exact artifact on th
 
 | Device | Accelerator | Status | Full delegation | Output match | Prompt (tokens) | Latency p50 (ms) | Prefill tok/s | Decode tok/s | TTFT (ms) | Peak mem (MB) | Environment | Date | Provenance |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| galaxy-s26 | gpu_mldrift | output_mismatch | yes | MISMATCH | sig:GpuOptions precision=FP32; debug gate app com.gliclass.gate | 8.332084 | - | - | - | - | Galaxy S26 (SM-S942Q) · Qualcomm SM8850 · litert 2.2.0 · Android 16 (SDK 36) | 2026-10-02 | measured |
+| galaxy-s26 | gpu_mldrift | output_mismatch | yes | MISMATCH | sig:GpuOptions precision=FP32; a debug test app | 8.332084 | - | - | - | - | Galaxy S26 (SM-S942Q) · Qualcomm SM8850 · litert 2.2.0 · Android 16 (SDK 36) | 2026-10-02 | measured |
 
 ## Pitfalls
 
-- Weight storage does not set the GPU compute precision: request GpuOptions(precision = FP32). At the default precision the outputs stay finite but the answers move: Galaxy S26 475/482 top labels and 455/482 label sets, Mac Metal 479/469 (card 'Galaxy S26, gate app' and 'fp16, the GPU default precision and the NPU').
+- Weight storage does not set the GPU compute precision: request GpuOptions(precision = FP32). At the default precision the outputs stay finite but the answers move: Galaxy S26 475/482 top labels and 455/482 label sets, Mac Metal 479/469 (card 'Galaxy S26, test app' and 'fp16, the GPU default precision and the NPU').
 - The graph takes host-built inputs: inputs_embeds [1,256,384] from host_assets/tok_embeddings_fp16.bin ([50370,384] float16 rows upcast to float32, [PAD] 50283 rows at padded positions), attention_mask [1,256] (1 real / 0 pad), label_routing [1,25,256] (row k = 1 at the k-th <<LABEL>> token); output logits [1,1,1,25], slots past the request's labels are ignored; softmax (single-label) or sigmoid >= threshold (multi-label) runs on the host (card 'Host contract').
 - The request string is <<LABEL>>label 1<<LABEL>>label 2…<<SEP>> + prompt + text with nothing between the prompt and the text; tokenize with the source tokenizer.json ([CLS] … [SEP], ByteLevel prefix space per piece between added tokens); at most 25 labels and 256 tokens, longer requests raise an error, nothing is truncated (card 'Host contract', 'Limits').
 - Size option, not the default: on the 552 test requests the float16-weight graphs change 2 near-tie answers (banking77_015, top-2 logits 0.0012 apart; banking77_064, one sigmoid 0.0002 below 0.5) that the float32-weight graphs keep, because the converter folds each LayerNorm scale into the next FULLY_CONNECTED weights and float16 rounds those products by up to 7.7e-4 (card 'fp16, the GPU default precision and the NPU').

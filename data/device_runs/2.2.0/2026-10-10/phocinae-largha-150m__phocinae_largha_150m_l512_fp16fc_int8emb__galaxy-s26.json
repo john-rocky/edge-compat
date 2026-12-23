@@ -25,7 +25,7 @@
       "ttft_ms": null,
       "peak_mem_mb": null,
       "context_length": null,
-      "signature": "CPU XNNPACK 4 threads; int8 EMBEDDING_LOOKUP table in the graph (input_ids); debug gate app com.phocinae.gate",
+      "signature": "CPU XNNPACK 4 threads; int8 EMBEDDING_LOOKUP table in the graph (input_ids); a debug test app",
       "metrics": {
         "fixtures": 2000,
         "argmax_equal_official": 1951,
@@ -54,7 +54,7 @@
         "threads": 4
       },
       "evidence": [
-        "Debug gate app com.phocinae.gate (android/gate/, Kotlin CompiledModel 2.2.0), one cold process per run, fixture ids + markers pushed as JSON, the host token-table lookup (embeds form) outside the measured interval; measured interval = input writes + run + output readback per row.",
+        "Debug test app (Kotlin CompiledModel 2.2.0), one cold process per run, fixture ids + markers pushed as JSON, the host token-table lookup (embeds form) outside the measured interval; measured interval = input writes + run + output readback per row.",
         "parity vs the publisher's fp32 PyTorch (phocinae-server 0.1.5 Engine; scripts/device_compare.py): same answer on 1951/1951 non-near-tie test rows and 45/49 near ties (reference top-2 gap <= 0.02), max |dp| 0.0107, mean 6.1e-04 over 2605 rows (test + reversed-order + control); bar (argmax 100 % on non-near-tie rows, max |dp| <= 0.02, mean <= 0.002): PASS.",
         "output_match = element rule |out - ref| <= max(1e-5, 1e-3 * |ref|) over 7100 option logits of the 2000 test rows against the PyTorch logits: 5665 violations (fp16 weights move logits by up to 0.0340; the bar is on probabilities).",
         "latency_p50_ms = the rested run (thermal status 0, CPU / GPU caps off, 45 s rest): a 323-token row, median of 20 calls after 5 warm-ups = 96.55 ms (min 90.38, max 100.98); the 2605-row parity run's warm median was 219.29 ms (a long run caps the GPU to 461 MHz and the CPU to ~1.5 GHz by its end).",
@@ -94,7 +94,7 @@
       "ttft_ms": null,
       "peak_mem_mb": null,
       "context_length": null,
-      "signature": "GpuOptions precision=FP32; int8 EMBEDDING_LOOKUP table in the graph (input_ids); debug gate app com.phocinae.gate",
+      "signature": "GpuOptions precision=FP32; int8 EMBEDDING_LOOKUP table in the graph (input_ids); a debug test app",
       "metrics": {
         "fixtures": 2000,
         "argmax_equal_official": 1951,
@@ -122,7 +122,7 @@
         "rested_leg_warmups": 5
       },
       "evidence": [
-        "Debug gate app com.phocinae.gate (android/gate/, Kotlin CompiledModel 2.2.0), one cold process per run, fixture ids + markers pushed as JSON, the host token-table lookup (embeds form) outside the measured interval; measured interval = input writes + run + output readback per row.",
+        "Debug test app (Kotlin CompiledModel 2.2.0), one cold process per run, fixture ids + markers pushed as JSON, the host token-table lookup (embeds form) outside the measured interval; measured interval = input writes + run + output readback per row.",
         "parity vs the publisher's fp32 PyTorch (phocinae-server 0.1.5 Engine; scripts/device_compare.py): same answer on 1951/1951 non-near-tie test rows and 45/49 near ties (reference top-2 gap <= 0.02), max |dp| 0.0107, mean 6.1e-04 over 2605 rows (test + reversed-order + control); bar (argmax 100 % on non-near-tie rows, max |dp| <= 0.02, mean <= 0.002): PASS.",
         "output_match = element rule |out - ref| <= max(1e-5, 1e-3 * |ref|) over 7100 option logits of the 2000 test rows against the PyTorch logits: 5665 violations (fp16 weights move logits by up to 0.0340; the bar is on probabilities).",
         "latency_p50_ms = the rested run (thermal status 0, CPU / GPU caps off, 45 s rest): a 323-token row, median of 20 calls after 5 warm-ups = 62.73 ms (min 62.45, max 64.11); the 2605-row parity run's warm median was 132.34 ms (a long run caps the GPU to 461 MHz and the CPU to ~1.5 GHz by its end).",

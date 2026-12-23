@@ -37,7 +37,7 @@
           "error": null,
           "evidence": [
             "binary: Google's prebuilt litert_lm_advanced_main + 6 .so (gs://litert/binaries/latest/android_arm64/litert_lm/, object dated 2026-09-18, 40,382,152 B, sha256 adac974b…)",
-            "r1 hold 2026-10-12 15:55:45-16:03:26 JST: [15:55:59] bundle on device: 6a78c7a2746386f8919476a34ef0ca40d596a5c44e979520fae8318da5cfb1f6 (403416064 B, push 10.6 s) = Mac",
+            "run 2026-10-12 15:55:45-16:03:26 JST: [15:55:59] bundle on device: 6a78c7a2746386f8919476a34ef0ca40d596a5c44e979520fae8318da5cfb1f6 (403416064 B, push 10.6 s) = Mac",
             "bench args: --backend=cpu --model_path=/data/local/tmp/aa1_350m/LFM2.5-350M_int8.litertlm --benchmark=true --benchmark_prefill_tokens=1024 --benchmark_decode_tokens=256 --max_num_tokens=2048 --num_iterations=3 --report_peak_memory_footprint=true --metric_proto_file_path=/data/local/tmp/aa1_350m/metrics.pb",
             "VERBOSE: Replacing 487 out of 560 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 88 partitions for subgraph 0 (prefill_1024).",
             "VERBOSE: Replacing 455 out of 519 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 92 partitions for subgraph 11 (decode).",
@@ -111,7 +111,7 @@
           "error": null,
           "evidence": [
             "binary: Google's prebuilt litert_lm_advanced_main + 6 .so (gs://litert/binaries/latest/android_arm64/litert_lm/, object dated 2026-09-18, 40,382,152 B, sha256 adac974b…)",
-            "r1 hold 2026-10-12 15:55:45-16:03:26 JST: [15:58:59] bundle on device: 6a78c7a2746386f8919476a34ef0ca40d596a5c44e979520fae8318da5cfb1f6 (403416064 B, push 0 s) = Mac",
+            "run 2026-10-12 15:55:45-16:03:26 JST: [15:58:59] bundle on device: 6a78c7a2746386f8919476a34ef0ca40d596a5c44e979520fae8318da5cfb1f6 (403416064 B, push 0 s) = Mac",
             "bench args: --backend=gpu --model_path=/data/local/tmp/aa1_350m/LFM2.5-350M_int8.litertlm --benchmark=true --benchmark_prefill_tokens=1024 --benchmark_decode_tokens=256 --max_num_tokens=2048 --num_iterations=3 --report_peak_memory_footprint=true --metric_proto_file_path=/data/local/tmp/aa1_350m/metrics.pb",
             "VERBOSE: Replacing 560 out of 560 node(s) with delegate (LITERT_CL) node, yielding 1 partitions for subgraph 0 (prefill_1024).",
             "VERBOSE: Replacing 560 out of 560 node(s) with delegate (LITERT_CL) node, yielding 1 partitions for subgraph 1 (prefill_512).",
@@ -340,7 +340,7 @@
           "error": null,
           "evidence": [
             "binary: Google's prebuilt litert_lm_advanced_main + 6 .so (gs://litert/binaries/latest/android_arm64/litert_lm/, object dated 2026-09-18, 40,382,152 B, sha256 adac974b…)",
-            "r1 hold 2026-10-12 15:55:45-16:00:35 JST: [15:56:56] bundle on device: 6a78c7a2746386f8919476a34ef0ca40d596a5c44e979520fae8318da5cfb1f6 (403416064 B, push 0 s) = Mac",
+            "run 2026-10-12 15:55:45-16:00:35 JST: [15:56:56] bundle on device: 6a78c7a2746386f8919476a34ef0ca40d596a5c44e979520fae8318da5cfb1f6 (403416064 B, push 0 s) = Mac",
             "bench args: --backend=cpu --model_path=/data/local/tmp/aa1_350m/LFM2.5-350M_int8.litertlm --benchmark=true --benchmark_prefill_tokens=1024 --benchmark_decode_tokens=256 --max_num_tokens=2048 --num_iterations=3 --report_peak_memory_footprint=true --metric_proto_file_path=/data/local/tmp/aa1_350m/metrics.pb",
             "VERBOSE: Replacing 487 out of 560 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 88 partitions for subgraph 0 (prefill_1024).",
             "VERBOSE: Replacing 455 out of 519 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 92 partitions for subgraph 11 (decode).",
@@ -411,7 +411,7 @@
           "error": null,
           "evidence": [
             "binary: Google's prebuilt litert_lm_advanced_main + 6 .so (gs://litert/binaries/latest/android_arm64/litert_lm/, object dated 2026-09-18, 40,382,152 B, sha256 adac974b…)",
-            "r1 hold 2026-10-12 15:55:45-16:00:35 JST: [15:59:16] bundle on device: 6a78c7a2746386f8919476a34ef0ca40d596a5c44e979520fae8318da5cfb1f6 (403416064 B, push 0 s) = Mac",
+            "run 2026-10-12 15:55:45-16:00:35 JST: [15:59:16] bundle on device: 6a78c7a2746386f8919476a34ef0ca40d596a5c44e979520fae8318da5cfb1f6 (403416064 B, push 0 s) = Mac",
             "bench args: --backend=gpu --model_path=/data/local/tmp/aa1_350m/LFM2.5-350M_int8.litertlm --benchmark=true --benchmark_prefill_tokens=1024 --benchmark_decode_tokens=256 --max_num_tokens=2048 --num_iterations=3 --report_peak_memory_footprint=true --metric_proto_file_path=/data/local/tmp/aa1_350m/metrics.pb",
             "VERBOSE: Replacing 560 out of 560 node(s) with delegate (LITERT_CL) node, yielding 1 partitions for subgraph 0 (prefill_1024).",
             "VERBOSE: Replacing 560 out of 560 node(s) with delegate (LITERT_CL) node, yielding 1 partitions for subgraph 1 (prefill_512).",

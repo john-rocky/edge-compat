@@ -53,8 +53,8 @@ Model-level on-device results — measured behavior of this exact artifact on th
 
 | Device | Accelerator | Status | Full delegation | Output match | Prompt (tokens) | Latency p50 (ms) | Prefill tok/s | Decode tok/s | TTFT (ms) | Peak mem (MB) | Environment | Date | Provenance |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| galaxy-s26 | cpu_xnnpack | pass | yes | pass | sig:CPU XNNPACK 4 threads; gate app com.mlboydaisuke.d1omni.gate (generic mode) | 76.1672915 | - | - | - | 1323.812 | Galaxy S26 (SM-S942Q) · Qualcomm SM8850 (Adreno GPU, Hexagon HTP) · litert 2.2.0 · Android 16 BP4A.251205.006.S942QOPS1AZH9 | 2026-10-22 | measured |
-| galaxy-s26 | gpu_mldrift | pass | yes | - | sig:GpuOptions precision=FP16; gate app com.mlboydaisuke.d1omni.gate (generic mode) | 27.0026565 | - | - | - | 1871.086 | Galaxy S26 (SM-S942Q) · Qualcomm SM8850 (Adreno GPU, Hexagon HTP) · litert 2.2.0 · Android 16 BP4A.251205.006.S942QOPS1AZH9 | 2026-10-22 | measured |
+| galaxy-s26 | cpu_xnnpack | pass | yes | pass | sig:CPU XNNPACK 4 threads; test app (generic mode) | 76.1672915 | - | - | - | 1323.812 | Galaxy S26 (SM-S942Q) · Qualcomm SM8850 (Adreno GPU, Hexagon HTP) · litert 2.2.0 · Android 16 BP4A.251205.006.S942QOPS1AZH9 | 2026-10-22 | measured |
+| galaxy-s26 | gpu_mldrift | pass | yes | - | sig:GpuOptions precision=FP16; test app (generic mode) | 27.0026565 | - | - | - | 1871.086 | Galaxy S26 (SM-S942Q) · Qualcomm SM8850 (Adreno GPU, Hexagon HTP) · litert 2.2.0 · Android 16 BP4A.251205.006.S942QOPS1AZH9 | 2026-10-22 | measured |
 | galaxy-s26 | npu_qnn | pass | yes | - | sig:QualcommOptions JIT (HTP, burst), cold compile cache per run; C-API runner --accel npu+cpu | 15.569500000000001 | - | - | - | - | Galaxy S26 (SM-S942Q) · Qualcomm SM8850 (Adreno GPU, Hexagon HTP) · litert 2.2.0 · Qualcomm QAIRT QNN HTP libraries (libQnnHtp.so v2.47.0.260601114230, v81 skel) + the LiteRT 2.2.0 release's Qualcomm dispatch library and JIT compiler plugin · Android 16 BP4A.251205.006.S942QOPS1AZH9 | 2026-10-22 | measured |
 
 ## Pitfalls

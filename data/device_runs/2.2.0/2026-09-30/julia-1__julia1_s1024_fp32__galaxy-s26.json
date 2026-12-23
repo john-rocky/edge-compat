@@ -25,7 +25,7 @@
       "ttft_ms": null,
       "peak_mem_mb": null,
       "context_length": null,
-      "signature": "GpuOptions precision=FP32; host fp16 token table (shipped form); debug gate app com.julia.gate",
+      "signature": "GpuOptions precision=FP32; host fp16 token table (shipped form); debug test app",
       "metrics": {
         "fixtures": 100,
         "argmax_equal_official": 100,
@@ -42,7 +42,7 @@
         "battery_temp_c_end": 41.9
       },
       "evidence": [
-        "Debug gate app com.julia.gate (android_gate/, Kotlin CompiledModel 2.2.0), one cold process per run, fixture ids + markers pushed as JSON, host token-table lookup outside the timed interval; timed interval = input writes + run + output readback per row.",
+        "Debug test app (Kotlin CompiledModel 2.2.0), one cold process per run, fixture ids + markers pushed as JSON, host token-table lookup outside the timed interval; timed interval = input writes + run + output readback per row.",
         "conditions: before thermal status None, battery 41.3 C; after thermal status None, battery 41.9 C; screen on, USB powered, no cool-start wait.",
         "parity vs the author's implementation (scripts/device_compare.py): same winning option on 100/100 rows (18 boundary = reference top-1 < 0.9); max |dprob| 0.00767; rows over 0.01: 0.",
         "output_match null: no Mac CPU check of these graph bytes holds per-row logits for these ids (keep aggregates only); the argmax / |dprob| metrics against the author's implementation are its own criterion.",

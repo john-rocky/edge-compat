@@ -25,7 +25,7 @@
       "ttft_ms": null,
       "peak_mem_mb": null,
       "context_length": null,
-      "signature": "CPU XNNPACK 4 threads; fp16 token table in the graph (input_ids); gate app com.mlboydaisuke.d1omni.gate (generic mode)",
+      "signature": "CPU XNNPACK 4 threads; fp16 token table in the graph (input_ids); test app (generic mode)",
       "metrics": {
         "fixtures": 273,
         "nonfinite_rows": 0,
@@ -64,11 +64,11 @@
         "timing_leg_compile_ms": 237.703906
       },
       "evidence": [
-        "gate app com.mlboydaisuke.d1omni.gate in generic mode (Kotlin CompiledModel, LiteRT 2.2.0), one cold process per run, the fixture rows pushed as raw tensors, the host token-table lookup (embeds form) done on the Mac before the push; measured interval = input writes + run + output read-back per row.",
+        "test app in generic mode (Kotlin CompiledModel, LiteRT 2.2.0), one cold process per run, the fixture rows pushed as raw tensors, the host token-table lookup (embeds form) done on the Mac before the push; measured interval = input writes + run + output read-back per row.",
         "parity vs the publisher's fp32 stack (sentence-transformers 5.1.2 + transformers 4.57.6, CPU, SDPA math) on the 273 device rows of this window (73 long128, 200 pair): cosine min 0.999990 (p01 0.999998, mean 1.000000), top-1 retrieval 135/135 on non-near-tie queries (1 near ties, reference top-2 gap <= 0.01), pair Spearman 0.999981 over 136 pairs, mask liveness moved, finite True; bar (cos >= 0.999 on every row, top-1 100 %, Spearman >= 0.999, live, finite): PASS.",
-        "output_match = the Mac CPU run of the same file on the same rows (ai-edge-litert 2.2.0 XNNPACK, the chain's mac-baseline step): max |out - mac| 0.00e+00, min cos 1.00000000 over 274 rows; rule max_abs <= 1e-4 and cos >= 0.9999 on the unit-norm 768-d vectors -> True. max_rel_diff is not computed by the chain (null).",
+        "output_match = the Mac CPU run of the same file on the same rows (ai-edge-litert 2.2.0 XNNPACK): max |out - mac| 0.00e+00, min cos 1.00000000 over 274 rows; rule max_abs <= 1e-4 and cos >= 0.9999 on the unit-norm 768-d vectors -> True. max_rel_diff is not computed by the script (null).",
         "latency_p50_ms = the timing run (ready=timing: thermal status before the run Thermal Status: 0; 5 warm-ups then 20 calls on one row, one text per call, write + run + read-back): the 128-token row 41.38 ms (min 40.20, max 43.59), the 32-token row 38.59 ms — the time is the window's, not the text's; compile 238 ms. The 269-row check run's warm median was 81.83 ms.",
-        "conditions: screen on (the gate activity over the keyguard), USB powered, one process per run; thermal status before the run: Thermal Status: 2; compile 355 ms.",
+        "conditions: screen on (the test app's activity over the keyguard), USB powered, one process per run; thermal status before the run: Thermal Status: 2; compile 355 ms.",
         "10-18 11:01:59.623 30559 30584 I tflite  : Replacing 1687 out of 1690 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 2 partitions for subgraph 0 (main)."
       ],
       "env": {
@@ -78,7 +78,7 @@
         "runtime_version": "2.2.0",
         "vendor_sdk": null,
         "machine_label": "galaxy-s26-vela-gate",
-        "os_build": "Android SDK 36 (Build.VERSION.SDK_INT read by the gate app; Build.MODEL SM-S942Q)"
+        "os_build": "Android SDK 36 (Build.VERSION.SDK_INT read by the test app; Build.MODEL SM-S942Q)"
       },
       "date": "2026-10-18",
       "provenance": "measured"
@@ -129,11 +129,11 @@
         "fully_accelerated": 1
       },
       "evidence": [
-        "the LiteRT C-API runner vela_npu_runner (the r17 runner with the Qualcomm QNN HTP libraries pushed to /data/local/tmp/vela_npu), one process per run: the HTP through the Qualcomm compiler plugin (JIT, a fresh cache dir per run).",
+        "the LiteRT C-API runner vela_npu_runner (with the Qualcomm QNN HTP libraries pushed to /data/local/tmp/vela_npu), one process per run: the HTP through the Qualcomm compiler plugin (JIT, a fresh cache dir per run).",
         "parity vs the publisher's fp32 stack (sentence-transformers 5.1.2 + transformers 4.57.6, CPU, SDPA math) on the 273 device rows of this window (73 long128, 200 pair): cosine min 0.999548 (p01 0.999574, mean 0.999989), top-1 retrieval 135/135 on non-near-tie queries (1 near ties, reference top-2 gap <= 0.01), pair Spearman 0.999847 over 136 pairs, mask liveness moved, finite True; bar (cos >= 0.999 on every row, top-1 100 %, Spearman >= 0.999, live, finite): PASS.",
         "output_match null: this harness compares the dumped vectors to the fp32 reference only (no same-graph CPU dump); the per-row cosine metrics carry the comparison.",
         "latency_p50_ms = the runner's latency phase: 5 warm-ups then 20 rounds of one call (fixture 000, fp16 token table in the graph (input_ids)), median 13.076 ms (min 12.807, max 13.483); the 273-row parity run's median call was 12.935 ms; compile 5862 ms (JIT, cold cache).",
-        "conditions: adb shell, screen state as left by the chain, USB powered, one process per run; thermal status before the run: Thermal Status: 2. Command: cd /data/local/tmp/vela_npu && rm -rf /data/local/tmp/vela_npu/out_N1_npu_v3_L128 && LD_LIBRARY_PATH=/data/local/tmp/vela_npu ADSP_LIBRARY_PATH='/data/local/tmp/vela_npu;/vendor/dsp/cdsp;/vendor/lib/rfsa/adsp;/system/lib/rfsa/adsp;/dsp' ./vela_npu_runner --accel npu+cpu  --burst 1 --libdir /data/local/tmp/vela_npu --cache-dir /data/local/tmp/vela_npu/cache_v3_128 --fixtures /data/local/tmp/vela_npu/fx_L128_ids --count 274 --warmup 5 --rounds 20 --ab-fixture 000 --dump full --out /data/local/tmp/vela_npu/out_N1_npu_v3_L128 --model /data/local/tmp/vela_npu/vela_L128_ids_v3_fp16fc_fp16emb_shift_arith.tflite 2>/data/local/tmp/vela_npu/N1_npu_v3_L128.stderr.txt",
+        "conditions: adb shell, screen state as left by the script, USB powered, one process per run; thermal status before the run: Thermal Status: 2. Command: cd /data/local/tmp/vela_npu && rm -rf /data/local/tmp/vela_npu/out_N1_npu_v3_L128 && LD_LIBRARY_PATH=/data/local/tmp/vela_npu ADSP_LIBRARY_PATH='/data/local/tmp/vela_npu;/vendor/dsp/cdsp;/vendor/lib/rfsa/adsp;/system/lib/rfsa/adsp;/dsp' ./vela_npu_runner --accel npu+cpu  --burst 1 --libdir /data/local/tmp/vela_npu --cache-dir /data/local/tmp/vela_npu/cache_v3_128 --fixtures /data/local/tmp/vela_npu/fx_L128_ids --count 274 --warmup 5 --rounds 20 --ab-fixture 000 --dump full --out /data/local/tmp/vela_npu/out_N1_npu_v3_L128 --model /data/local/tmp/vela_npu/vela_L128_ids_v3_fp16fc_fp16emb_shift_arith.tflite 2>/data/local/tmp/vela_npu/N1_npu_v3_L128.stderr.txt",
         "INFO: [compiler_plugin.cc:741] Partitioned subgraph<0>, selected 1690 ops, from a total of 1690 ops. resulted in 1 partitions.",
         "VERBOSE: Replacing 1 out of 1 node(s) with delegate (DispatchDelegate) node, yielding 1 partitions for subgraph 0 (main)."
       ],
@@ -144,7 +144,7 @@
         "runtime_version": "2.2.0",
         "vendor_sdk": "Qualcomm QNN HTP libraries (v81) in /data/local/tmp/vela_npu",
         "machine_label": "galaxy-s26-vela-npu-runner",
-        "os_build": "Android SDK 36 (Build.VERSION.SDK_INT read by the gate app; Build.MODEL SM-S942Q)"
+        "os_build": "Android SDK 36 (Build.VERSION.SDK_INT read by the test app; Build.MODEL SM-S942Q)"
       },
       "date": "2026-10-18",
       "provenance": "measured"

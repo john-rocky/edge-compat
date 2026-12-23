@@ -3,7 +3,7 @@
   "artifact_sha256": "4ebd605aed89a67248768b21df1d96e0701f790522cd22ff8d00448482cee54e",
   "device": "galaxy-s26",
   "model_id": "minicpm-ocr-decision-2b__decide_l512_z_f16sfc_sm8850",
-  "notes": "MiniCPM-OCR-Decision-2B (litert-community/MiniCPM-OCR-Decision-2B-LiteRT main 7f589bb7, created 2026-11-06; card license apache-2.0, base model openbmb/MiniCPM-OCR-Jev; anonymous Hub API read 2026-11-07 12:54:30 JST): the `decide` graph, bucket `L512`, form `z_f16sfc`, compiled ahead of time for the Snapdragon SM8850 HTP (`_SM8850`). Hub file `npu/sm8850/decide_L512_z_f16sfc_SM8850.tflite` 2,816,538,496 B at Hub commit(s) 7f589bb7; artifact_sha256 = its LFS oid = the phone's read-back in each run's hold. The runner's inputs: embeds (1,048,576 float32 elements), valid (512 float32 elements), cos (32,768 float32 elements), sin (32,768 float32 elements); output 1,048,576 float32 elements. Measured on the Galaxy S26 (SM-S942Q) (device holds of runs r9): one result per run, and per timing set in a timing run. output_match is null on every result: the work compares each row with its own Mac Metal fp32 run of the same rows (metrics.vs_mac_metal_fp32_*: max |d| and the smallest cosine over the rows with the same input bytes), not with a CPU reference of the same bytes under the element rule. The bytes this name held at Hub commit(s) 4105cd32, 672db2e3 (LFS oid 2df677ae2f8eb24c5ddac804e5445d84182a875f52a03056ff344d7f20a22088) ran on this phone the same day in 8 run(s) of the same harness; they are not rows (one digest per file, the newer published bytes are the row): gate mode, 29 fixture(s) = the rows of mdL512.json: latency_p50_ms 352.8; timing fixtures, 1 call(s) from tmL512.json: latency_p50_ms 344.0; timing fixtures, 2 call(s) from tmL512.json: latency_p50_ms 344.4; gate mode, 29 fixture(s) = the rows of ssdL512.json: latency_p50_ms 379.0; timing fixtures, 1 call(s) from tmL512.json: latency_p50_ms 343.9; timing fixtures, 1 call(s) from tmL512.json: latency_p50_ms 349.9; timing fixtures, 1 call(s) from tmL512.json: latency_p50_ms 353.3; timing fixtures, 1 call(s) from tmL512.json: latency_p50_ms 356.5.",
+  "notes": "MiniCPM-OCR-Decision-2B (litert-community/MiniCPM-OCR-Decision-2B-LiteRT main 7f589bb7, created 2026-11-06; card license apache-2.0, base model openbmb/MiniCPM-OCR-Jev; anonymous Hub API read 2026-11-07 12:54:30 JST): the `decide` graph, bucket `L512`, form `z_f16sfc`, compiled ahead of time for the Snapdragon SM8850 HTP (`_SM8850`). Hub file `npu/sm8850/decide_L512_z_f16sfc_SM8850.tflite` 2,816,538,496 B at Hub commit(s) 7f589bb7; artifact_sha256 = its LFS oid = the phone's read-back in each run. The runner's inputs: embeds (1,048,576 float32 elements), valid (512 float32 elements), cos (32,768 float32 elements), sin (32,768 float32 elements); output 1,048,576 float32 elements. Measured on the Galaxy S26 (SM-S942Q): one result per run, and per timing set in a timing run. output_match is null on every result: each row is compared with its own Mac Metal fp32 run of the same rows (metrics.vs_mac_metal_fp32_*: max |d| and the smallest cosine over the rows with the same input bytes), not with a CPU reference of the same bytes under the element rule. The bytes this name held at Hub commit(s) 4105cd32, 672db2e3 (LFS oid 2df677ae2f8eb24c5ddac804e5445d84182a875f52a03056ff344d7f20a22088) ran on this phone the same day in 8 run(s) of the same harness; they are not rows (one digest per file, the newer published bytes are the row): gate mode, 29 fixture(s) = the rows of mdL512.json: latency_p50_ms 352.8; timing fixtures, 1 call(s) from tmL512.json: latency_p50_ms 344.0; timing fixtures, 2 call(s) from tmL512.json: latency_p50_ms 344.4; gate mode, 29 fixture(s) = the rows of ssdL512.json: latency_p50_ms 379.0; timing fixtures, 1 call(s) from tmL512.json: latency_p50_ms 343.9; timing fixtures, 1 call(s) from tmL512.json: latency_p50_ms 349.9; timing fixtures, 1 call(s) from tmL512.json: latency_p50_ms 353.3; timing fixtures, 1 call(s) from tmL512.json: latency_p50_ms 356.5.",
   "quantization": null,
   "results": [
     {
@@ -23,7 +23,7 @@
       },
       "error": null,
       "evidence": [
-        "the LiteRT C API runner d1c_npu_runner (binary sha256 102a0f0a815df1a2…, read back MATCH) with the LiteRT 2.2.0 runtime and the QAIRT 2.47.0.260601114230 HTP libraries (every library sha256 MATCH in s0_setup.txt), one runner process per run, --accel npu+cpu --burst 1: the file's compiled HTP context runs through the LiteRT Qualcomm dispatch library; per call = write every input + run + read back the output (the runner's write+run+readback_ms)",
+        "the LiteRT C API runner d1c_npu_runner (binary sha256 102a0f0a815df1a2…, matched when read back) with the LiteRT 2.2.0 runtime and the QAIRT 2.47.0.260601114230 HTP libraries (every library sha256 MATCH in s0_setup.txt), one runner process per run, --accel npu+cpu --burst 1: the file's compiled HTP context runs through the LiteRT Qualcomm dispatch library; per call = write every input + run + read back the output (the runner's write+run+readback_ms)",
         "file measured: decide_L512_btcvz_f16sfc_SM8850.tflite = litert-community/MiniCPM-OCR-Decision-2B-LiteRT `npu/sm8850/decide_L512_z_f16sfc_SM8850.tflite` (2,816,538,496 B) at Hub commit(s) 7f589bb7, LFS oid 4ebd605aed89a67248768b21df1d96e0701f790522cd22ff8d00448482cee54e (Hub tree read 2026-11-07 12:54:30 JST); the phone's copy read back equal (MATCH)",
         "Verdict PASS (every output finite; the runner exited DONE, killed_by null); each row's output against the Mac Metal fp32 run of the same rows (by key)",
         "latency_p50_ms = the runner's latency phase: the median of 5 calls on fixture 000 after 2 warm-up calls (--rounds 5)",
@@ -62,7 +62,7 @@
       "prefill_tokens_per_s": null,
       "provenance": "measured",
       "runs": true,
-      "signature": "NPU (HTP, the file compiled ahead of time for SM8850) with CPU; the C API runner; gate mode, 29 fixture(s) = the rows of ssdL512.json; run r9 hold n9a run N9b_L512",
+      "signature": "NPU (HTP, the file compiled ahead of time for SM8850) with CPU; the C API runner; gate mode, 29 fixture(s) = the rows of ssdL512.json; run N9b_L512",
       "total_ops": 1,
       "ttft_ms": null
     },
@@ -83,7 +83,7 @@
       },
       "error": null,
       "evidence": [
-        "the LiteRT C API runner d1c_npu_runner (binary sha256 102a0f0a815df1a2…, read back MATCH) with the LiteRT 2.2.0 runtime and the QAIRT 2.47.0.260601114230 HTP libraries (every library sha256 MATCH in s0_setup.txt), one runner process per run, --accel npu+cpu --burst 1: the file's compiled HTP context runs through the LiteRT Qualcomm dispatch library; per call = write every input + run + read back the output (the runner's write+run+readback_ms)",
+        "the LiteRT C API runner d1c_npu_runner (binary sha256 102a0f0a815df1a2…, matched when read back) with the LiteRT 2.2.0 runtime and the QAIRT 2.47.0.260601114230 HTP libraries (every library sha256 MATCH in s0_setup.txt), one runner process per run, --accel npu+cpu --burst 1: the file's compiled HTP context runs through the LiteRT Qualcomm dispatch library; per call = write every input + run + read back the output (the runner's write+run+readback_ms)",
         "file measured: decide_L512_btcvz_f16sfc_SM8850.tflite = litert-community/MiniCPM-OCR-Decision-2B-LiteRT `npu/sm8850/decide_L512_z_f16sfc_SM8850.tflite` (2,816,538,496 B) at Hub commit(s) 7f589bb7, LFS oid 4ebd605aed89a67248768b21df1d96e0701f790522cd22ff8d00448482cee54e (Hub tree read 2026-11-07 12:54:30 JST); the phone's copy read back equal (MATCH)",
         "Verdict FINITE (FINITE = every output finite)",
         "latency_p50_ms = the runner's latency phase: the median of 20 calls on fixture 001 after 5 warm-up calls (--rounds 20)",
@@ -120,7 +120,7 @@
       "prefill_tokens_per_s": null,
       "provenance": "measured",
       "runs": true,
-      "signature": "NPU (HTP, the file compiled ahead of time for SM8850) with CPU; the C API runner; timing fixtures, 1 call(s) from tmL512.json; run r9 hold n9b run T9b_fr1",
+      "signature": "NPU (HTP, the file compiled ahead of time for SM8850) with CPU; the C API runner; timing fixtures, 1 call(s) from tmL512.json; run T9b_fr1",
       "total_ops": 1,
       "ttft_ms": null
     },
@@ -141,7 +141,7 @@
       },
       "error": null,
       "evidence": [
-        "the LiteRT C API runner d1c_npu_runner (binary sha256 102a0f0a815df1a2…, read back MATCH) with the LiteRT 2.2.0 runtime and the QAIRT 2.47.0.260601114230 HTP libraries (every library sha256 MATCH in s0_setup.txt), one runner process per run, --accel npu+cpu --burst 1: the file's compiled HTP context runs through the LiteRT Qualcomm dispatch library; per call = write every input + run + read back the output (the runner's write+run+readback_ms)",
+        "the LiteRT C API runner d1c_npu_runner (binary sha256 102a0f0a815df1a2…, matched when read back) with the LiteRT 2.2.0 runtime and the QAIRT 2.47.0.260601114230 HTP libraries (every library sha256 MATCH in s0_setup.txt), one runner process per run, --accel npu+cpu --burst 1: the file's compiled HTP context runs through the LiteRT Qualcomm dispatch library; per call = write every input + run + read back the output (the runner's write+run+readback_ms)",
         "file measured: decide_L512_btcvz_f16sfc_SM8850.tflite = litert-community/MiniCPM-OCR-Decision-2B-LiteRT `npu/sm8850/decide_L512_z_f16sfc_SM8850.tflite` (2,816,538,496 B) at Hub commit(s) 7f589bb7, LFS oid 4ebd605aed89a67248768b21df1d96e0701f790522cd22ff8d00448482cee54e (Hub tree read 2026-11-07 12:54:30 JST); the phone's copy read back equal (MATCH)",
         "Verdict FINITE (FINITE = every output finite)",
         "latency_p50_ms = the runner's latency phase: the median of 20 calls on fixture 001 after 5 warm-up calls (--rounds 20)",
@@ -178,7 +178,7 @@
       "prefill_tokens_per_s": null,
       "provenance": "measured",
       "runs": true,
-      "signature": "NPU (HTP, the file compiled ahead of time for SM8850) with CPU; the C API runner; timing fixtures, 1 call(s) from tmL512.json; run r9 hold n9b run T9b_fr2",
+      "signature": "NPU (HTP, the file compiled ahead of time for SM8850) with CPU; the C API runner; timing fixtures, 1 call(s) from tmL512.json; run T9b_fr2",
       "total_ops": 1,
       "ttft_ms": null
     }

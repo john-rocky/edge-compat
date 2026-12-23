@@ -36,9 +36,9 @@
           },
           "error": null,
           "evidence": [
-            "command (the Hub card's Usage block, line 2, run as written; cwd = a hard link of the ship file under its published name, litert-lm 0.18.1 first on PATH, stdin /dev/null): litert-lm run ./Qwen3.8-27B_mixed_int4.litertlm --prompt \"What is 17 + 25? Answer briefly.\" --backend cpu --cache disk",
+            "command (the Hub card's Usage block, line 2, run as written; cwd = a folder with the file under its published name, litert-lm 0.18.1 first on PATH, stdin /dev/null): litert-lm run ./Qwen3.8-27B_mixed_int4.litertlm --prompt \"What is 17 + 25? Answer briefly.\" --backend cpu --cache disk",
             "bundle: Qwen3.8-27B_mixed_int4.litertlm sha256 7396292ecec0741f166fb57ed65198c34a3f854b40e01951310e0b94f79d449f = the Hugging Face LFS oid of litert-community/Qwen3.8-27B at main (upload commit 5fd97207), tree API read 2026-10-23 17:46 JST = the upload set's sha256 (the uploaded copy is a hard link of the measured Qwen3.8-27B_mixed_int4.litertlm)",
-            "### cmd 2 (2026-10-23 06:11:19 JST, cwd = a hard link of the ship file under its published name, litert-lm 0.18.1 = first on PATH, stdin /dev/null)",
+            "### cmd 2 (2026-10-23 06:11:19 JST, cwd = a folder with the file under its published name, litert-lm 0.18.1 = first on PATH, stdin /dev/null)",
             "Exit 0, 126 s, WebGPU Validation error / Shape mismatch lines: 0",
             "stdout: 42",
             "/usr/bin/time -l 119.59 s real, maximum resident set size 32300630016 B, peak memory footprint 4156038688 B",
@@ -137,9 +137,9 @@
           },
           "error": null,
           "evidence": [
-            "command (the Hub card's Usage block, line 1, run as written; cwd = a hard link of the ship file under its published name, litert-lm 0.18.1 first on PATH, stdin /dev/null): litert-lm run ./Qwen3.8-27B_mixed_int4.litertlm --prompt \"What is 17 + 25? Answer briefly.\" --backend gpu --cache no",
+            "command (the Hub card's Usage block, line 1, run as written; cwd = a folder with the file under its published name, litert-lm 0.18.1 first on PATH, stdin /dev/null): litert-lm run ./Qwen3.8-27B_mixed_int4.litertlm --prompt \"What is 17 + 25? Answer briefly.\" --backend gpu --cache no",
             "bundle: Qwen3.8-27B_mixed_int4.litertlm sha256 7396292ecec0741f166fb57ed65198c34a3f854b40e01951310e0b94f79d449f = the Hugging Face LFS oid of litert-community/Qwen3.8-27B at main (upload commit 5fd97207), tree API read 2026-10-23 17:46 JST = the upload set's sha256 (the uploaded copy is a hard link of the measured Qwen3.8-27B_mixed_int4.litertlm)",
-            "### cmd 1 (2026-10-23 06:09:12 JST, cwd = a hard link of the ship file under its published name, litert-lm 0.18.1 = first on PATH, stdin /dev/null)",
+            "### cmd 1 (2026-10-23 06:09:12 JST, cwd = a folder with the file under its published name, litert-lm 0.18.1 = first on PATH, stdin /dev/null)",
             "Exit 0, 220 s, WebGPU Validation error / Shape mismatch lines: 0",
             "stdout: 42",
             "/usr/bin/time -l 217.37 s real, maximum resident set size 21959688192 B, peak memory footprint 24494096848 B"
@@ -186,7 +186,7 @@
           },
           "error": null,
           "evidence": [
-            "harness: gate_multiturn_r4.py run <file> <json> gpu off on the litert-lm 0.18.1 wheel's Engine / Conversation API, one process = one Engine = one Conversation, SamplerConfig(top_k=1, seed=0), max_num_tokens 4096, GPU, cache_dir ':nocache'; no ThinkingConfig (the file has no thinking switch), 256 output tokens per turn: \"Give me one word that means 'very big'.\" / \"Use it in a short sentence.\" / \"Now make that sentence a question.\"; PASS = every reply non-empty with no chat marker and the token count growing (tools/step5.sh nsmt)",
+            "harness: a multi-turn script on the litert-lm 0.18.1 wheel's Engine / Conversation API, one process = one Engine = one Conversation, SamplerConfig(top_k=1, seed=0), max_num_tokens 4096, GPU, cache_dir ':nocache'; no ThinkingConfig (the file has no thinking switch), 256 output tokens per turn: \"Give me one word that means 'very big'.\" / \"Use it in a short sentence.\" / \"Now make that sentence a question.\"; PASS = every reply non-empty with no chat marker and the token count growing (tools/step5.sh nsmt)",
             "bundle: Qwen3.8-27B_mixed_int4.litertlm sha256 7396292ecec0741f166fb57ed65198c34a3f854b40e01951310e0b94f79d449f = the Hugging Face LFS oid of litert-community/Qwen3.8-27B at main (upload commit 5fd97207), tree API read 2026-10-23 17:46 JST = the upload set's sha256 (the uploaded copy is a hard link of the measured Qwen3.8-27B_mixed_int4.litertlm); read as Qwen3.8-27B_mixed_int4.litertlm",
             "turn 1: reply \"Enormous\", token_count -> 26",
             "turn 2: reply \"The elephant was enormous.\", token_count -> 51",
@@ -241,9 +241,9 @@
           },
           "error": null,
           "evidence": [
-            "command (the Hub card's Usage block, line 3, run as written; cwd = a hard link of the ship file under its published name, litert-lm 0.18.1 first on PATH, stdin /dev/null, inside its own Mac measurement window): litert-lm benchmark ./Qwen3.8-27B_mixed_int4.litertlm -p 1024 -d 256 --max-num-tokens 2048 --runs 3 --cache no --backend gpu",
+            "command (the Hub card's Usage block, line 3, run as written; cwd = a folder with the file under its published name, litert-lm 0.18.1 first on PATH, stdin /dev/null): litert-lm benchmark ./Qwen3.8-27B_mixed_int4.litertlm -p 1024 -d 256 --max-num-tokens 2048 --runs 3 --cache no --backend gpu",
             "bundle: Qwen3.8-27B_mixed_int4.litertlm sha256 7396292ecec0741f166fb57ed65198c34a3f854b40e01951310e0b94f79d449f = the Hugging Face LFS oid of litert-community/Qwen3.8-27B at main (upload commit 5fd97207), tree API read 2026-10-23 17:46 JST = the upload set's sha256 (the uploaded copy is a hard link of the measured Qwen3.8-27B_mixed_int4.litertlm)",
-            "### cmd 3 (2026-10-23 06:38:23 JST, cwd = a hard link of the ship file under its published name, litert-lm 0.18.1 = first on PATH, stdin /dev/null)",
+            "### cmd 3 (2026-10-23 06:38:23 JST, cwd = a folder with the file under its published name, litert-lm 0.18.1 = first on PATH, stdin /dev/null)",
             "Exit 0, 945 s, WebGPU Validation error / Shape mismatch lines: 0",
             "2026-10-23 06:22:38 step cmd_3 start (estimate 1600 s, 3600 s left) / 2026-10-23 06:38:23 step cmd_3 done in 945 s",
             "Prefill speed 176.99 tokens/s, Decode speed 18.42 tokens/s, Init time 423.4998 s, Time to first token 5.8406 s (warm-up + 3 runs; litert-lm 0.18.1's Benchmark.run() builds a fresh Engine for every run, the warm-up included = 4 engines in the process)",

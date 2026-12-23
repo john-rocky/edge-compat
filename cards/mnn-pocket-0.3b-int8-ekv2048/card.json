@@ -39,7 +39,7 @@
             "artifact: litert-community/MNN-Pocket-0.3B `MNN-Pocket-0.3B_int8_ekv2048.litertlm` at main 6ea52447: LFS sha256 3d4710d406870fd0a65169503851335256445580999f56a9c219da0e51e49315, 320025488 B (anonymous Hub API tree read 2026-11-07 13:13:06 JST)",
             "runtime: PyPI litert-lm-api 0.19.1 Android wheel on the phone (CPython 3.14.8; liblitert-lm.so sha256 3bc61c88a5998a41cc0eb35c5b133c14e5635790290839452d35cc936231d903), one process per run: `Engine(model, cpu, max_num_tokens=2048, enable_benchmark=True); per item: render on a throwaway conversation, then create_conversation(SamplerConfig(top_k=1)).send_message(content, max_output_tokens=1024)`",
             "Device: model=SM-S942Q release=16 build_id=BP4A.251205.006 fingerprint=samsung/m1qjpnx/m1q:16/BP4A.251205.006/S942QOPS1AZH9_SJP1AZH9:user/release-keys",
-            "f2-cpu-ga (gate8q, 2026-11-07 00:02 JST): n 8, stopped at the stop token 8, cap hits 0, errors 0, reply text equal to the reference's 8 of 8, answer mismatches 0, divergent 0, first divergence more than 2.0 logits behind 0; run verdict PASS",
+            "f2-cpu-ga (8 questions, 2026-11-07 00:02 JST): n 8, stopped at the stop token 8, cap hits 0, errors 0, reply text equal to the reference's 8 of 8, answer mismatches 0, divergent 0, first divergence more than 2.0 logits behind 0; run verdict PASS",
             "f2-cpu-gb (gsm20, 2026-11-07 00:03 JST): n 20, stopped at the stop token 18, cap hits 2, errors 0, reply text equal to the reference's 20 of 20, answer mismatches 0, divergent 0, first divergence more than 2.0 logits behind 0, correct 12; run verdict PASS (D15: all 100 decide = False)",
             "XNNPACK, prefill_1024 255 of 436 nodes on its second pass (the rest on the CPU kernels)"
           ],
@@ -62,7 +62,7 @@
           "prefill_tokens_per_s": null,
           "provenance": "measured",
           "runs": true,
-          "signature": "the device line on the CPU: 8 short questions (each must end before the 1,024-token cap) and the first 20 GSM8K test questions (4-shot chain of thought, greedy, cap 1,024 new tokens), every reply compared with the Mac CPU's reply at 1 thread",
+          "signature": "check on the CPU: 8 short questions (each must end before the 1,024-token cap) and the first 20 GSM8K test questions (4-shot chain of thought, greedy, cap 1,024 new tokens), every reply compared with the Mac CPU's reply at 1 thread",
           "total_ops": null,
           "ttft_ms": null
         },
@@ -90,8 +90,8 @@
             "artifact: litert-community/MNN-Pocket-0.3B `MNN-Pocket-0.3B_int8_ekv2048.litertlm` at main 6ea52447: LFS sha256 3d4710d406870fd0a65169503851335256445580999f56a9c219da0e51e49315, 320025488 B (anonymous Hub API tree read 2026-11-07 13:13:06 JST)",
             "runtime: PyPI litert-lm-api 0.19.1 Android wheel on the phone (CPython 3.14.8; liblitert-lm.so sha256 3bc61c88a5998a41cc0eb35c5b133c14e5635790290839452d35cc936231d903), the Python API: `Benchmark(model, cpu, prefill_tokens=1024, decode_tokens=256, max_num_tokens=2048); 3 x run on one engine`; protocol: a benchmark script, one process per run, the phone's state and a ready check before each run",
             "Device: model=SM-S942Q release=16 build_id=BP4A.251205.006 fingerprint=samsung/m1qjpnx/m1q:16/BP4A.251205.006/S942QOPS1AZH9_SJP1AZH9:user/release-keys",
-            "f2-cpu-t1 (run s26b, 2026-11-06 23:54:59 JST at the run's start, clean; rested 98s since 23:53:21; front com.android.settings (a system app: left alone)): runs 2-3 prefill 778.40 / 616.37, decode 92.17 / 81.04 tok/s, TTFT 1.326 / 1.674 s, Init Total 309.12 ms; VmHWM 1454428 kB (the 1 s sampler), warm runs CPU-capped samples [0, 5]",
-            "f2-cpu-t2 (run s26b, 2026-11-06 23:56:43 JST at the run's start, clean; rested 90s since 23:55:13; front com.android.settings (a system app: left alone)): runs 2-3 prefill 776.77 / 615.94, decode 95.25 / 81.16 tok/s, TTFT 1.329 / 1.675 s, Init Total 328.34 ms; VmHWM 1454084 kB (the 1 s sampler), warm runs CPU-capped samples [0, 5]",
+            "f2-cpu-t1 (2026-11-06 23:54:59 JST at the run's start, clean; rested 98s since 23:53:21; front com.android.settings (a system app: left alone)): runs 2-3 prefill 778.40 / 616.37, decode 92.17 / 81.04 tok/s, TTFT 1.326 / 1.674 s, Init Total 309.12 ms; VmHWM 1454428 kB (the 1 s sampler), warm runs CPU-capped samples [0, 5]",
+            "f2-cpu-t2 (2026-11-06 23:56:43 JST at the run's start, clean; rested 90s since 23:55:13; front com.android.settings (a system app: left alone)): runs 2-3 prefill 776.77 / 615.94, decode 95.25 / 81.16 tok/s, TTFT 1.329 / 1.675 s, Init Total 328.34 ms; VmHWM 1454084 kB (the 1 s sampler), warm runs CPU-capped samples [0, 5]",
             "(the same counts in f2-cpu-t2.err):",
             "VERBOSE: Replacing 255 out of 436 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 284 partitions for subgraph 0 (prefill_128).",
             "VERBOSE: Replacing 255 out of 436 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 284 partitions for subgraph 1 (prefill_1024).",
@@ -158,7 +158,7 @@
             "artifact: litert-community/MNN-Pocket-0.3B `MNN-Pocket-0.3B_int8_ekv2048.litertlm` at main 6ea52447: LFS sha256 3d4710d406870fd0a65169503851335256445580999f56a9c219da0e51e49315, 320025488 B (anonymous Hub API tree read 2026-11-07 13:13:06 JST)",
             "runtime: PyPI litert-lm-api 0.19.1 Android wheel on the phone (CPython 3.14.8; liblitert-lm.so sha256 3bc61c88a5998a41cc0eb35c5b133c14e5635790290839452d35cc936231d903), one process per run: `Engine(model, gpu, max_num_tokens=2048, enable_benchmark=True); per item: render on a throwaway conversation, then create_conversation(SamplerConfig(top_k=1)).send_message(content, max_output_tokens=1024)`",
             "Device: model=SM-S942Q release=16 build_id=BP4A.251205.006 fingerprint=samsung/m1qjpnx/m1q:16/BP4A.251205.006/S942QOPS1AZH9_SJP1AZH9:user/release-keys",
-            "f2-gpu-ga (gate8q, 2026-11-06 23:36 JST): n 8, stopped at the stop token 8, cap hits 0, errors 0, reply text equal to the reference's 8 of 8, answer mismatches 0, divergent 0, first divergence more than 2.0 logits behind 0; run verdict PASS",
+            "f2-gpu-ga (8 questions, 2026-11-06 23:36 JST): n 8, stopped at the stop token 8, cap hits 0, errors 0, reply text equal to the reference's 8 of 8, answer mismatches 0, divergent 0, first divergence more than 2.0 logits behind 0; run verdict PASS",
             "f2-gpu-gb (gsm20, 2026-11-06 23:37 JST): n 20, stopped at the stop token 17, cap hits 3, errors 0, reply text equal to the reference's 8 of 20, answer mismatches 4, divergent 12, first divergence more than 2.0 logits behind 0, correct 12; run verdict FAIL (D15: all 100 decide = True)",
             "GSM8K-100 on the phone (runs f2-gpu-k1a, f2-gpu-k1b, f2-gpu-k1c, f2-gpu-k1d, f2-gpu-k1e, 2026-11-07 00:21 - 00:30 JST at the runs' starts): 59 / 100 (the source model in bfloat16: 58; paired both / bf16 only / phone only / neither 55 / 3 / 4 / 38, McNemar p 1.0; cap hits 17); rule D15: pass 1 >= 53 PASS, < 53 FAIL; verdict PASS",
             "Every signature whole on LITERT_CL in 1 partition (prefill_128 / prefill_1024 436 of 436 nodes)"
@@ -185,7 +185,7 @@
           "prefill_tokens_per_s": null,
           "provenance": "measured",
           "runs": true,
-          "signature": "the device line on the GPU: 8 short questions (stop) and the first 20 GSM8K questions compared with the Mac GPU's majority reply; with fewer than 18 of 20 equal and no first divergence more than 2.0 logits behind the reference's first choice, all 100 GSM8K questions on the phone decide (bar 53)",
+          "signature": "check on the GPU: 8 short questions (stop) and the first 20 GSM8K questions compared with the Mac GPU's majority reply; with fewer than 18 of 20 equal and no first divergence more than 2.0 logits behind the reference's first choice, all 100 GSM8K questions on the phone decide (bar 53)",
           "total_ops": null,
           "ttft_ms": null
         },
@@ -277,7 +277,7 @@
           "evidence": [
             "artifact: litert-community/MNN-Pocket-0.3B `MNN-Pocket-0.3B_int8_ekv2048.litertlm` at main 6ea52447: LFS sha256 3d4710d406870fd0a65169503851335256445580999f56a9c219da0e51e49315, 320025488 B (anonymous Hub API tree read 2026-11-07 13:13:06 JST)",
             "runtime: the PyPI litert-lm 0.19.1 wheel on the Mac (GPU = WebGPU on Metal), one fresh process per pass (greedy: SamplerConfig(top_k=1); a fresh conversation per question; at most 1,024 new tokens); GSM8K test questions 1-100, the prompt = the scorer's 4-shot chain-of-thought prefix + 'Q: <question>\\nA:' as one user turn, scored on the number after the first 'The answer is', else the last number; bar = the source model's score on the same 100 questions in transformers bfloat16 (58) minus 5 = 53",
-            "Correct 59 / 58 / 61 of 100 (cap hits 14 / 13 / 12, errors 0); mean 59.33 >= 53; F2's Mac line, completed 2026-11-06 23:04 JST",
+            "Correct 59 / 58 / 61 of 100 (cap hits 14 / 13 / 12, errors 0); mean 59.33 >= 53; the Mac check, completed 2026-11-06 23:04 JST",
             "the measured file was model.litertlm, the file the update uploaded (local and read-back sha256 equal)"
           ],
           "failure_class": null,
@@ -492,7 +492,7 @@
             "artifact: litert-community/MNN-Pocket-0.3B `MNN-Pocket-0.3B_int8_ekv2048.litertlm` at main 6ea52447: LFS sha256 3d4710d406870fd0a65169503851335256445580999f56a9c219da0e51e49315, 320025488 B (anonymous Hub API tree read 2026-11-07 13:13:06 JST)",
             "runtime: PyPI litert-lm-api 0.19.1 Android wheel on the phone (CPython 3.14.8; liblitert-lm.so sha256 3bc61c88a5998a41cc0eb35c5b133c14e5635790290839452d35cc936231d903), one process per run: `Engine(model, cpu, max_num_tokens=2048, enable_benchmark=True); per item: render on a throwaway conversation, then create_conversation(SamplerConfig(top_k=1)).send_message(content, max_output_tokens=1024)`",
             "Device: model=Pixel 11 Pro release=17 build_id=CD1A.260905.001.B1 fingerprint=google/grizzly/grizzly:17/CD1A.260905.001.B1/16238327:user/release-keys",
-            "f2-cpu-ga (gate8q, 2026-11-07 00:35 JST): n 8, stopped at the stop token 8, cap hits 0, errors 0, reply text equal to the reference's 8 of 8, answer mismatches 0, divergent 0, first divergence more than 2.0 logits behind 0; run verdict PASS",
+            "f2-cpu-ga (8 questions, 2026-11-07 00:35 JST): n 8, stopped at the stop token 8, cap hits 0, errors 0, reply text equal to the reference's 8 of 8, answer mismatches 0, divergent 0, first divergence more than 2.0 logits behind 0; run verdict PASS",
             "f2-cpu-gb (gsm20, 2026-11-07 00:36 JST): n 20, stopped at the stop token 18, cap hits 2, errors 0, reply text equal to the reference's 20 of 20, answer mismatches 0, divergent 0, first divergence more than 2.0 logits behind 0, correct 12; run verdict PASS (D15: all 100 decide = False)",
             "XNNPACK, prefill_1024 255 of 436 nodes on its second pass (the rest on the CPU kernels)"
           ],
@@ -515,7 +515,7 @@
           "prefill_tokens_per_s": null,
           "provenance": "measured",
           "runs": true,
-          "signature": "the device line on the CPU: 8 short questions (each must end before the 1,024-token cap) and the first 20 GSM8K test questions (4-shot chain of thought, greedy, cap 1,024 new tokens), every reply compared with the Mac CPU's reply at 1 thread",
+          "signature": "check on the CPU: 8 short questions (each must end before the 1,024-token cap) and the first 20 GSM8K test questions (4-shot chain of thought, greedy, cap 1,024 new tokens), every reply compared with the Mac CPU's reply at 1 thread",
           "total_ops": null,
           "ttft_ms": null
         },
@@ -543,8 +543,8 @@
             "artifact: litert-community/MNN-Pocket-0.3B `MNN-Pocket-0.3B_int8_ekv2048.litertlm` at main 6ea52447: LFS sha256 3d4710d406870fd0a65169503851335256445580999f56a9c219da0e51e49315, 320025488 B (anonymous Hub API tree read 2026-11-07 13:13:06 JST)",
             "runtime: PyPI litert-lm-api 0.19.1 Android wheel on the phone (CPython 3.14.8; liblitert-lm.so sha256 3bc61c88a5998a41cc0eb35c5b133c14e5635790290839452d35cc936231d903), the Python API: `Benchmark(model, cpu, prefill_tokens=1024, decode_tokens=256, max_num_tokens=2048); 3 x run on one engine`; protocol: a benchmark script, one process per run, the phone's state and a ready check before each run",
             "Device: model=Pixel 11 Pro release=17 build_id=CD1A.260905.001.B1 fingerprint=google/grizzly/grizzly:17/CD1A.260905.001.B1/16238327:user/release-keys",
-            "f2-cpu-t1 (run p11b, 2026-11-07 01:05:06 JST at the run's start, uncapped (thermal 1, no CPU cap, gpu_cooling 0); rested 83s since 01:03:42): runs 2-3 prefill 235.33 / 232.29, decode 79.49 / 69.94 tok/s, TTFT 4.364 / 4.423 s, Init Total 962.38 ms; VmHWM 1300596 kB (the 1 s sampler), warm runs CPU-capped samples [0, 7]",
-            "f2-cpu-t2 (run p11b, 2026-11-07 01:06:33 JST at the run's start, uncapped (thermal 1, no CPU cap, gpu_cooling 0); rested 59s since 01:05:32): runs 2-3 prefill 235.68 / 285.14, decode 76.75 / 79.26 tok/s, TTFT 4.358 / 3.604 s, Init Total 964.19 ms; VmHWM 1300808 kB (the 1 s sampler), warm runs CPU-capped samples [0, 7]",
+            "f2-cpu-t1 (2026-11-07 01:05:06 JST at the run's start, uncapped (thermal 1, no CPU cap, gpu_cooling 0); rested 83s since 01:03:42): runs 2-3 prefill 235.33 / 232.29, decode 79.49 / 69.94 tok/s, TTFT 4.364 / 4.423 s, Init Total 962.38 ms; VmHWM 1300596 kB (the 1 s sampler), warm runs CPU-capped samples [0, 7]",
+            "f2-cpu-t2 (2026-11-07 01:06:33 JST at the run's start, uncapped (thermal 1, no CPU cap, gpu_cooling 0); rested 59s since 01:05:32): runs 2-3 prefill 235.68 / 285.14, decode 76.75 / 79.26 tok/s, TTFT 4.358 / 3.604 s, Init Total 964.19 ms; VmHWM 1300808 kB (the 1 s sampler), warm runs CPU-capped samples [0, 7]",
             "(the same counts in f2-cpu-t2.err):",
             "VERBOSE: Replacing 255 out of 436 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 284 partitions for subgraph 0 (prefill_128).",
             "VERBOSE: Replacing 255 out of 436 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 284 partitions for subgraph 1 (prefill_1024).",
@@ -611,7 +611,7 @@
             "artifact: litert-community/MNN-Pocket-0.3B `MNN-Pocket-0.3B_int8_ekv2048.litertlm` at main 6ea52447: LFS sha256 3d4710d406870fd0a65169503851335256445580999f56a9c219da0e51e49315, 320025488 B (anonymous Hub API tree read 2026-11-07 13:13:06 JST)",
             "runtime: PyPI litert-lm-api 0.19.1 Android wheel on the phone (CPython 3.14.8; liblitert-lm.so sha256 3bc61c88a5998a41cc0eb35c5b133c14e5635790290839452d35cc936231d903), one process per run: `Engine(model, gpu, max_num_tokens=2048, enable_benchmark=True); per item: render on a throwaway conversation, then create_conversation(SamplerConfig(top_k=1)).send_message(content, max_output_tokens=1024)`",
             "Device: model=Pixel 11 Pro release=17 build_id=CD1A.260905.001.B1 fingerprint=google/grizzly/grizzly:17/CD1A.260905.001.B1/16238327:user/release-keys",
-            "f2-gpu-ga (gate8q, 2026-11-07 00:32 JST): n 8, stopped at the stop token 8, cap hits 0, errors 0, reply text equal to the reference's 8 of 8, answer mismatches 0, divergent 0, first divergence more than 2.0 logits behind 0; run verdict PASS",
+            "f2-gpu-ga (8 questions, 2026-11-07 00:32 JST): n 8, stopped at the stop token 8, cap hits 0, errors 0, reply text equal to the reference's 8 of 8, answer mismatches 0, divergent 0, first divergence more than 2.0 logits behind 0; run verdict PASS",
             "f2-gpu-gb (gsm20, 2026-11-07 00:32 JST): n 20, stopped at the stop token 19, cap hits 1, errors 0, reply text equal to the reference's 8 of 20, answer mismatches 4, divergent 12, first divergence more than 2.0 logits behind 0, correct 13; run verdict FAIL (D15: all 100 decide = True)",
             "GSM8K-100 on the phone (runs f2-gpu-k1a, f2-gpu-k1b, f2-gpu-k1c, f2-gpu-k1d, f2-gpu-k1e, 2026-11-07 01:22 - 01:38 JST at the runs' starts): 63 / 100 (the source model in bfloat16: 58; paired both / bf16 only / phone only / neither 55 / 3 / 8 / 34, McNemar p 0.2266; cap hits 15); rule D15: pass 1 >= 53 PASS, < 53 FAIL; verdict PASS",
             "Every signature whole on LITERT_CL in 1 partition (prefill_128 / prefill_1024 436 of 436 nodes)"
@@ -638,7 +638,7 @@
           "prefill_tokens_per_s": null,
           "provenance": "measured",
           "runs": true,
-          "signature": "the device line on the GPU: 8 short questions (stop) and the first 20 GSM8K questions compared with the Mac GPU's majority reply; with fewer than 18 of 20 equal and no first divergence more than 2.0 logits behind the reference's first choice, all 100 GSM8K questions on the phone decide (bar 53)",
+          "signature": "check on the GPU: 8 short questions (stop) and the first 20 GSM8K questions compared with the Mac GPU's majority reply; with fewer than 18 of 20 equal and no first divergence more than 2.0 logits behind the reference's first choice, all 100 GSM8K questions on the phone decide (bar 53)",
           "total_ops": null,
           "ttft_ms": null
         },
@@ -719,7 +719,7 @@
     "task": "text-generation"
   },
   "pitfalls": [
-    "Context is 2,048 tokens, prompt and reply together (the source model supports 32K in deployment); for a longer conversation take the 4,096-token sibling, which holds the same weights. This file decodes faster than that sibling everywhere but on the Mac GPU, where the two tie (card L37, L186).",
+    "Context is 2,048 tokens, prompt and reply together (the source model supports 32K in deployment); for a longer conversation take the 4,096-token file, which holds the same weights. This file decodes faster than that file everywhere but on the Mac GPU, where the two tie (card L37, L186).",
     "Tool calls come back as text: given tool definitions, the model writes the call as a bare JSON object without the `<tool_call>` tags its template describes (the source model in transformers does the same on the card's test prompt), and the file carries no tool-call configuration, so parse the JSON in your app (card L183).",
     "GPU needs LiteRT-LM 0.19.0 or newer, the first release whose GPU kernels run the attention composites: with 0.18.1 the Mac GPU reports a shader error and the reply is a string of symbols, while its CPU runs them (card L185).",
     "Phone GPUs: 16 or 17 of the 20 GSM8K answers equaled the Mac GPU's, under the card's bar of 18; every first difference was within 2 logits of a reference run's first choice, so all 100 GSM8K questions ran on each phone against the bar of 53: 59 (Galaxy S26) and 63 (Pixel 11 Pro) (card L175).",

@@ -3,7 +3,7 @@
   "artifact_sha256": "175147ab5e366a693525a235d70a53551f6653604a276f606c31d269620a0a84",
   "device": "pixel-11-pro",
   "model_id": "d1-2b__d1-2b_decide_l256_fp16fc",
-  "notes": "d1-2B (litert-community/d1-2B-LiteRT main df449772, created 2026-11-02; card license other (lfm1.0), base model LiquidAI/d1-2B; anonymous Hub API read 2026-11-03T02:46:35+0900): the `decide` graph, bucket `L256`, form `fp16fc` (the fp16-FC). Hub file `d1-2b_decide_L256_fp16fc.tflite` 2,935,382,112 B; artifact_sha256 = its LFS oid = the phone's read-back in each run's hold. Signature `decide`; its I/O as the app read it: inputs embeds float32 [1,256,2048], sees_q float32 [1,256,66], sees_k float32 [1,256,66] -> outputs hidden float32 [1,256,2048]. Measured on the Pixel 11 Pro (device holds of runs r2): one result per run, and per timing set in a timing run. output_match is null on every result: the work compares each row with its own Mac Metal fp32 run of the same rows (metrics.vs_mac_metal_fp32_*: max |d| and the smallest cosine over the rows with the same input bytes), not with a CPU reference of the same bytes under the element rule.",
+  "notes": "d1-2B (litert-community/d1-2B-LiteRT main df449772, created 2026-11-02; card license other (lfm1.0), base model LiquidAI/d1-2B; anonymous Hub API read 2026-11-03T02:46:35+0900): the `decide` graph, bucket `L256`, form `fp16fc`. Hub file `d1-2b_decide_L256_fp16fc.tflite` 2,935,382,112 B; artifact_sha256 = its LFS oid = the phone's read-back in each run. Signature `decide`; its I/O as the app read it: inputs embeds float32 [1,256,2048], sees_q float32 [1,256,66], sees_k float32 [1,256,66] -> outputs hidden float32 [1,256,2048]. Measured on the Pixel 11 Pro: one result per run, and per timing set in a timing run. output_match is null on every result: each row is compared with its own Mac Metal fp32 run of the same rows (metrics.vs_mac_metal_fp32_*: max |d| and the smallest cosine over the rows with the same input bytes), not with a CPU reference of the same bytes under the element rule.",
   "quantization": null,
   "results": [
     {
@@ -23,7 +23,7 @@
       },
       "error": null,
       "evidence": [
-        "the gate app r9 (com.mlboydaisuke.d1omni.gate, Kotlin CompiledModel on LiteRT 2.2.0 from Maven; APK sha256 2d89d57a9db64e7c…, the APK its run config installs), one app process per run; per call = write every input + CompiledModel.run() + read every output (the app's write_run_read_ms; the GPU's run() returns before the compute ends and the read waits for it)",
+        "the test app (com.mlboydaisuke.d1omni.gate, Kotlin CompiledModel on LiteRT 2.2.0 from Maven; APK sha256 2d89d57a9db64e7c…, the APK its run config installs), one app process per run; per call = write every input + CompiledModel.run() + read every output (the app's write_run_read_ms; the GPU's run() returns before the compute ends and the read waits for it)",
         "file measured: d1-2b_decide_L256_fp16fc.tflite = litert-community/d1-2B-LiteRT `d1-2b_decide_L256_fp16fc.tflite` (2,935,382,112 B), LFS oid 175147ab5e366a693525a235d70a53551f6653604a276f606c31d269620a0a84 (Hub tree read 2026-11-03T02:46:35+0900); the phone's copy read back equal (MATCH)",
         "(app pid 17153): `11-02 04:49:01.940 17153 17187 I tflite  : Replacing 2061 out of 2062 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 3 partitions for subgraph 0 (main).`",
         "Run m4_picL256 started 2026-11-02 04:49:01 JST, ready check `check run, not waited for clean (thermal 1, cap policy6:3782000/4109000 , gpu_cooling 0 (budget 4614000 of 4614000)); rested 84s since 04:47:36; front com.android.systemui (a system app: left alone)`; build Android 17 CD1A.260905.001.B1: `ro.build.fingerprint=google/grizzly/grizzly:17/CD1A.260905.001.B1/16238327:user/release-keys`",
@@ -62,7 +62,7 @@
       "prefill_tokens_per_s": null,
       "provenance": "measured",
       "runs": true,
-      "signature": "CPU XNNPACK 4 threads, weight cache file; gate app r9; gate mode, 3 row(s) of m4picL256.json; run r2 hold p11 run m4_picL256",
+      "signature": "CPU XNNPACK 4 threads, weight cache file; test app; gate mode, 3 row(s) of m4picL256.json; run m4_picL256",
       "total_ops": 2062,
       "ttft_ms": null
     },
@@ -83,7 +83,7 @@
       },
       "error": null,
       "evidence": [
-        "the gate app r9 (com.mlboydaisuke.d1omni.gate, Kotlin CompiledModel on LiteRT 2.2.0 from Maven; APK sha256 2d89d57a9db64e7c…, the APK its run config installs), one app process per run; per call = write every input + CompiledModel.run() + read every output (the app's write_run_read_ms; the GPU's run() returns before the compute ends and the read waits for it)",
+        "the test app (com.mlboydaisuke.d1omni.gate, Kotlin CompiledModel on LiteRT 2.2.0 from Maven; APK sha256 2d89d57a9db64e7c…, the APK its run config installs), one app process per run; per call = write every input + CompiledModel.run() + read every output (the app's write_run_read_ms; the GPU's run() returns before the compute ends and the read waits for it)",
         "file measured: d1-2b_decide_L256_fp16fc.tflite = litert-community/d1-2B-LiteRT `d1-2b_decide_L256_fp16fc.tflite` (2,935,382,112 B), LFS oid 175147ab5e366a693525a235d70a53551f6653604a276f606c31d269620a0a84 (Hub tree read 2026-11-03T02:46:35+0900); the phone's copy read back equal (MATCH)",
         "(app pid 19501): `11-02 02:59:16.298 19501 19536 I tflite  : Replacing 2061 out of 2062 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 3 partitions for subgraph 0 (main).`",
         "Run c4_picL256 started 2026-11-02 02:59:13 JST, ready check `check run, not waited for clean (thermal 1, cap none, gpu_cooling 0 (budget 4614000 of 4614000)); rested 98s since 02:57:35; front com.android.systemui (a system app: left alone)`; build Android 17 CD1A.260618.001.A7: `Last checkin fingerprint=google/grizzly/grizzly:17/CD1A.260618.001.A7/15768489:user/release-keys`",
@@ -124,7 +124,7 @@
       "prefill_tokens_per_s": null,
       "provenance": "measured",
       "runs": true,
-      "signature": "CPU XNNPACK 4 threads, weight cache file; gate app r9; gate mode, 6 row(s) of c4picL256.json; run r2 hold p11 run c4_picL256",
+      "signature": "CPU XNNPACK 4 threads, weight cache file; test app; gate mode, 6 row(s) of c4picL256.json; run c4_picL256",
       "total_ops": 2062,
       "ttft_ms": null
     },
@@ -145,7 +145,7 @@
       },
       "error": null,
       "evidence": [
-        "the gate app r9 (com.mlboydaisuke.d1omni.gate, Kotlin CompiledModel on LiteRT 2.2.0 from Maven; APK sha256 2d89d57a9db64e7c…, the APK its run config installs), one app process per run; per call = write every input + CompiledModel.run() + read every output (the app's write_run_read_ms; the GPU's run() returns before the compute ends and the read waits for it)",
+        "the test app (com.mlboydaisuke.d1omni.gate, Kotlin CompiledModel on LiteRT 2.2.0 from Maven; APK sha256 2d89d57a9db64e7c…, the APK its run config installs), one app process per run; per call = write every input + CompiledModel.run() + read every output (the app's write_run_read_ms; the GPU's run() returns before the compute ends and the read waits for it)",
         "file measured: d1-2b_decide_L256_fp16fc.tflite = litert-community/d1-2B-LiteRT `d1-2b_decide_L256_fp16fc.tflite` (2,935,382,112 B), LFS oid 175147ab5e366a693525a235d70a53551f6653604a276f606c31d269620a0a84 (Hub tree read 2026-11-03T02:46:35+0900); the phone's copy read back equal (MATCH)",
         "(app pid 20217): `11-02 03:01:20.158 20217 20246 I tflite  : Replacing 2061 out of 2062 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 3 partitions for subgraph 0 (main).`",
         "Run tc_tmL256 started 2026-11-02 03:01:18 JST, ready check `clean; rested 95s since 02:59:42; front com.android.systemui (a system app: left alone)`; build Android 17 CD1A.260618.001.A7: `Last checkin fingerprint=google/grizzly/grizzly:17/CD1A.260618.001.A7/15768489:user/release-keys`",
@@ -177,7 +177,7 @@
       "prefill_tokens_per_s": null,
       "provenance": "measured",
       "runs": true,
-      "signature": "CPU XNNPACK 4 threads, weight cache file; gate app r9; timing mode, set 384px (single, 1 row(s) per request); run r2 hold p11 run tc_tmL256",
+      "signature": "CPU XNNPACK 4 threads, weight cache file; test app; timing mode, set 384px (single, 1 row(s) per request); run tc_tmL256",
       "total_ops": 2062,
       "ttft_ms": null
     }

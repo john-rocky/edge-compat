@@ -48,7 +48,7 @@ Model-level on-device results — measured behavior of this exact artifact on th
 
 - GPU needs litert-lm >= 0.16.0 (Android OpenCL and macOS, verified by generation); iOS Metal fails at engine creation for this family (LiteRT-LM#3129) — use CPU on iOS (HF card).
 - On phone-class hardware the GPU's win is prefill and TTFT (3-6x); decode is bandwidth-bound and roughly a wash (HF card, measured).
-- This tune's convs must stay float in int8 recipes: quantizing the JP tune's convs costs ~9pt GSM8K, unlike the Instruct sibling where conv-int8 is free; the int4 recipe here keeps convs float anyway (HF card).
+- This tune's convs must stay float in int8 recipes: quantizing the JP tune's convs costs GSM8K accuracy, unlike the Instruct model where conv-int8 is free; the int4 recipe here keeps convs float anyway (HF card).
 - English GSM8K undersells a Japanese-optimized tune (int4 55% vs bf16 63%) — reported for quantization-fidelity transparency; Japanese conversation quality was verified by inspection (HF card).
 - 0.9.3 does not write ExecutorMetadata itself — add_executor_metadata.py is a mandatory post-step or litert-lm >= 0.15 fails at inference.
 

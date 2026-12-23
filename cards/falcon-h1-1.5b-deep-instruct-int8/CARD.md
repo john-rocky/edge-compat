@@ -19,8 +19,8 @@ task: text-generation
 
 | | |
 |---|---|
-| **Tool** | litert-torch plus a hybrid-cache patch (reproduction script + patch: hf-to-litertlm falcon_h1_work/) (card L98) TODO (the card names the converter but not its version) |
-| **Command** | `TODO (hf-to-litertlm falcon_h1_work/; invocation not stated in the card)` |
+| **Tool** | litert-torch plus a hybrid-cache patch (reproduction script + patch: hf-to-litertlm falcon_h1_work/) (card L98) not recorded |
+| **Command** | `not recorded` |
 | **Quantization** | post-hoc dynamic int8 over linears + embedding only; convs and the scan stay float; fp32 activations declared for GPU (card L30, L104) |
 
 ## Artifacts
@@ -47,7 +47,7 @@ Model-level on-device results — measured behavior of this exact artifact on th
 
 - Requires litert-lm >= 0.15 (card L24).
 - Template: on 2026-09-21 the file's chat template was updated to accept the 0.18 content-parts form (the string form unchanged); weights, tokenizer and executor metadata byte-identical (card L32).
-- Correctness: float export matches the HF model teacher-forced across 48 decode positions (top-1/top-5 identical, corr 1.0000, KL ≈ 0); 8-question check 8/8 on every path (GPU and CPU, litert-lm 0.15.0 and 0.16.0); hermetic prefill-chunk sweep clean (CPU fills 12-51, GPU 12-31); iPhone 17 Pro composite test 8/8 on GPU and CPU (card L36-L39).
+- Correctness: float export matches the HF model teacher-forced across 48 decode positions (top-1/top-5 identical, corr 1.0000, KL ≈ 0); 8-question check 8/8 on every path (GPU and CPU, litert-lm 0.15.0 and 0.16.0); no faults at the prompt lengths tried (CPU 12-51, GPU 12-31); iPhone 17 Pro 8/8 on GPU and CPU (card L36-L39).
 - One Engine per conversation: on litert-lm 0.18.0 a new Conversation on an Engine that already ran another conversation starts from the earlier conversation's recurrent state (it reuses the prompt tokens the two share and does not reset the state; LiteRT-LM issue #3165); in the card's probe (three questions in a pirate-persona conversation, then in one told to answer in one word, the same Engine against a fresh Engine in a new process; CPU, litert-lm 0.18.0 on a Mac) this file answered all three in full sentences on the same Engine against one-word answers on the fresh one, in both runs; create a new Engine for each conversation, the first conversation on an Engine is unaffected (card L40).
 - Hybrid packaging: composite hybrid cache layer (KV + conv + recurrent state at one layer index), folded selective scan as batched matmuls with chunk/head axes in the batch axis (all tensors rank <= 4, no BROADCAST_TO, no int64 index math — what makes the graph fully delegable on GPU), Falcon µP multiplier vector and ssm_in_multiplier preserved, prefill-pad guard (card L100-L103).
 - Galaxy S26 GPU per the card: runs, 115393/115393 ops across 12 subgraphs on LiteRT GPU (card L81); this repo's S26 CPU row is from the 2026-09-05 run (device runs).

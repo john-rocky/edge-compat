@@ -37,7 +37,7 @@
           "error": null,
           "evidence": [
             "artifact: litert-community/MNN-Pocket-0.3B `MNN-Pocket-0.3B_qualcomm_sm8850_ekv2048.litertlm` at main 6ea52447: LFS sha256 ab3aa3aa48a27f2170caf025deb59dc5f2e6c392ff6968d73100f3a02c178138, 380374152 B (anonymous Hub API tree read 2026-11-07 13:13:06 JST)",
-            "(hold b1) ITEMJSON full texts: units 50, equal 50, different 0, missing none"
+            "(run b1) full texts compared item by item: units 50, equal 50, different 0, missing none"
           ],
           "failure_class": null,
           "full_delegation": false,

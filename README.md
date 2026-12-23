@@ -116,7 +116,7 @@ uv run edge-compat --help
 
 ## Contributing
 
-I develop this in a private repository and export it here, one commit per export ([`EXPORT.md`](EXPORT.md)). Open issues here. A fix goes into the private repository and comes out with the next export.
+Open issues here.
 
 ## License
 

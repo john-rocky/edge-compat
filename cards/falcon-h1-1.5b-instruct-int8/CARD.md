@@ -19,8 +19,8 @@ task: text-generation
 
 | | |
 |---|---|
-| **Tool** | litert-torch + hybrid-cache patch (repro: john-rocky/hf-to-litertlm falcon_h1_work/) TODO |
-| **Command** | `TODO` |
+| **Tool** | litert-torch + hybrid-cache patch (repro: john-rocky/hf-to-litertlm falcon_h1_work/) not recorded |
+| **Command** | `not recorded` |
 | **Quantization** | post-hoc dynamic int8 over linears + embedding only; convs and the selective scan stay float; fp32 activations declared for GPU |
 
 ## Artifacts
@@ -48,7 +48,7 @@ Model-level on-device results — measured behavior of this exact artifact on th
 - GPU execution is verified on macOS (Metal), iPhone 17 Pro (Metal), and Pixel 8a (Arm Mali, OpenCL) only — not on Qualcomm Adreno; on a Snapdragon phone use the CPU backend unless you have confirmed the GPU path yourself (card Honest notes).
 - On low-end Android the GPU buys prefill and time-to-first-token, not decode (decode is memory-bandwidth-bound; the CPU path reads int8 weights while the fp32-activation GPU path reads expanded ones) — long prompts favour the GPU, long answers favour the CPU; on Apple hardware the GPU wins across the board (card Honest notes).
 - GPU runs with fp32 activations declared in the bundle — expect a corresponding memory multiple over CPU (iPhone 17 Pro: 2.54 GB GPU vs 1.02 GB CPU, card device table).
-- Arithmetic at this scale is fragile in the base model itself (the shared 8Q miss '17+25 -> 32' is answered the same by the HF bf16 reference); int8 adds borderline greedy flips on exactly those items (card Correctness / Honest notes).
+- Arithmetic at this scale is fragile in the base model itself (the check's shared miss '17+25 -> 32' is answered the same by the HF bf16 reference); int8 adds borderline greedy flips on exactly those items (card Correctness / Honest notes).
 
 ---
 

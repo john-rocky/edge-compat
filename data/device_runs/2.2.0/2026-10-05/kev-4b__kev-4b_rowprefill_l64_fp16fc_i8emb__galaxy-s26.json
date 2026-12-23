@@ -25,7 +25,7 @@
    "ttft_ms": null,
    "peak_mem_mb": null,
    "context_length": null,
-   "signature": "GpuOptions precision=FP16_WITH_FP32_ACCUM; gate app (per-call build), timing mode, one attempt stopped by the memory guard",
+   "signature": "GpuOptions precision=FP16_WITH_FP32_ACCUM; test app (per-call build), timing mode, one attempt stopped by the memory limit",
    "metrics": {
     "attempts": 1.0,
     "mem_guard_threshold_kb": 1500000.0,
@@ -47,11 +47,11 @@
     "mem_available_kb_start": 6627320.0
    },
    "evidence": [
-    "Debug gate app com.mlboydaisuke.kev.gate (published copy android/measure/GateActivity.kt in the staged repo), Kotlin CompiledModel, com.google.ai.edge.litert:litert 2.2.0, one process per run after force-stop = cold compile without a program cache; build (environment): run 14 holds 1-7 the run-10 build (sha256 6071dea8...), from hold 9 the per-call builds, the last one _cool (sha256 e22ae9ea...: every call's device time and ms, warm-up count, repetitions, cool_ms; timing reports of holds 10-13 record cool_ms 20000); the app writes ids int32 [1,L] and valid float32 [1,L], runs the signature and reads hidden float32 [1,L,1024], keeping the read-out rows ([decide, *option ends]) for the host pointer head.",
+    "Debug test app com.mlboydaisuke.kev.gate (published copy android/measure/GateActivity.kt in the repo), Kotlin CompiledModel, com.google.ai.edge.litert:litert 2.2.0, one process per run after force-stop = cold compile without a program cache; build (environment): first the build with sha256 6071dea8..., then the per-call builds, the last one (sha256 e22ae9ea...: every call's device time and ms, warm-up count, repetitions, cool_ms; some timing reports record cool_ms 20000); the app writes ids int32 [1,L] and valid float32 [1,L], runs the signature and reads hidden float32 [1,L,1024], keeping the read-out rows ([decide, *option ends]) for the host pointer head.",
     "one attempt, GPU FP16_WITH_FP32_ACCUM, timing mode (run kev_s26_r14_T4B_C_gpu_fp16acc32_L64_timing); result as recorded: result=PROCESS_DIED status=NO_REPORT pid=14888 wall_s=10 / PROCESS_DIED kev_s26_r14_T4B_C_gpu_fp16acc32_L64_timing at 00:14:05; no retry, no CPU attempt, no reboot.",
-    "the memory guard (host side, 2 s samples, force-stop when MemAvailable < 1,500,000 kB) stopped the app during CompiledModel.create: '2026-10-05 00:14:02 MemAvailable 1193224 kB < 1500000 kB -> force-stop'; samples: MemAvailable 6629580 kB (00:13:55) -> 4413944 kB (00:13:57) -> 3488960 kB (00:13:59) -> 1193224 kB (00:14:02); VmHWM 5806320 kB (= 5.95 GB), VmSwap 2331352 kB, kgsl page_alloc 285249536 B (the GPU weight upload had not started).",
-    "lmkd reclaimed other apps (89 Reclaim lines, min watermark breached) but never the gate app; the stop is the guard's force-stop (ActivityManager 'stop ... due to from pid').",
-    "Context: the v1 Kev-4B L1024 file at FP32 (run 6) was reclaimed by lmkd during CompiledModel.create; this v2 attempt was stopped by its own guard before the GPU weight upload, so the record is bounded by the harness and staged (shape).",
+    "the memory limit (host side, 2 s samples, force-stop when MemAvailable < 1,500,000 kB) stopped the app during CompiledModel.create: '2026-10-05 00:14:02 MemAvailable 1193224 kB < 1500000 kB -> force-stop'; samples: MemAvailable 6629580 kB (00:13:55) -> 4413944 kB (00:13:57) -> 3488960 kB (00:13:59) -> 1193224 kB (00:14:02); VmHWM 5806320 kB (= 5.95 GB), VmSwap 2331352 kB, kgsl page_alloc 285249536 B (the GPU weight upload had not started).",
+    "lmkd reclaimed other apps (89 Reclaim lines, min watermark breached) but never the test app; the stop is the memory limit's force-stop (ActivityManager 'stop ... due to from pid').",
+    "Context: the v1 Kev-4B L1024 file at FP32 was reclaimed by lmkd during CompiledModel.create; this v2 attempt was stopped by the memory limit before the GPU weight upload.",
     "conditions: before 2026-10-05 00:13:55 thermal status 1, battery temperature:398 (tenths of a degree C), kgsl max_clock_mhz 1300 thermal_pwrlevel 0, freq_capped: none; after 2026-10-05 00:14:07 thermal status 1, temperature:398, kgsl max_clock_mhz 1300 thermal_pwrlevel 0, freq_capped: policy0:2899200/3628800 policy6:2880000/4742400.",
     "10-05 00:13:56.263 14888 14912 I tflite  : Replacing 5307 out of 5307 node(s) with delegate (LITERT_CL) node, yielding 1 partitions for subgraph 0 (main).",
     "10-05 00:14:01.971  3448  3541 I ActivityManager: Killing 14888:com.mlboydaisuke.kev.gate/u0a462 (adj 0): stop com.mlboydaisuke.kev.gate due to from pid 15088",

@@ -19,9 +19,9 @@ task: image-text-to-text
 
 | | |
 |---|---|
-| **Tool** | litert-torch (LiteRT-LM fast_vlm bundle: SigLIP VISION_ENCODER [1,384,384,3]->[1,729,1152] + VISION_ADAPTER [1,729,1152]->[1,730,896] (projector + the learned image_newline token) + single-token EMBEDDER + PREFILL_DECODE) (HF card Conversion notes) TODO (the HF card names the converter but not its version; no export log in the sources) |
-| **Command** | `TODO (not recorded in the HF card)` |
-| **Quantization** | TODO — the HF card states no quantization recipe; decoder exported with the externalized (tied) embedder (HF card Conversion notes) |
+| **Tool** | litert-torch (LiteRT-LM fast_vlm bundle: SigLIP VISION_ENCODER [1,384,384,3]->[1,729,1152] + VISION_ADAPTER [1,729,1152]->[1,730,896] (projector + the learned image_newline token) + single-token EMBEDDER + PREFILL_DECODE) (HF card Conversion notes) not recorded |
+| **Command** | `not recorded` |
+| **Quantization** | not recorded; decoder exported with the externalized (tied) embedder (HF card Conversion notes) |
 
 ## Artifacts
 

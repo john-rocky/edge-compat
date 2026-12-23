@@ -25,7 +25,7 @@
       "evidence": [
         "harness: runner 102a0f0a815df1a2… 3247448 B and libs: 12/12 OK; one process per run; one call = write the inputs + run + read the outputs back (latency_p50_ms = that median; run_ms = the run alone)",
         "Replacing [642, 649, 'TfLiteXNNPackDelegate', 4], ready 'uncapped (thermal 1, no CPU cap, kgsl_pwrlevel 0); rested 20s since 20:54:38', memory 'VmHWM_max_kB 57320 VmSwap_max_kB 0 MemAvailable_min_kB 7574648 kgsl_page_alloc_max_B 191516672'",
-        "output_match = the part line: frames SNR >= 50 dB against the same graph on the Mac CPU (ai-edge-litert 2.3.0, XNNPACK)"
+        "output_match = frames SNR >= 50 dB against the same graph on the Mac CPU (ai-edge-litert 2.3.0, XNNPACK)"
       ],
       "failure_class": null,
       "full_delegation": false,

@@ -273,7 +273,7 @@
           },
           "error": null,
           "evidence": [
-            "Debug gate app com.decision.gate (android_gate/, Kotlin CompiledModel 2.2.0, Environment with the Qualcomm dispatch/compiler libraries in jniLibs), one process per run, fixture ids + spans pushed as JSON, host fp16 table lookup (android.util.Half) outside the timed interval; timed interval = input writes + run + output readback per request.",
+            "Debug test app (Kotlin CompiledModel 2.2.0, Environment with the Qualcomm dispatch/compiler libraries in jniLibs), one process per run, fixture ids + spans pushed as JSON, host fp16 table lookup (android.util.Half) outside the timed interval; timed interval = input writes + run + output readback per request.",
             "conditions: before thermal status 2, battery 42.4 C; after thermal status 2, battery 43.0 C; screen on (FLAG_KEEP_SCREEN_ON), USB powered, no cool-start wait (the S26 came warm from the earlier runs where stated in notes).",
             "parity vs the author's implementation (CPU fp32 typed_decisions package): same winning option on 1074/1074 questions (712/712 boundary = reference top-1 < 0.9); max |dprob| at T=1.05 0.00074; questions over 0.01: 0.",
             "output_match = shared element rule |out - ref| <= max(1e-5, 1e-3 * |ref|) against the Mac ai-edge-litert 2.1.6 CPU run of the same graph bytes on the same ids: 0 violating of 3475 compared option logits, max |d| 1.8835067749023438e-05.",
@@ -315,7 +315,7 @@
           "prefill_tokens_per_s": null,
           "provenance": "measured",
           "runs": true,
-          "signature": "GpuOptions precision=FP32; debug gate app com.decision.gate",
+          "signature": "GpuOptions precision=FP32; a debug test app",
           "total_ops": 1785,
           "ttft_ms": null
         },
@@ -487,7 +487,7 @@
           },
           "error": null,
           "evidence": [
-            "Debug gate app com.decision.gate (android_gate/, Kotlin CompiledModel 2.2.0, Environment with the Qualcomm dispatch/compiler libraries in jniLibs), one process per run, fixture ids + spans pushed as JSON, host fp16 table lookup (android.util.Half) outside the timed interval; timed interval = input writes + run + output readback per request.",
+            "Debug test app (Kotlin CompiledModel 2.2.0, Environment with the Qualcomm dispatch/compiler libraries in jniLibs), one process per run, fixture ids + spans pushed as JSON, host fp16 table lookup (android.util.Half) outside the timed interval; timed interval = input writes + run + output readback per request.",
             "conditions: before thermal status 1, battery 40.8 C; after thermal status 2, battery 41.9 C; screen on (FLAG_KEEP_SCREEN_ON), USB powered, no cool-start wait (the S26 came warm from the earlier runs where stated in notes).",
             "parity vs the author's implementation (CPU fp32 typed_decisions package): same winning option on 95/276 questions (54/192 boundary = reference top-1 < 0.9); max |dprob| at T=1.05 0.9986; questions over 0.01: 265.",
             "output_match = shared element rule |out - ref| <= max(1e-5, 1e-3 * |ref|) against the Mac ai-edge-litert 2.1.6 CPU run of the same graph bytes on the same ids: 893 violating of 893 compared option logits, max |d| 63199.58318400383.",
@@ -532,7 +532,7 @@
           "prefill_tokens_per_s": null,
           "provenance": "measured",
           "runs": true,
-          "signature": "QualcommOptions htpPerformanceMode=BURST, JIT (first compile, no cache); debug gate app com.decision.gate",
+          "signature": "QualcommOptions htpPerformanceMode=BURST, JIT (first compile, no cache); a debug test app",
           "total_ops": 1,
           "ttft_ms": null
         },
@@ -548,7 +548,7 @@
     "task": "typed decisions (state + choice / score / noul questions -> one calibrated distribution per question; text-classification)"
   },
   "pitfalls": [
-    "Run the GPU with explicit FP32 precision (GpuOptions precision = FP32 on Android, enforce_f32=True in Python). At the default precision every output is non-finite on Mac Metal (the attention mask constant -3.4e38 is -inf in fp16) and, on the Galaxy S26 with a finite-mask build, finite but wrong (216/274 answers).",
+    "Run the GPU with explicit FP32 precision (GpuOptions precision = FP32 on Android, enforce_f32=True in Python). At the default precision every output is non-finite on Mac Metal (the attention mask constant -3.4e38 is -inf in fp16).",
     "In fp16 computation two parts fail: the mask constant (NaN) and the LayerNorm sums of squares (1024 x 28.5^2 overflows fp16). The card documents the fp32-exact fix (-1e4 mask + SafeLayerNorm 2^-3); it is not applied to the shipped graphs, and the resulting NPU graph is not shipped (274/276 answers on the S26 Hexagon NPU at 110 ms).",
     "The S512 graph cannot be JIT-compiled for the Galaxy S26 NPU (Hexagon HTP prepare runs out of host memory 94 s in); the S256 graph compiles in 170-200 s as one DispatchDelegate node.",
     "Host contract: [CLS] [STATE] state[:256] ([Q] instructions ([OPT] option)+)+ [SEP] from the source tokenizer.json (keep the Precompiled charsmap; spm.model differs on exotic characters); the state is cut at 256 tokens, the sequence must fit the window (256) and the options the 128 slots; q_routing / o_routing rows are 1/len over the question / option text tokens; softmax at temperature 1.05 within each question.",

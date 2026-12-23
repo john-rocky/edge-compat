@@ -79,7 +79,7 @@
           "prefill_tokens_per_s": null,
           "provenance": "measured",
           "runs": true,
-          "signature": "the line: 322 questions of the L128 set against the source model's reference; the C-API runner build ac2be1d3 (LiteRT 2.3.0), CPU XNNPACK, 4 threads (--cpu-threads 4)",
+          "signature": "check: 322 questions of the L128 set against the source model's reference; the C-API runner (LiteRT 2.3.0), CPU XNNPACK, 4 threads (--cpu-threads 4)",
           "total_ops": 2432,
           "ttft_ms": null
         },
@@ -145,7 +145,7 @@
           "prefill_tokens_per_s": null,
           "provenance": "measured",
           "runs": true,
-          "signature": "the line: 322 questions of the L128 set against the source model's reference; the C-API runner build 7e7539e5 (LiteRT 2.3.0), GPU OpenCL, GpuOptions precision FP16_WITH_FP32_ACCUM",
+          "signature": "check: 322 questions of the L128 set against the source model's reference; the C-API runner (LiteRT 2.3.0), GPU OpenCL, GpuOptions precision FP16_WITH_FP32_ACCUM",
           "total_ops": 2432,
           "ttft_ms": null
         },
@@ -211,7 +211,7 @@
           "prefill_tokens_per_s": null,
           "provenance": "measured",
           "runs": true,
-          "signature": "the line: 322 questions of the L128 set against the source model's reference; the C-API runner build 7e7539e5 (LiteRT 2.3.0), GPU OpenCL, GpuOptions precision FP32",
+          "signature": "check: 322 questions of the L128 set against the source model's reference; the C-API runner (LiteRT 2.3.0), GPU OpenCL, GpuOptions precision FP32",
           "total_ops": 2432,
           "ttft_ms": null
         },
@@ -272,7 +272,7 @@
           "prefill_tokens_per_s": null,
           "provenance": "measured",
           "runs": true,
-          "signature": "the line: 322 questions (the requests that fit L128) against the source model's reference; Python CompiledModel (ai-edge-litert 2.3.0), CPU XNNPACK, 4 threads",
+          "signature": "check: 322 questions (the requests that fit L128) against the source model's reference; Python CompiledModel (ai-edge-litert 2.3.0), CPU XNNPACK, 4 threads",
           "total_ops": null,
           "ttft_ms": null
         },
@@ -332,7 +332,7 @@
           "prefill_tokens_per_s": null,
           "provenance": "measured",
           "runs": true,
-          "signature": "the line: 322 questions (the requests that fit L128) against the source model's reference; Python CompiledModel (ai-edge-litert 2.3.0), GPU Metal, GpuOptions(enforce_f32=True)",
+          "signature": "check: 322 questions (the requests that fit L128) against the source model's reference; Python CompiledModel (ai-edge-litert 2.3.0), GPU Metal, GpuOptions(enforce_f32=True)",
           "total_ops": null,
           "ttft_ms": null
         },
@@ -400,7 +400,7 @@
           "prefill_tokens_per_s": null,
           "provenance": "measured",
           "runs": true,
-          "signature": "the line: 322 questions of the L128 set against the source model's reference; the C-API runner build ac2be1d3 (LiteRT 2.3.0), CPU XNNPACK, 6 threads (--cpu-threads 6)",
+          "signature": "check: 322 questions of the L128 set against the source model's reference; the C-API runner (LiteRT 2.3.0), CPU XNNPACK, 6 threads (--cpu-threads 6)",
           "total_ops": 2432,
           "ttft_ms": null
         },
@@ -466,7 +466,7 @@
           "prefill_tokens_per_s": null,
           "provenance": "measured",
           "runs": true,
-          "signature": "the line: 322 questions of the L128 set against the source model's reference; the C-API runner build 7e7539e5 (LiteRT 2.3.0), GPU OpenCL, GpuOptions precision FP32",
+          "signature": "check: 322 questions of the L128 set against the source model's reference; the C-API runner (LiteRT 2.3.0), GPU OpenCL, GpuOptions precision FP32",
           "total_ops": 2432,
           "ttft_ms": null
         },

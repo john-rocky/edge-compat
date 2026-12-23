@@ -38,7 +38,6 @@
           "evidence": [
             "command (step v0171, \"$(F $n)\" = Ornith-1.0-9B_mixed_int4.litertlm): uvx --from litert-lm==0.17.1 litert-lm run \"$(F $n)\" --backend cpu --prompt \"What is the capital of France? Answer in one word.\" --cache no",
             "bundle: Ornith-1.0-9B_mixed_int4.litertlm sha256 bf01eff637705a82c1a7dab65c922b9bab5a8fdb445ffeb6ac6aa67c860ee80c = the Hugging Face LFS oid of litert-community/Ornith-1.0-9B at main (upload commit f0360451), tree API read 2026-10-17 17:48 JST; run as Ornith-1.0-9B_mixed_int4.litertlm, an APFS clone with the same sha256",
-            "RAM check: held 3 samples after 120 s (reclaimable 98.5 GB (need 70))",
             "stdout: Paris",
             "EXIT=0",
             "2026-10-15 07:12:42 JST 0.17.1 run int4 exit 0: Paris EXIT=0"
@@ -88,7 +87,7 @@
             "pass 2: prefill 71.04 / decode 17.76 tok/s, TTFT 14.4719 s, init 50.3152 s",
             "2026-10-15 08:04:05 JST cpu int4 p1 exit 0 (guard_peak: pea ...",
             "2026-10-15 08:15:48 JST cpu int4 p2 exit 0 (guard_peak: pea ...",
-            "process footprint (swap guard, 15 s samples): max 30.06 GB = 28 GiB; each run alone behind a RAM gate (reclaimable >= 70 GB x 3) in its own held window; no guard kill"
+            "process footprint (15 s samples): max 30.06 GB = 28 GiB; each run alone"
           ],
           "failure_class": null,
           "full_delegation": null,
@@ -148,7 +147,6 @@
             "pass 1: prefill 604.33 / decode 44.75 tok/s, TTFT 1.7168 s, init 89.3817 s",
             "pass 2: prefill 566.38 / decode 45.1 tok/s, TTFT 1.8302 s, init 97.2786 s",
             "2026-10-15 09:56:44 JST gpu int4 p1 exit 0",
-            "pass 2 (4 held windows released rc=0) = no export or quantize of another job ran meanwhile",
             "delegation from a separate verbose run of the same bytes (`litert-lm run <file> --backend gpu --cache no --verbose`, 2026-10-15 00:05:28 JST; reply \"The capital of France is **Paris**.\"): Replacing 34373 out of 34373 node(s) with delegate (LITERT_WEBGPU) node, yielding 1 partitions for subgraph 0 (prefill_1024). .. Replacing 2920 out of 2920 node(s) with delegate (LITERT_WEBGPU) node, yielding 1 partitions for subgraph 6 (decode). (7 decoder signatures, 132963 / 132963 nodes)"
           ],
           "failure_class": null,
@@ -201,8 +199,8 @@
     "fp32 GPU activations are declared on both files: with the runtime's fp16 default the int8 weights answered 0 of 8 check questions (every reply a run of `!`) (card L47, L63).",
     "Tool calling: a tool passed through the API changes nothing in the prompt; with Ornith's own `# Tools` block as the system message the model writes the call in Qwen3.5's XML form as text, which the runtime (generic model type) does not parse or run (LiteRT-LM issue 3927) (card L79).",
     "One Engine per conversation: litert-lm 0.18.0 starts a new Conversation on a used Engine from the earlier conversation's recurrent state (LiteRT-LM issue 3165); the probe on these files showed no carry-over, unlike the Qwen3.5-4B conversion's Mixed INT4 file (card L81).",
-    "Galaxy S26: the GPU engine of this file does not build on a phone of the S26's memory class: on a Galaxy S26 unit of the Developer Device Platform (SM-S942U1, 2026-10-16) four sessions of this file and a three-signature variant ended during the engine build while the low-memory killer ran, with no output; the own phone was not tried; the CPU was not run (12.1 GB by the CPU peak factor against the phone's 11.66 GB) (card L94, L98).",
-    "Pixel 8a: not run; no Qwen3.5 Hub file built a GPU engine on this 7.75 GB Mali phone under a memory guard (card L99). iOS not measured: one 5.64 GiB TFLite section, over the ~2 GiB single-section limit (card L43).",
+    "Galaxy S26: the GPU engine of this file does not build on a phone of the S26's memory class: on a Galaxy S26 (SM-S942U1, 2026-10-16) this file ended during the engine build while the low-memory killer ran, with no output; the CPU was not run (an estimated 12.1 GB against the phone's 11.66 GB) (card L94, L98).",
+    "Pixel 8a: not run. iOS not measured: the file is 5.64 GiB (card L43).",
     "Accuracy: GSM8K n=100 (thinking off, greedy, at most 2,048 output tokens, a fresh process per question, Mac GPU): bf16 95 / Mixed INT4 95; the file agrees with bf16 on 92 of 100 questions (right only in bf16 4, right only in this file 4) (card L34, L55-L63).",
     "Mac: the faster file on the GPU (8.8 % less time than int8, decode 44.9 vs 40.0 tok/s at about the same prefill rate), the slower one on the CPU (its blockwise prefill runs at 68 tok/s against 227); without --cache, `run` writes a 4.96 GB compiled-weights cache next to the model; 30.1 GB of memory during the CPU benchmark (card L43, L75, L94).",
     "Three-turn check: three of four runs gave the bf16 model's replies word for word; this file on the GPU chose another word (\"Enormous\") and kept it across the turns (card L49)."

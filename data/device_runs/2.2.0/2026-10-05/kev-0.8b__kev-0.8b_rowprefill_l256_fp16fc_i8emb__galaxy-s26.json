@@ -160,7 +160,7 @@
    "ttft_ms": null,
    "peak_mem_mb": null,
    "context_length": null,
-   "signature": "GpuOptions precision=FP16_WITH_FP32_ACCUM; gate app (per-call build), request block v2 row path",
+   "signature": "GpuOptions precision=FP16_WITH_FP32_ACCUM; test app (per-call build), row path",
    "metrics": {
     "load_compile_ms": 6416.162185,
     "warmup_requests": 2.0,
@@ -211,9 +211,9 @@
     "sampler_samples": 23.0
    },
    "evidence": [
-    "Debug gate app com.mlboydaisuke.kev.gate (published copy android/measure/GateActivity.kt in the staged repo), Kotlin CompiledModel, com.google.ai.edge.litert:litert 2.2.0, one process per run after force-stop = cold compile without a program cache; build (environment): run 14 holds 1-7 the run-10 build (sha256 6071dea8...), from hold 9 the per-call builds, the last one _cool (sha256 e22ae9ea...: every call's device time and ms, warm-up count, repetitions, cool_ms; timing reports of holds 10-13 record cool_ms 20000); the app writes ids int32 [1,L] and valid float32 [1,L], runs the signature and reads hidden float32 [1,L,1024], keeping the read-out rows ([decide, *option ends]) for the host pointer head.",
+    "Debug test app com.mlboydaisuke.kev.gate (published copy android/measure/GateActivity.kt in the repo), Kotlin CompiledModel, com.google.ai.edge.litert:litert 2.2.0, one process per run after force-stop = cold compile without a program cache; build (environment): first the build with sha256 6071dea8..., then the per-call builds, the last one (sha256 e22ae9ea...: every call's device time and ms, warm-up count, repetitions, cool_ms; some timing reports record cool_ms 20000); the app writes ids int32 [1,L] and valid float32 [1,L], runs the signature and reads hidden float32 [1,L,1024], keeping the read-out rows ([decide, *option ends]) for the host pointer head.",
     "timed interval per call = writeInt(ids) + writeFloat(valid) + CompiledModel.run + readFloat(hidden) (the GPU run() returns in milliseconds; the compute is waited for in readFloat()). Per-call classification (scripts/r18_burst.py): burst = calls whose nearest-start 2 s sample shows kgsl max_clock_mhz 1300 with thermal_pwrlevel 0 and every CPU policy at its cpuinfo maximum; sustained = the other timed calls (GPU, CPU or both capped). latency_p50_ms null: the run measures requests of 1-3 rows (the row path of the host's request rule); a per-call figure of this file is the timing-mode record's.",
-    "request block v2, row path, run kev_s26_r14_V2R_C7_gpu_fp16acc32_L256_timing: 2 warm-up + 6 timed requests per set, card rule = median of the requests whose calls had the GPU uncapped (CPU cap stated, not excluded); own_ticket_01_q2 (2 rows): request 394.7 ms (n 6 GPU-uncapped; CPU capped in 6), per call 196.6 ms; own_ticket_01 (3 rows): request 594.2 ms (n 6 GPU-uncapped; CPU capped in 2), per call 197.5 ms; own_fiveq_09 (3 rows): request 594.4 ms (n 6 GPU-uncapped; CPU capped in 4), per call 197.6 ms; own_order_06 (2 rows): request 399.0 ms (n 6 GPU-uncapped; CPU capped in 6), per call 200.1 ms; own_email_03 (3 rows): request 593.5 ms (n 5 GPU-uncapped; CPU capped in 6), per call 197.9 ms. The same medians feed s26_v2.fp16acc32.rows ({\"tv4_000\": {\"128\": [102.7, 6, 6]}, \"own_fiveq_09\": {\"128\": [205.6, 6, 6], \"256\": [594.4, 6, 2]}, \"own_ticket_01_q2\": {\"256\": [394.7, 6, 0]}, \"own_ticket_01\": {\"256\": [594.2, 6, 4]}, \"own_order_06\": {\"256\": [399.0, 6, 0]}, \"own_email_03\": {\"256\": [593.5, 5, 0]}}).",
+    "row path, run kev_s26_r14_V2R_C7_gpu_fp16acc32_L256_timing: 2 warm-up + 6 timed requests per set, card rule = median of the requests whose calls had the GPU uncapped (CPU cap stated, not excluded); own_ticket_01_q2 (2 rows): request 394.7 ms (n 6 GPU-uncapped; CPU capped in 6), per call 196.6 ms; own_ticket_01 (3 rows): request 594.2 ms (n 6 GPU-uncapped; CPU capped in 2), per call 197.5 ms; own_fiveq_09 (3 rows): request 594.4 ms (n 6 GPU-uncapped; CPU capped in 4), per call 197.6 ms; own_order_06 (2 rows): request 399.0 ms (n 6 GPU-uncapped; CPU capped in 6), per call 200.1 ms; own_email_03 (3 rows): request 593.5 ms (n 5 GPU-uncapped; CPU capped in 6), per call 197.9 ms.",
     "ready check before the run: clean; rested 51s since 09:52:48.",
     "conditions: before 2026-10-05 09:53:39 thermal status 0, battery temperature:381 (tenths of a degree C), kgsl max_clock_mhz 1300 thermal_pwrlevel 0, freq_capped: none; after 2026-10-05 09:54:27 thermal status 1, temperature:410, kgsl max_clock_mhz 1300 thermal_pwrlevel 0, freq_capped: policy6:4512000/4742400.",
     "memory (/proc kB = KiB): app VmHWM max 5352088 kB (= 5.48 GB), MemAvailable min 4071568 kB (= 4.17 GB), kgsl page_alloc max 1657888768 B.",
@@ -251,7 +251,7 @@
    "ttft_ms": null,
    "peak_mem_mb": null,
    "context_length": null,
-   "signature": "GpuOptions precision=FP16_WITH_FP32_ACCUM; gate app (per-call build), timing mode, 5-question request rows",
+   "signature": "GpuOptions precision=FP16_WITH_FP32_ACCUM; test app (per-call build), timing mode, 5-question request rows",
    "metrics": {
     "load_compile_ms": 6816.962601,
     "warmup_calls": 5.0,
@@ -306,7 +306,7 @@
     "sampler_samples": 23.0
    },
    "evidence": [
-    "Debug gate app com.mlboydaisuke.kev.gate (published copy android/measure/GateActivity.kt in the staged repo), Kotlin CompiledModel, com.google.ai.edge.litert:litert 2.2.0, one process per run after force-stop = cold compile without a program cache; build (environment): run 14 holds 1-7 the run-10 build (sha256 6071dea8...), from hold 9 the per-call builds, the last one _cool (sha256 e22ae9ea...: every call's device time and ms, warm-up count, repetitions, cool_ms; timing reports of holds 10-13 record cool_ms 20000); the app writes ids int32 [1,L] and valid float32 [1,L], runs the signature and reads hidden float32 [1,L,1024], keeping the read-out rows ([decide, *option ends]) for the host pointer head.",
+    "Debug test app com.mlboydaisuke.kev.gate (published copy android/measure/GateActivity.kt in the repo), Kotlin CompiledModel, com.google.ai.edge.litert:litert 2.2.0, one process per run after force-stop = cold compile without a program cache; build (environment): first the build with sha256 6071dea8..., then the per-call builds, the last one (sha256 e22ae9ea...: every call's device time and ms, warm-up count, repetitions, cool_ms; some timing reports record cool_ms 20000); the app writes ids int32 [1,L] and valid float32 [1,L], runs the signature and reads hidden float32 [1,L,1024], keeping the read-out rows ([decide, *option ends]) for the host pointer head.",
     "timed interval per call = writeInt(ids) + writeFloat(valid) + CompiledModel.run + readFloat(hidden) (the GPU run() returns in milliseconds; the compute is waited for in readFloat()). Per-call classification (scripts/r18_burst.py): burst = calls whose nearest-start 2 s sample shows kgsl max_clock_mhz 1300 with thermal_pwrlevel 0 and every CPU policy at its cpuinfo maximum; sustained = the other timed calls (GPU, CPU or both capped). latency_p50_ms = the burst median.",
     "timing mode, run kev_s26_r14_T4_C7_gpu_fp16acc32_L256_timing: set fiveq (row tokens [132, 142, 132, 128, 128]), 5 warm-up + 20 timed requests of 5 calls, cool_ms 20000 (waited 15561 ms until the kgsl limit and temperature were back: base 43400 m°C, end 43000 m°C). burst 199.4 ms (n 32), sustained 220.5 ms (n 68; GPU / CPU / both capped 23 / 0 / 45); 5-call request: burst 992.9 ms (n 7), sustained 1088.3 ms (n 13); lowest kgsl max clock during the run 1000 MHz.",
     "ready check before the run: clean; rested 92s since 03:05:40 (clean = thermal status 0, scaling_max_freq == cpuinfo_max_freq on every policy, kgsl thermal_pwrlevel 0).",
@@ -346,7 +346,7 @@
    "ttft_ms": null,
    "peak_mem_mb": null,
    "context_length": null,
-   "signature": "GpuOptions precision=FP16_WITH_FP32_ACCUM; gate app, gate mode 386 rows",
+   "signature": "GpuOptions precision=FP16_WITH_FP32_ACCUM; test app, gate mode 386 rows",
    "metrics": {
     "rows": 386.0,
     "finite_rows": 386.0,
@@ -394,14 +394,14 @@
     "sampler_samples": 79.0
    },
    "evidence": [
-    "Debug gate app com.mlboydaisuke.kev.gate (published copy android/measure/GateActivity.kt in the staged repo), Kotlin CompiledModel, com.google.ai.edge.litert:litert 2.2.0, one process per run after force-stop = cold compile without a program cache; build (environment): run 14 holds 1-7 the run-10 build (sha256 6071dea8...), from hold 9 the per-call builds, the last one _cool (sha256 e22ae9ea...: every call's device time and ms, warm-up count, repetitions, cool_ms; timing reports of holds 10-13 record cool_ms 20000); the app writes ids int32 [1,L] and valid float32 [1,L], runs the signature and reads hidden float32 [1,L,1024], keeping the read-out rows ([decide, *option ends]) for the host pointer head.",
+    "Debug test app com.mlboydaisuke.kev.gate (published copy android/measure/GateActivity.kt in the repo), Kotlin CompiledModel, com.google.ai.edge.litert:litert 2.2.0, one process per run after force-stop = cold compile without a program cache; build (environment): first the build with sha256 6071dea8..., then the per-call builds, the last one (sha256 e22ae9ea...: every call's device time and ms, warm-up count, repetitions, cool_ms; some timing reports record cool_ms 20000); the app writes ids int32 [1,L] and valid float32 [1,L], runs the signature and reads hidden float32 [1,L,1024], keeping the read-out rows ([decide, *option ends]) for the host pointer head.",
     "gate mode, run kev_s26_r14_G_C7_gpu_fp16acc32_L256_gate: one row per call over the fixture rows (sha256 dab567eda5bf90c4...); recomputed against the unrounded oracle (C7_fp16acc32_L256: 385 questions without the red-arm row, non-near-tie 371/371, near-tie 13/14). latency_p50_ms = the report's warm median of write + run + readFloat after 5 warm-up rows; a check run, not a speed row.",
     "parity vs the author's torch fp32 oracle (tag kev-1.0; unrounded probs = Kev-0.8B-LiteRT/fixtures/oracle_probs.json); 'near-tie' = oracle top-2 gap <= 0.02; counts in metrics include the red-arm row: argmax 385/386, non-near-tie 372/372, near-tie 13/14 (flips tv4_023/answer), max |dp| 0.009173, mean |dp| 0.00104, red arm (red_arm_000 vs oracle tv4_000, one word changed) 0.0472 > 0.02.",
     "output_match false: shared element rule |out - ref| <= max(1e-5, 1e-3*|ref|) computed by this generator from the raw read-out dump against the Mac ai-edge-litert 2.2.0 CPU (8 threads) read-out rows of the same bytes on the same ids: 1091829 of 1624064 values violate (386 of 386 rows), max |d| 0.04076, max |d|/|ref| 1405; the per-question probabilities against the same Mac CPU run are in metrics (same_bytes_mac_cpu8_*).",
     "ready check before the run: check run, not waited for clean (thermal 2, cap policy0:2496000/3628800 policy6:2438400/4742400 , kgsl_pwrlevel 5); rested 50s since 02:36:52.",
     "conditions: before 2026-10-05 02:37:42 thermal status 2, battery temperature:417 (tenths of a degree C), kgsl max_clock_mhz 902 thermal_pwrlevel 5, freq_capped: policy0:2496000/3628800 policy6:2438400/4742400; after 2026-10-05 02:40:33 thermal status 2, temperature:430, kgsl max_clock_mhz 826 thermal_pwrlevel 6, freq_capped: policy0:2745600/3628800 policy6:2668800/4742400.",
     "memory (/proc kB = KiB): app VmHWM max 5318612 kB (= 5.45 GB), MemAvailable min 4180940 kB (= 4.28 GB), kgsl page_alloc max 1635692544 B.",
-    "The dump is byte-identical to the form C file's dump at the same precision on the same rows (hold12.dump_byte_equal.C7_vs_C_fp16acc32_L256 = True). Check runs of hold 12 did not wait for a clean ready check (gate mode is a correctness run; status 4 or above would not run).",
+    "The dump is byte-identical to that of the same graph without the size-1 SUM ops after the in_proj_z and q_proj layers, at the same precision and on the same rows. The check runs did not wait for a clean ready check (gate mode is a correctness run; status 4 or above would not run).",
     "10-05 02:37:43.855   941   964 I tflite  : Replacing 6019 out of 6019 node(s) with delegate (LITERT_CL) node, yielding 1 partitions for subgraph 0 (main).",
     "10-05 02:37:54.746   941   964 I KEV_GATE: KEV_GATE compiled kev08b_rowprefill_L256_v2_fp16fc_i8emb_r17C7-bkzq.tflite gpu fp16acc32 in 10982.803746 ms"
    ],
@@ -435,7 +435,7 @@
    "ttft_ms": null,
    "peak_mem_mb": null,
    "context_length": null,
-   "signature": "GpuOptions precision=FP32; gate app (per-call build), timing mode, 5-question request rows",
+   "signature": "GpuOptions precision=FP32; test app (per-call build), timing mode, 5-question request rows",
    "metrics": {
     "load_compile_ms": 7373.814737,
     "warmup_calls": 5.0,
@@ -490,7 +490,7 @@
     "sampler_samples": 27.0
    },
    "evidence": [
-    "Debug gate app com.mlboydaisuke.kev.gate (published copy android/measure/GateActivity.kt in the staged repo), Kotlin CompiledModel, com.google.ai.edge.litert:litert 2.2.0, one process per run after force-stop = cold compile without a program cache; build (environment): run 14 holds 1-7 the run-10 build (sha256 6071dea8...), from hold 9 the per-call builds, the last one _cool (sha256 e22ae9ea...: every call's device time and ms, warm-up count, repetitions, cool_ms; timing reports of holds 10-13 record cool_ms 20000); the app writes ids int32 [1,L] and valid float32 [1,L], runs the signature and reads hidden float32 [1,L,1024], keeping the read-out rows ([decide, *option ends]) for the host pointer head.",
+    "Debug test app com.mlboydaisuke.kev.gate (published copy android/measure/GateActivity.kt in the repo), Kotlin CompiledModel, com.google.ai.edge.litert:litert 2.2.0, one process per run after force-stop = cold compile without a program cache; build (environment): first the build with sha256 6071dea8..., then the per-call builds, the last one (sha256 e22ae9ea...: every call's device time and ms, warm-up count, repetitions, cool_ms; some timing reports record cool_ms 20000); the app writes ids int32 [1,L] and valid float32 [1,L], runs the signature and reads hidden float32 [1,L,1024], keeping the read-out rows ([decide, *option ends]) for the host pointer head.",
     "timed interval per call = writeInt(ids) + writeFloat(valid) + CompiledModel.run + readFloat(hidden) (the GPU run() returns in milliseconds; the compute is waited for in readFloat()). Per-call classification (scripts/r18_burst.py): burst = calls whose nearest-start 2 s sample shows kgsl max_clock_mhz 1300 with thermal_pwrlevel 0 and every CPU policy at its cpuinfo maximum; sustained = the other timed calls (GPU, CPU or both capped). latency_p50_ms = the burst median.",
     "timing mode, run kev_s26_r14_T4_C7_gpu_fp32_L256_timing: set fiveq (row tokens [132, 142, 132, 128, 128]), 5 warm-up + 20 timed requests of 5 calls, cool_ms 20000 (waited 15073 ms until the kgsl limit and temperature were back: base 43400 m°C, end 43000 m°C). burst 270.2 ms (n 30), sustained 292.6 ms (n 70; GPU / CPU / both capped 0 / 0 / 70); 5-call request: burst 1355.6 ms (n 6), sustained 1458.4 ms (n 14); lowest kgsl max clock during the run 1000 MHz.",
     "ready check before the run: clean; rested 92s since 03:12:01 (clean = thermal status 0, scaling_max_freq == cpuinfo_max_freq on every policy, kgsl thermal_pwrlevel 0).",

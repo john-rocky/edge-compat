@@ -84,7 +84,6 @@
           "evidence": [
             "command (tools/t1/slotpass.sh, \"$(F $n)\"): uvx --from litert-lm==0.17.1 litert-lm run \"$(F $n)\" --backend cpu --prompt \"What is the capital of France? Answer in one word.\" --cache no",
             "bundle: Qwen3.5-9B_int8.litertlm sha256 82d23246c88d957ab316960147be5e04adc7b3f4492548406dcd6540fbeb92f1 = the Hugging Face LFS oid of litert-community/Qwen3.5-9B at main (upload commit 06047197), tree API read 2026-10-17 17:15 JST",
-            "RAM check: held 3 samples after 120 s (reclaimable 103.7 GB (need 70))",
             "stdout: Paris",
             "EXIT=0"
           ],
@@ -128,7 +127,7 @@
           },
           "error": null,
           "evidence": [
-            "harness: gate_multiturn_t1.py on the litert-lm 0.18.0 wheel's Engine / Conversation API, one process = one Engine = one Conversation, SamplerConfig(top_k=1, seed=0), max_num_tokens 4096, CPU, XNNPACK cache dir; no ThinkingConfig (the template's default = thinking off), 256 output tokens per turn: \"Give me one word that means 'very big'.\" / \"Use it in a short sentence.\" / \"Now make that sentence a question.\"; PASS = every reply non-empty with no chat marker and the token count growing",
+            "harness: a multi-turn script on the litert-lm 0.18.0 wheel's Engine / Conversation API, one process = one Engine = one Conversation, SamplerConfig(top_k=1, seed=0), max_num_tokens 4096, CPU, XNNPACK cache dir; no ThinkingConfig (the template's default = thinking off), 256 output tokens per turn: \"Give me one word that means 'very big'.\" / \"Use it in a short sentence.\" / \"Now make that sentence a question.\"; PASS = every reply non-empty with no chat marker and the token count growing",
             "bundle: Qwen3.5-9B_int8.litertlm sha256 82d23246c88d957ab316960147be5e04adc7b3f4492548406dcd6540fbeb92f1 = the Hugging Face LFS oid of litert-community/Qwen3.5-9B at main (upload commit 06047197), tree API read 2026-10-17 17:15 JST; read as",
             "turn 1: reply \"Colossal\", token_count -> 25, thought 0 characters",
             "turn 2: reply \"The **colossal** statue dominated the entire city square.\", token_count -> 57, thought 0 characters",
@@ -191,7 +190,7 @@
           },
           "error": null,
           "evidence": [
-            "harness: gate_multiturn_t1.py on the litert-lm 0.18.0 wheel's Engine / Conversation API, one process = one Engine = one Conversation, SamplerConfig(top_k=1, seed=0), max_num_tokens 4096, CPU, XNNPACK cache dir; ThinkingConfig(enable_thinking=True, thinking_token_budget=300), 2,048 output tokens per turn: \"My name is Kenji.\" / \"What is 17 times 23?\" / \"What is my name?\"; PASS = a closed thought every turn, 391 in reply 2, Kenji in reply 3, and the KV before each decode growing and equal to the token count of the bundle template's render (the runtime takes each thought out of the KV before the next turn)",
+            "harness: a multi-turn script on the litert-lm 0.18.0 wheel's Engine / Conversation API, one process = one Engine = one Conversation, SamplerConfig(top_k=1, seed=0), max_num_tokens 4096, CPU, XNNPACK cache dir; ThinkingConfig(enable_thinking=True, thinking_token_budget=300), 2,048 output tokens per turn: \"My name is Kenji.\" / \"What is 17 times 23?\" / \"What is my name?\"; PASS = a closed thought every turn, 391 in reply 2, Kenji in reply 3, and the KV before each decode growing and equal to the token count of the bundle template's render (the runtime takes each thought out of the KV before the next turn)",
             "bundle: Qwen3.5-9B_int8.litertlm sha256 82d23246c88d957ab316960147be5e04adc7b3f4492548406dcd6540fbeb92f1 = the Hugging Face LFS oid of litert-community/Qwen3.5-9B at main (upload commit 06047197), tree API read 2026-10-17 17:15 JST; read as",
             "turn 1: reply \"Nice to meet you, Kenji! It's great to connect with you. Is there anything specific you'd like to talk about or need help with today?\", token_count -> 352, thought 1014 characters",
             "turn 2: reply \"17 times 23 is **391**.\n\nHere is the breakdown:\n*   17 × 20 = 340\n*   17 × 3 = 51\n*   340 + 51 = 391\", token_count -> 434, thought 708 characters",
@@ -309,7 +308,7 @@
           },
           "error": null,
           "evidence": [
-            "harness: gate_multiturn_t1.py on the litert-lm 0.18.0 wheel's Engine / Conversation API, one process = one Engine = one Conversation, SamplerConfig(top_k=1, seed=0), max_num_tokens 4096, GPU, XNNPACK cache dir ../../../litert-compat/:nocache; no ThinkingConfig (the template's default = thinking off), 256 output tokens per turn: \"Give me one word that means 'very big'.\" / \"Use it in a short sentence.\" / \"Now make that sentence a question.\"; PASS = every reply non-empty with no chat marker and the token count growing",
+            "harness: a multi-turn script on the litert-lm 0.18.0 wheel's Engine / Conversation API, one process = one Engine = one Conversation, SamplerConfig(top_k=1, seed=0), max_num_tokens 4096, GPU, XNNPACK cache dir :nocache; no ThinkingConfig (the template's default = thinking off), 256 output tokens per turn: \"Give me one word that means 'very big'.\" / \"Use it in a short sentence.\" / \"Now make that sentence a question.\"; PASS = every reply non-empty with no chat marker and the token count growing",
             "bundle: Qwen3.5-9B_int8.litertlm sha256 82d23246c88d957ab316960147be5e04adc7b3f4492548406dcd6540fbeb92f1 = the Hugging Face LFS oid of litert-community/Qwen3.5-9B at main (upload commit 06047197), tree API read 2026-10-17 17:15 JST; read as",
             "turn 1: reply \"Colossal\", token_count -> 25, thought 0 characters",
             "turn 2: reply \"The **colossal** statue dominated the entire city square.\", token_count -> 57, thought 0 characters",
@@ -372,7 +371,7 @@
           },
           "error": null,
           "evidence": [
-            "harness: gate_multiturn_t1.py on the litert-lm 0.18.0 wheel's Engine / Conversation API, one process = one Engine = one Conversation, SamplerConfig(top_k=1, seed=0), max_num_tokens 4096, GPU, XNNPACK cache dir ../../../litert-compat/:nocache; ThinkingConfig(enable_thinking=True, thinking_token_budget=300), 2,048 output tokens per turn: \"My name is Kenji.\" / \"What is 17 times 23?\" / \"What is my name?\"; PASS = a closed thought every turn, 391 in reply 2, Kenji in reply 3, and the KV before each decode growing and equal to the token count of the bundle template's render (the runtime takes each thought out of the KV before the next turn)",
+            "harness: a multi-turn script on the litert-lm 0.18.0 wheel's Engine / Conversation API, one process = one Engine = one Conversation, SamplerConfig(top_k=1, seed=0), max_num_tokens 4096, GPU, XNNPACK cache dir :nocache; ThinkingConfig(enable_thinking=True, thinking_token_budget=300), 2,048 output tokens per turn: \"My name is Kenji.\" / \"What is 17 times 23?\" / \"What is my name?\"; PASS = a closed thought every turn, 391 in reply 2, Kenji in reply 3, and the KV before each decode growing and equal to the token count of the bundle template's render (the runtime takes each thought out of the KV before the next turn)",
             "bundle: Qwen3.5-9B_int8.litertlm sha256 82d23246c88d957ab316960147be5e04adc7b3f4492548406dcd6540fbeb92f1 = the Hugging Face LFS oid of litert-community/Qwen3.5-9B at main (upload commit 06047197), tree API read 2026-10-17 17:15 JST; read as Qwen3.5-9B_int8.litertlm",
             "turn 1: reply \"Nice to meet you, Kenji! How can I help you today?\", token_count -> 335, thought 993 characters",
             "turn 2: reply \"17 times 23 is **391**.\", token_count -> 367, thought 658 characters",
@@ -435,8 +434,8 @@
     "Tool calling: the template renders a tool list, the model writes the call in Qwen3.5's XML form as text, and the runtime (generic model type) does not parse or run it (LiteRT-LM issue 3927); a tool result sent back as a `tool` message is used in the answer (card L81).",
     "Tokenizer: the tokenizer section is the repo's tokenizer.json byte for byte; the exporter's class-written tokenizer (no `\\p{M}` in the pre-tokenizer) had tokenized Hindi, Thai, Tamil and Arabic with harakat differently; the runtime now matches the tokenizers library in 346 of 346 strings (card L79).",
     "Init: litert-lm 0.18.0's CLI prints an init time that sums overlapping init phases (LiteRT-LM #4057), about twice the engine build in the log's timestamps; the GPU build is long because each of the 7 signature graphs compiles on one thread (34,373 nodes for the 1024-token prefill) (card L87).",
-    "Galaxy S26: the int8 file was not started on the phone's GPU after a sibling 8B-class int8 file restarted this phone during its GPU engine warm-up (2026-10-14); the CPU was not run (by earlier CPU peak factors the file would need 13.8 GB against the phone's 11.66 GB) (card L100).",
-    "Pixel 8a: not run; no Qwen3.5 Hub file built a GPU engine on this 7.75 GB Mali phone under a memory guard (card L101). iOS not measured: the file is one 8.57 GiB TFLite section, over the ~2 GiB single-section limit (card L42).",
+    "Galaxy S26: the int8 file was not started on the phone's GPU after an 8B-class int8 file restarted this phone during its GPU engine warm-up (2026-10-14); the CPU was not run (the file would need an estimated 13.8 GB against the phone's 11.66 GB) (card L100).",
+    "Pixel 8a: not run. iOS not measured: the file is 8.57 GiB (card L42).",
     "Accuracy: GSM8K n=100 (thinking off, greedy, at most 2,048 output tokens, fresh process per question, Mac GPU): bf16 97 / int8 98; the int8 file agrees with bf16 on 99 of 100 questions (card L33, L56-L64).",
     "Mac: the int8 file is the faster file on the CPU (prefill 228 vs 66 tok/s for the int4 file), the Mixed INT4 file on the GPU; without --cache, `run` writes a 7.99 GB compiled-weights cache next to the model; the benchmark and GSM8K ran on files whose TFLite section is byte-identical to this file's (the tokenizer section and metadata were replaced afterwards) (card L42, L64, L77)."
   ],

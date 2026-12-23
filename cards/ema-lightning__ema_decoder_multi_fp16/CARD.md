@@ -53,9 +53,9 @@ Model-level on-device results — measured behavior of this exact artifact on th
 
 | Device | Accelerator | Status | Full delegation | Output match | Prompt (tokens) | Latency p50 (ms) | Prefill tok/s | Decode tok/s | TTFT (ms) | Peak mem (MB) | Environment | Date | Provenance |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| galaxy-s26 | cpu_xnnpack | pass | yes | - | sig:ema_decoder_P120 (the shipped file); CPU XNNPACK 4 threads; gate app | 99.552291 | - | - | - | - | Galaxy S26 (SM-S942Q) · Qualcomm SM8850 · litert 2.2.0 · Android 16 (build BP4A.251205.006.S942QOPS1AZH9) | 2026-10-11 | measured |
-| galaxy-s26 | gpu_mldrift | output_mismatch | yes | MISMATCH | sig:ema_decoder_P120 (the shipped file); GPU default precision (fp16 activations); gate app | 30.506614 | - | - | - | - | Galaxy S26 (SM-S942Q) · Qualcomm SM8850 · litert 2.2.0 · Android 16 (build BP4A.251205.006.S942QOPS1AZH9) | 2026-10-11 | measured |
-| galaxy-s26 | gpu_mldrift | output_mismatch | yes | MISMATCH | sig:ema_decoder_P48 (the shipped file); GPU default precision (fp16 activations); gate app | 14.624141000000002 | - | - | - | - | Galaxy S26 (SM-S942Q) · Qualcomm SM8850 · litert 2.2.0 · Android 16 (build BP4A.251205.006.S942QOPS1AZH9) | 2026-10-11 | measured |
+| galaxy-s26 | cpu_xnnpack | pass | yes | - | sig:ema_decoder_P120 (the shipped file); CPU XNNPACK 4 threads; test app | 99.552291 | - | - | - | - | Galaxy S26 (SM-S942Q) · Qualcomm SM8850 · litert 2.2.0 · Android 16 (build BP4A.251205.006.S942QOPS1AZH9) | 2026-10-11 | measured |
+| galaxy-s26 | gpu_mldrift | output_mismatch | yes | MISMATCH | sig:ema_decoder_P120 (the shipped file); GPU default precision (fp16 activations); test app | 30.506614 | - | - | - | - | Galaxy S26 (SM-S942Q) · Qualcomm SM8850 · litert 2.2.0 · Android 16 (build BP4A.251205.006.S942QOPS1AZH9) | 2026-10-11 | measured |
+| galaxy-s26 | gpu_mldrift | output_mismatch | yes | MISMATCH | sig:ema_decoder_P48 (the shipped file); GPU default precision (fp16 activations); test app | 14.624141000000002 | - | - | - | - | Galaxy S26 (SM-S942Q) · Qualcomm SM8850 · litert 2.2.0 · Android 16 (build BP4A.251205.006.S942QOPS1AZH9) | 2026-10-11 | measured |
 | mac-studio-m4-max | cpu_xnnpack | pass | - | - | sig:ema_decoder_P{48,120} (the shipped file); host loop, one call per fixture | - | - | - | - | - | Mac Studio (M4 Max) · Apple M4 Max · litert 2.2.0 · macOS 27.0 (26A428) | 2026-10-11 | measured |
 
 ## Pitfalls

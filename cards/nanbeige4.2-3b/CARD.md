@@ -19,7 +19,7 @@ task: text-generation
 
 | | |
 |---|---|
-| **Tool** | hf-to-litertlm hf-to-litertlm a59a492 (2026-08-01 public mirror of the conversion-session state) |
+| **Tool** | hf-to-litertlm hf-to-litertlm a59a492 (2026-08-01) |
 | **Command** | `bash scripts/reproduce_llm.sh nanbeige4.2-3b` |
 | **Quantization** | int4 blockwise-32 + OCTAV clipping, symmetric; embedding int8 |
 

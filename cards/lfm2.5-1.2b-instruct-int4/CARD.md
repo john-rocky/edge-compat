@@ -54,7 +54,7 @@ Model-level on-device results — measured behavior of this exact artifact on th
 - litert-lm >= 0.15 needs an ExecutorMetadata section for this hybrid: files exported before that run on 0.14 but fail at inference on 0.15 with 'missing some output TensorBuffers'. The published files were repaired in place on 2026-08-04.
 - The device-run records for this id (0.14.0/2026-07-22, gallery-1.0.15/2026-07-23) were measured on the pre-repair artifact (sha256 e51f10c7...), before the 2026-08-04 in-place ExecutorMetadata repair that produced the currently published file (sha256 a28b5c59...). The repair appends a metadata section and leaves weights and graph byte-identical, so throughput and quality carry over; the sha256 in this card is the published file's.
 - Decode speed depends strongly on the KV budget: --max-num-tokens 4096 costs about 24% of decode against 1024 on the same file.
-- The artifact name here is the published one. The sha256 is the HF LFS oid of litert-community/LFM2.5-1.2B-Instruct/LFM2.5-1.2B-Instruct_int4.litertlm; the local working copy of the same bytes is named LFM2.5-1.2B-Instruct_int4_0150fix.litertlm after the 2026-08-04 in-place ExecutorMetadata repair, which is why that filename appears in the device-run and gate records.
+- The artifact name here is the published one. The sha256 is the HF LFS oid of litert-community/LFM2.5-1.2B-Instruct/LFM2.5-1.2B-Instruct_int4.litertlm.
 
 ---
 

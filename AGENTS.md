@@ -44,5 +44,4 @@ cd site && npm ci && npm test && npm run build   # the demo-zoo site (Node >= 22
    `inferred` entries and the verdict's reason names them; every other
    contradictory tie raises `MatrixLookupTieError`.
 
-The public repository is an export of a private lab repository (`EXPORT.md`);
-open issues here, and pull requests against code, schemas or docs are welcome.
+Open issues here; pull requests against code, schemas or docs are welcome.

@@ -39,7 +39,7 @@
             "command (both passes; the file = Falcon-H1R-7B_int4.litertlm, sha256 = the Hub file): litert-lm benchmark Falcon-H1R-7B_int4.litertlm --backend cpu -p 1024 -d 256 --max-num-tokens 2048 --runs 3 --cache no",
             "pass 1: prefill 60.73 / decode 12.65 tok/s, TTFT 16.9508 s, init 19.684 s",
             "pass 2: prefill 59.92 / decode 12.05 tok/s, TTFT 17.1805 s, init 20.2172 s",
-            "process footprint (swap guard, 15 s samples): max 49.41 GB over each CPU pass; no guard kill"
+            "process footprint (15 s samples): max 49.41 GB over each CPU pass"
           ],
           "failure_class": null,
           "full_delegation": null,
@@ -197,14 +197,14 @@
     "Block scales: the plain int4 build left 96 zero and 748 subnormal fp16 block scales (dead 32-weight blocks in 7 Mamba-mixer tensors), and XNNPACK prepares a blockwise int4 layer only when every scale is a normal float; this file floors its block scales at 2^-14 (847 of 212,044,800 scales; the weights are otherwise the plain build's) (card L106).",
     "Reasoning model: it opens <think>…</think> on its own; the bundle declares the thought channel (<think> / </think>), so the runtime separates the reasoning from the answer and --thinking-budget works (card L27).",
     "GPU precision: the file declares fp32 activations; with the runtime's default fp16 activations the int8 file of this conversion answered none of the 8 check questions (<|pad|> from the first token) (card L63, L107).",
-    "Galaxy S26: no row — in the one GPU try (2026-10-15) the OpenCL delegate took every node of all 7 signatures and 69 s after the start, during the warm-up, the phone rebooted (its uptime dates the boot 17 s after it left USB) and stayed locked until its owner unlocked it; not run again, CPU not tried; on a device-lab Galaxy S26 of the same model line (SM-S942U1) the low-memory killer removed 92 apps in 27 seconds and the system services died 11 s after the last runtime line — the GPU engine of this file does not build on a 12 GB Galaxy S26 (card L38, L98).",
-    "Pixel 8a: the one GPU try was stopped by the harness's memory rule (MemAvailable 307,456 kB 50 s after the start, from 3,888,840 kB, after prefill_1024 was delegated 6865/6865 to the OpenCL delegate; the runtime prepares weights on the CPU side for Mali GPUs; no restart) (card L99).",
+    "Galaxy S26: no row — in the one GPU try (2026-10-15) the OpenCL delegate took every node of all 7 signatures and 69 s after the start, during the warm-up, the phone rebooted (its uptime dates the boot 17 s after it left USB); not run again, CPU not tried; on another Galaxy S26 of the same model line (SM-S942U1) the low-memory killer removed 92 apps in 27 seconds and the system services died 11 s after the last runtime line — the GPU engine of this file does not build on a 12 GB Galaxy S26 (card L38, L98).",
+    "Pixel 8a: the one GPU try was stopped by a memory limit (MemAvailable 307,456 kB 50 s after the start, from 3,888,840 kB, after prefill_1024 was delegated 6865/6865 to the OpenCL delegate; the runtime prepares weights on the CPU side for Mali GPUs; no restart) (card L99).",
     "iOS not measured: the file is one TFLite section of 4.36 GiB (the embedding table inside it), over the ~2 GiB single-section limit (card L43).",
     "Accuracy: GSM8K questions 0-99 with a 2,048-token budget, scored after </think> (an unclosed reply on its whole text): 98 / 100, 10 unclosed thoughts (9 right on their whole text); closed replies alone 89 of 90; counting every unclosed reply as wrong 89; the bf16 reference got 21 / 21 on questions 0-20, as did this file (card L57-L63).",
     "Prompt-length check (17 lengths between 28 and 60 tokens): GPU 17/17, CPU 16/17 — at length 41 the thought quoted the prompt's filler words and repeated \"well\" to the 512-token cap in 3 of 3 runs (card L49).",
     "Answers: this file's replies use narrow no-break spaces (U+202F) inside dates (\"May 3 and May 17.\"), so a byte comparison with a typed string fails (card L75).",
     "One Engine per conversation: on litert-lm 0.18.0 a new Conversation on an Engine that already ran another starts from the earlier conversation's recurrent state (LiteRT-LM issue #3165); give each conversation its own Engine (card L81).",
-    "Mac: the faster file on the GPU (8.26 vs 8.95 s for the 1024 / 256 workload, decode 39.7 vs 35.9 tok/s), the slower on the CPU (its blockwise prefill runs at 44 % of int8's); without --cache, `run` writes a 4.24 GB compiled-weights cache next to the model; a three-signature variant (prefill 1024 / 256 / 1) took 2.5 % less time with a shorter init and a slower first token on a 15-token prompt — the six-signature file ships (card L36-L43, L75, L94).",
+    "Mac: the faster file on the GPU (8.26 vs 8.95 s for the 1024 / 256 workload, decode 39.7 vs 35.9 tok/s), the slower on the CPU (its blockwise prefill runs at 44 % of int8's); without --cache, `run` writes a 4.24 GB compiled-weights cache next to the model (card L36-L43, L75, L94).",
     "Runtime: tested on litert-lm 0.18.0 (Mac); the int4 file was not run on litert-lm 0.17.1 (card L23)."
   ],
   "schema_version": "1.2"

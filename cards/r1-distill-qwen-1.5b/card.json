@@ -36,7 +36,7 @@
           },
           "error": null,
           "evidence": [
-            "speed figures withheld: this measurement batch was retracted as contaminated (parallel GPU load; corrected in the gpu_audit matrix, 2026-07-23) — the PASS/FAIL verdict is load-independent and stands"
+            "no speed figures are given for this run; the PASS/FAIL verdict does not depend on load"
           ],
           "failure_class": null,
           "full_delegation": null,
@@ -70,7 +70,7 @@
   },
   "pitfalls": [
     "Reasoning model: opens a <think> ... </think> chain before the answer. The card's GSM8K run uses max_new_tokens=2048 — budget for the thinking block.",
-    "GSM8K (n=100, greedy, 0-shot, identical prompt + extraction): int4 73.0% vs bf16 81.0% — at 1.5B, int4 costs ~8 pt (small-model 4-bit sensitivity; the 7B sibling is at -1 pt parity). Shipped as int4 for the best on-device size/speed.",
+    "GSM8K (n=100, greedy, 0-shot, identical prompt + extraction): int4 73.0% vs bf16 81.0% — at 1.5B, int4 costs ~8 pt (small-model 4-bit sensitivity; the 7B model is at -1 pt parity). Shipped as int4 for the best on-device size/speed.",
     "Prompt template is DeepSeek's own, bundled with the tokenizer: <｜User｜> / <｜Assistant｜>, stop token <｜end▁of▁sentence｜>.",
     "Gallery import: Google AI Edge Gallery 1.0.15+ supports .litertlm; v1.0.16+ can import directly from Hugging Face inside the app — the adb sideload steps are only needed on older builds or for local files.",
     "Measured decode ~116 tok/s (Mac M-series, Metal GPU, greedy); runs on 8 GB phones (iPhone / Android) at ~1 GB file size."

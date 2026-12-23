@@ -5,7 +5,7 @@
  "artifact_sha256": "6155d5d5f8d57e7a3e50f669fd487ae0d8aed0845bb4091f39a894eea7067b95",
  "quantization": "LM int8 dynamic (int8 embedding table); audio encoder fp16 weights, fp32 compute, in-graph log-mel, 30 s window (390 audio tokens); KV cache 1024; litert-torch Qwen3-ASR prompt in the template (litert-community/Qwen3-ASR-1.7B rev 8c47f177)",
  "device": "galaxy-s26",
- "notes": "litert_lm_advanced_main built from the v0.16.1 release tag (/data/local/tmp/docling_gate, sha256 ea5bf0719acb78d6...), one process per run, --backend=cpu --audio_backend=cpu --sampler_backend=cpu --num_cpu_threads=4 --max_num_tokens=1024 --max_output_tokens=256 --benchmark --report_peak_memory_footprint, prompt = one audio item (398 tokens: 390 audio + 8 text), 4 runs (en_us_1660 x2, cmn_hans_cn_1660, ja_jp_1661). Throughput = the CLI's BenchmarkInfo of the 3 runs that loaded the XNNPACK weight caches (median); run 0 wrote them (metrics.first_run_*). Hold with pid, no reboot, /data/local/tmp/q17_gate removed after the run. Records generated.",
+ "notes": "litert_lm_advanced_main built from the v0.16.1 release tag (/data/local/tmp/docling_gate, sha256 ea5bf0719acb78d6...), one process per run, --backend=cpu --audio_backend=cpu --sampler_backend=cpu --num_cpu_threads=4 --max_num_tokens=1024 --max_output_tokens=256 --benchmark --report_peak_memory_footprint, prompt = one audio item (398 tokens: 390 audio + 8 text), 4 runs (en_us_1660 x2, cmn_hans_cn_1660, ja_jp_1661). Throughput = the CLI's BenchmarkInfo of the 3 runs that loaded the XNNPACK weight caches (median); run 0 wrote them (metrics.first_run_*).",
  "results": [
   {
    "accelerator": "cpu",

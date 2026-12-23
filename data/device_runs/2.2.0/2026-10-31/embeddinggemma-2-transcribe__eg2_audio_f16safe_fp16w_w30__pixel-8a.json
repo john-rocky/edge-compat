@@ -3,7 +3,7 @@
   "artifact_sha256": "f0f6c37ee62b51372ab28013617aad53793a84aaddd96e1e844d0cea0eb2f11d",
   "device": "pixel-8a",
   "model_id": "embeddinggemma-2-transcribe__eg2_audio_f16safe_fp16w_w30",
-  "notes": "EmbeddingGemma 2 Transcribe, LiteRT form: the audio encoder of google/embeddinggemma-2 (rev 914f7f89) exported to raw LiteRT graphs with an fp16-safe rewrite of its RMSNorm sites, fp16 weights, one signature per file; the published reader v2 turns the soft tokens into words. This file: eg2_audio_f16safe_fp16w_w30.tflite (589273696 B). Rows: run r2c (Pixel 8a, hold p1 of 2026-10-31), the work-line re-judge of the GPU's default precision (float16) on the published file: the encoder runs on the phone, its soft tokens are pulled and read on the Mac by the published reader. Landed 2026-10-31: the file is on the Hub at mlboydaisuke/EmbeddingGemma-2-Transcribe-LiteRT (main 188811419ecee5b4c3c593141193f6be2b4811cb at the read); its LFS oid equals artifact_sha256 and its size 589273696 B (anonymous API read 2026-10-31 12:17:57 JST).",
+  "notes": "EmbeddingGemma 2 Transcribe, LiteRT form: the audio encoder of google/embeddinggemma-2 (rev 914f7f89) exported to raw LiteRT graphs with an fp16-safe rewrite of its RMSNorm sites, fp16 weights, one signature per file; the published reader v2 turns the soft tokens into words. This file: eg2_audio_f16safe_fp16w_w30.tflite (589273696 B). rows: (Pixel 8a, 2026-10-31), a re-check of the GPU's default precision (float16) on the published file: the encoder runs on the phone, its soft tokens are pulled and read on the Mac by the published reader. Landed 2026-10-31: the file is on the Hub at mlboydaisuke/EmbeddingGemma-2-Transcribe-LiteRT (main 188811419ecee5b4c3c593141193f6be2b4811cb at the read); its LFS oid equals artifact_sha256 and its size 589273696 B (anonymous API read 2026-10-31 12:17:57 JST).",
   "quantization": "fp16 weights (FLOAT_CASTING on FC / CONV_2D / DEPTHWISE_CONV_2D), float32 activations",
   "results": [
     {
@@ -15,7 +15,7 @@
       "env": {
         "device": "Pixel 8a",
         "machine_label": "pixel-8a-eg2stt-gate",
-        "os_build": "Android SDK 36 (Build.VERSION.SDK_INT read by the gate app; Build.MODEL Pixel 8a)",
+        "os_build": "Android SDK 36 (Build.VERSION.SDK_INT read by the test app; Build.MODEL Pixel 8a)",
         "runtime": "litert",
         "runtime_version": "2.2.0",
         "soc": "Google Tensor G3",
@@ -23,9 +23,9 @@
       },
       "error": null,
       "evidence": [
-        "Harness: the gate app (LiteRT 2.2.0 Kotlin CompiledModel) driven by a benchmark script in generic mode (one call = write the mel + mask inputs, run, read the soft-token output); \"sha256 eg2_audio_f16safe_fp16w_w30.tflite phone=f0f6c37ee62b5137… MATCH\"",
+        "Harness: the test app (LiteRT 2.2.0 Kotlin CompiledModel) driven by a benchmark script in generic mode (one call = write the mel + mask inputs, run, read the soft-token output); \"sha256 eg2_audio_f16safe_fp16w_w30.tflite phone=f0f6c37ee62b5137… MATCH\"",
         "Delegation (E2p_gpu16_w30.logcat.txt): Replacing 2767 out of 2767 node(s) with delegate (LITERT_CL) node, yielding 1 partitions for subgraph 0 (main).",
-        "the work line (registered 2026-10-30 22:24 JST before any number; WER of the 54 min 17 s LibriVox recording through the published reader_w30.tflite on the Mac CPU, against the Mac CPU's fp32 run of the same graph: WER <= that + 0.10 point and no 100-word block worse by more than 5 points): line {\"wer_le_ref_plus_0p10\": true, \"no_block100_over_5pt\": true, \"verdict\": \"PASS\"}"
+        "the pass bar, set before any number (WER of the 54 min 17 s LibriVox recording through the published reader_w30.tflite on the Mac CPU, against the Mac CPU's fp32 run of the same graph: WER <= that + 0.10 point and no 100-word block worse by more than 5 points): {\"wer_le_ref_plus_0p10\": true, \"no_block100_over_5pt\": true, \"verdict\": \"PASS\"}"
       ],
       "failure_class": null,
       "full_delegation": true,
@@ -55,7 +55,7 @@
       "prefill_tokens_per_s": null,
       "provenance": "measured",
       "runs": true,
-      "signature": "GpuOptions precision=DEFAULT (fp16); gate app (generic mode), the 54 min recording in 30 s windows",
+      "signature": "GpuOptions precision=DEFAULT (fp16); test app (generic mode), the 54 min recording in 30 s windows",
       "total_ops": 2767,
       "ttft_ms": null
     },
@@ -68,7 +68,7 @@
       "env": {
         "device": "Pixel 8a",
         "machine_label": "pixel-8a-eg2stt-gate",
-        "os_build": "Android SDK 36 (Build.VERSION.SDK_INT read by the gate app; Build.MODEL Pixel 8a)",
+        "os_build": "Android SDK 36 (Build.VERSION.SDK_INT read by the test app; Build.MODEL Pixel 8a)",
         "runtime": "litert",
         "runtime_version": "2.2.0",
         "soc": "Google Tensor G3",
@@ -76,9 +76,9 @@
       },
       "error": null,
       "evidence": [
-        "Harness: the gate app (LiteRT 2.2.0 Kotlin CompiledModel) driven by a benchmark script in generic mode (one call = write the mel + mask inputs, run, read the soft-token output); \"sha256 eg2_audio_f16safe_fp16w_w30.tflite phone=f0f6c37ee62b5137… MATCH\"",
+        "Harness: the test app (LiteRT 2.2.0 Kotlin CompiledModel) driven by a benchmark script in generic mode (one call = write the mel + mask inputs, run, read the soft-token output); \"sha256 eg2_audio_f16safe_fp16w_w30.tflite phone=f0f6c37ee62b5137… MATCH\"",
         "Delegation (E3p_gpu16a32_w30.logcat.txt): Replacing 2767 out of 2767 node(s) with delegate (LITERT_CL) node, yielding 1 partitions for subgraph 0 (main).",
-        "the work line (registered 2026-10-30 22:24 JST before any number; WER of the 54 min 17 s LibriVox recording through the published reader_w30.tflite on the Mac CPU, against the Mac CPU's fp32 run of the same graph: WER <= that + 0.10 point and no 100-word block worse by more than 5 points): line {\"wer_le_ref_plus_0p10\": true, \"no_block100_over_5pt\": true, \"verdict\": \"PASS\"}"
+        "the pass bar, set before any number (WER of the 54 min 17 s LibriVox recording through the published reader_w30.tflite on the Mac CPU, against the Mac CPU's fp32 run of the same graph: WER <= that + 0.10 point and no 100-word block worse by more than 5 points): {\"wer_le_ref_plus_0p10\": true, \"no_block100_over_5pt\": true, \"verdict\": \"PASS\"}"
       ],
       "failure_class": null,
       "full_delegation": true,
@@ -108,7 +108,7 @@
       "prefill_tokens_per_s": null,
       "provenance": "measured",
       "runs": true,
-      "signature": "GpuOptions precision=FP16_WITH_FP32_ACCUM; gate app (generic mode), the 54 min recording in 30 s windows",
+      "signature": "GpuOptions precision=FP16_WITH_FP32_ACCUM; test app (generic mode), the 54 min recording in 30 s windows",
       "total_ops": 2767,
       "ttft_ms": null
     },
@@ -121,7 +121,7 @@
       "env": {
         "device": "Pixel 8a",
         "machine_label": "pixel-8a-eg2stt-gate",
-        "os_build": "Android SDK 36 (Build.VERSION.SDK_INT read by the gate app; Build.MODEL Pixel 8a)",
+        "os_build": "Android SDK 36 (Build.VERSION.SDK_INT read by the test app; Build.MODEL Pixel 8a)",
         "runtime": "litert",
         "runtime_version": "2.2.0",
         "soc": "Google Tensor G3",
@@ -129,9 +129,9 @@
       },
       "error": null,
       "evidence": [
-        "Harness: the gate app (LiteRT 2.2.0 Kotlin CompiledModel) driven by a benchmark script in generic mode (one call = write the mel + mask inputs, run, read the soft-token output); \"sha256 eg2_audio_f16safe_fp16w_w30.tflite phone=f0f6c37ee62b5137… MATCH\"",
+        "Harness: the test app (LiteRT 2.2.0 Kotlin CompiledModel) driven by a benchmark script in generic mode (one call = write the mel + mask inputs, run, read the soft-token output); \"sha256 eg2_audio_f16safe_fp16w_w30.tflite phone=f0f6c37ee62b5137… MATCH\"",
         "Delegation (E0p_gpu32_w30.logcat.txt): Replacing 2767 out of 2767 node(s) with delegate (LITERT_CL) node, yielding 1 partitions for subgraph 0 (main).",
-        "the work line (registered 2026-10-30 22:24 JST before any number; WER of the 54 min 17 s LibriVox recording through the published reader_w30.tflite on the Mac CPU, against the Mac CPU's fp32 run of the same graph: WER <= that + 0.10 point and no 100-word block worse by more than 5 points): line {\"wer_le_ref_plus_0p10\": true, \"no_block100_over_5pt\": true, \"verdict\": \"PASS\"}"
+        "the pass bar, set before any number (WER of the 54 min 17 s LibriVox recording through the published reader_w30.tflite on the Mac CPU, against the Mac CPU's fp32 run of the same graph: WER <= that + 0.10 point and no 100-word block worse by more than 5 points): {\"wer_le_ref_plus_0p10\": true, \"no_block100_over_5pt\": true, \"verdict\": \"PASS\"}"
       ],
       "failure_class": null,
       "full_delegation": true,
@@ -161,7 +161,7 @@
       "prefill_tokens_per_s": null,
       "provenance": "measured",
       "runs": true,
-      "signature": "GpuOptions precision=FP32; gate app (generic mode), the 54 min recording in 30 s windows",
+      "signature": "GpuOptions precision=FP32; test app (generic mode), the 54 min recording in 30 s windows",
       "total_ops": 2767,
       "ttft_ms": null
     }

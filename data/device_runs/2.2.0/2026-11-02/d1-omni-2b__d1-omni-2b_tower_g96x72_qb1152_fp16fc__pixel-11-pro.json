@@ -3,7 +3,7 @@
   "artifact_sha256": "8a42eda69ba5c9f2571e2259fe7ac21baa49a46a67212eaf533d174160de2c4c",
   "device": "pixel-11-pro",
   "model_id": "d1-omni-2b__d1-omni-2b_tower_g96x72_qb1152_fp16fc",
-  "notes": "d1-Omni-2B (litert-community/d1-Omni-2B-LiteRT main bbbff8de, created 2026-11-02; card license other (lfm1.0), base model LiquidAI/d1-Omni-2B; anonymous Hub API read 2026-11-03T02:46:35+0900): the `tower` graph, bucket `G96x72_qb1152`, form `fp16fc` (the fp16-FC). Hub file `d1-omni-2b_tower_G96x72_qb1152_fp16fc.tflite` 381,219,856 B; artifact_sha256 = its LFS oid = the phone's read-back in each run's hold. Signature `tower`; its I/O as the app read it: inputs patches float32 [1,6912,768], valid float32 [1,6912,1] -> outputs features float32 [1,1728,2048]. Measured on the Pixel 11 Pro (device holds of runs r7): one result per run, and per timing set in a timing run. output_match is null on every result: the work compares each row with its own Mac Metal fp32 run of the same rows (metrics.vs_mac_metal_fp32_*: max |d| and the smallest cosine over the rows with the same input bytes), not with a CPU reference of the same bytes under the element rule.",
+  "notes": "d1-Omni-2B (litert-community/d1-Omni-2B-LiteRT main bbbff8de, created 2026-11-02; card license other (lfm1.0), base model LiquidAI/d1-Omni-2B; anonymous Hub API read 2026-11-03T02:46:35+0900): the `tower` graph, bucket `G96x72_qb1152`, form `fp16fc`. Hub file `d1-omni-2b_tower_G96x72_qb1152_fp16fc.tflite` 381,219,856 B; artifact_sha256 = its LFS oid = the phone's read-back in each run. Signature `tower`; its I/O as the app read it: inputs patches float32 [1,6912,768], valid float32 [1,6912,1] -> outputs features float32 [1,1728,2048]. Measured on the Pixel 11 Pro: one result per run, and per timing set in a timing run. output_match is null on every result: each row is compared with its own Mac Metal fp32 run of the same rows (metrics.vs_mac_metal_fp32_*: max |d| and the smallest cosine over the rows with the same input bytes), not with a CPU reference of the same bytes under the element rule.",
   "quantization": null,
   "results": [
     {
@@ -23,7 +23,7 @@
       },
       "error": null,
       "evidence": [
-        "the gate app r10 (com.mlboydaisuke.d1omni.gate, Kotlin CompiledModel on LiteRT 2.2.0 from Maven; APK sha256 0b6d6f70ac0cf4c7…, the APK its run config installs), one app process per run; per call = write every input + CompiledModel.run() + read every output (the app's write_run_read_ms; the GPU's run() returns before the compute ends and the read waits for it)",
+        "the test app (com.mlboydaisuke.d1omni.gate, Kotlin CompiledModel on LiteRT 2.2.0 from Maven; APK sha256 0b6d6f70ac0cf4c7…, the APK its run config installs), one app process per run; per call = write every input + CompiledModel.run() + read every output (the app's write_run_read_ms; the GPU's run() returns before the compute ends and the read waits for it)",
         "file measured: d1-omni-2b_tower_G96x72_qb1152_fp16fc.tflite = litert-community/d1-Omni-2B-LiteRT `d1-omni-2b_tower_G96x72_qb1152_fp16fc.tflite` (381,219,856 B), LFS oid 8a42eda69ba5c9f2571e2259fe7ac21baa49a46a67212eaf533d174160de2c4c (Hub tree read 2026-11-03T02:46:35+0900); the phone's copy read back equal (MATCH)",
         "(app pid 14783): `11-02 08:33:40.250 14783 14807 I tflite  : Replacing 1094 out of 1106 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 15 partitions for subgraph 0 (main).`",
         "Run c7_twG96x72 started 2026-11-02 08:33:39 JST, ready check `check run, not waited for clean (thermal 1, cap policy2:2649000/3379000 policy6:3898000/4109000 thermal-uclamp-2=9 thermal-uclamp-6=13 thermal-uclamp-0=13 , gpu_cooling 0 (budget 4614000 of 4614000)); rested 13s since 08:33:25; front com.android.systemui (a system app: left alone)`; build Android 17 CD1A.260905.001.B1: `ro.build.fingerprint=google/grizzly/grizzly:17/CD1A.260905.001.B1/16238327:user/release-keys`",
@@ -68,7 +68,7 @@
       "prefill_tokens_per_s": null,
       "provenance": "measured",
       "runs": true,
-      "signature": "CPU XNNPACK 4 threads, weight cache file; gate app r10; gate mode, 1 row(s) of twG96x72.json; run r7 hold p7 run c7_twG96x72",
+      "signature": "CPU XNNPACK 4 threads, weight cache file; test app; gate mode, 1 row(s) of twG96x72.json; run c7_twG96x72",
       "total_ops": 1106,
       "ttft_ms": null
     },
@@ -89,7 +89,7 @@
       },
       "error": null,
       "evidence": [
-        "the gate app r10 (com.mlboydaisuke.d1omni.gate, Kotlin CompiledModel on LiteRT 2.2.0 from Maven; APK sha256 0b6d6f70ac0cf4c7…, the APK its run config installs), one app process per run; per call = write every input + CompiledModel.run() + read every output (the app's write_run_read_ms; the GPU's run() returns before the compute ends and the read waits for it)",
+        "the test app (com.mlboydaisuke.d1omni.gate, Kotlin CompiledModel on LiteRT 2.2.0 from Maven; APK sha256 0b6d6f70ac0cf4c7…, the APK its run config installs), one app process per run; per call = write every input + CompiledModel.run() + read every output (the app's write_run_read_ms; the GPU's run() returns before the compute ends and the read waits for it)",
         "file measured: d1-omni-2b_tower_G96x72_qb1152_fp16fc.tflite = litert-community/d1-Omni-2B-LiteRT `d1-omni-2b_tower_G96x72_qb1152_fp16fc.tflite` (381,219,856 B), LFS oid 8a42eda69ba5c9f2571e2259fe7ac21baa49a46a67212eaf533d174160de2c4c (Hub tree read 2026-11-03T02:46:35+0900); the phone's copy read back equal (MATCH)",
         "(app pid 23143): `11-02 07:52:48.220 23143 23167 I tflite  : Replacing 1106 out of 1106 node(s) with delegate (LITERT_CL) node, yielding 1 partitions for subgraph 0 (main).`",
         "Run g7_twG96x72 started 2026-11-02 07:52:47 JST, ready check `clean; rested 16s since 07:52:30; front com.android.systemui (a system app: left alone)`; build Android 17 CD1A.260905.001.B1: `ro.build.fingerprint=google/grizzly/grizzly:17/CD1A.260905.001.B1/16238327:user/release-keys`",
@@ -134,7 +134,7 @@
       "prefill_tokens_per_s": null,
       "provenance": "measured",
       "runs": true,
-      "signature": "GPU (ML Drift OpenCL) precision FP32; gate app r10; gate mode, 1 row(s) of twG96x72.json; run r7 hold p7 run g7_twG96x72",
+      "signature": "GPU (ML Drift OpenCL) precision FP32; test app; gate mode, 1 row(s) of twG96x72.json; run g7_twG96x72",
       "total_ops": 1106,
       "ttft_ms": null
     }

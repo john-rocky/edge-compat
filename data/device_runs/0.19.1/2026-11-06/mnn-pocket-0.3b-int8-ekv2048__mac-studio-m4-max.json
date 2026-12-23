@@ -3,7 +3,7 @@
   "artifact_sha256": "3d4710d406870fd0a65169503851335256445580999f56a9c219da0e51e49315",
   "device": "mac-studio-m4-max",
   "model_id": "mnn-pocket-0.3b-int8-ekv2048",
-  "notes": "MNN-Pocket-0.3B_int8_ekv2048.litertlm of litert-community/MNN-Pocket-0.3B: taobao-mnn/MNN-Pocket-0.3B (Apache-2.0) converted to LiteRT-LM with a 2,048-token KV cache; the same weights and graph as MNN-Pocket-0.3B_int8.litertlm, only the KV-sized inputs and three shape constants differ. Added 2026-11-07 (Hub commit 475036b0); main 6ea52447 at the read, 320025488 B, sha256 3d4710d406870fd0a65169503851335256445580999f56a9c219da0e51e49315. Measured 2026-11-06 / 07 in the runs r8 (phones and the Mac GSM8K) and r10 (Mac speed) on these bytes.",
+  "notes": "MNN-Pocket-0.3B_int8_ekv2048.litertlm of litert-community/MNN-Pocket-0.3B: taobao-mnn/MNN-Pocket-0.3B (Apache-2.0) converted to LiteRT-LM with a 2,048-token KV cache; the same weights and graph as MNN-Pocket-0.3B_int8.litertlm, only the KV-sized inputs and three shape constants differ. Added 2026-11-07 (Hub commit 475036b0); main 6ea52447 at the read, 320025488 B, sha256 3d4710d406870fd0a65169503851335256445580999f56a9c219da0e51e49315. Measured 2026-11-06 / 07 on these bytes (phones and the Mac GSM8K, Mac speed).",
   "quantization": "int8 weights (one scale per output channel, dynamic_wi8_afp32) with float activations, fp16 activations on the GPU (no activation type declared); KV cache 2,048 tokens; prefill signatures 128 and 1,024; attention composites (odml.qkv_norm_rope, odml.sdpa_transposed); model type generic_model",
   "results": [
     {
@@ -25,7 +25,7 @@
       "evidence": [
         "artifact: litert-community/MNN-Pocket-0.3B `MNN-Pocket-0.3B_int8_ekv2048.litertlm` at main 6ea52447: LFS sha256 3d4710d406870fd0a65169503851335256445580999f56a9c219da0e51e49315, 320025488 B (anonymous Hub API tree read 2026-11-07 13:13:06 JST)",
         "runtime: the PyPI litert-lm 0.19.1 wheel on the Mac (GPU = WebGPU on Metal), one fresh process per pass (greedy: SamplerConfig(top_k=1); a fresh conversation per question; at most 1,024 new tokens); GSM8K test questions 1-100, the prompt = the scorer's 4-shot chain-of-thought prefix + 'Q: <question>\\nA:' as one user turn, scored on the number after the first 'The answer is', else the last number; bar = the source model's score on the same 100 questions in transformers bfloat16 (58) minus 5 = 53",
-        "Correct 59 / 58 / 61 of 100 (cap hits 14 / 13 / 12, errors 0); mean 59.33 >= 53; F2's Mac line, completed 2026-11-06 23:04 JST",
+        "Correct 59 / 58 / 61 of 100 (cap hits 14 / 13 / 12, errors 0); mean 59.33 >= 53; the Mac check, completed 2026-11-06 23:04 JST",
         "the measured file was model.litertlm, the file the update uploaded (local and read-back sha256 equal)"
       ],
       "failure_class": null,

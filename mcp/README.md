@@ -1,6 +1,6 @@
-# edge-compat MCP server (Phase 14)
+# edge-compat MCP server
 
-Status: **implemented** — the Phase 4 scaffold's tool surface, wired through
+Status: **implemented**. The server is wired through
 the official MCP Python SDK (`MCPServer`, the renamed FastMCP class) and
 served over **stdio, local-first** (no hosting, no auth).
 Every tool is a thin pass-through into `litert_compat`; no logic lives here.
@@ -12,8 +12,7 @@ Every tool is a thin pass-through into `litert_compat`; no logic lives here.
 uv run --extra mcp python mcp/server.py [--matrix-dir DIR] [--cards-dir DIR]
 ```
 
-`data/matrix/` (the default `--matrix-dir`) is empty until the first
-real curation slice lands, so matrix-backed tools refuse honestly. To try the
+To try the
 tools against the example-provenance snapshot (example data stays out of
 `data/matrix/` by design):
 
@@ -41,7 +40,7 @@ Add `--matrix-dir`/`--cards-dir` after `mcp/server.py` to serve other data.
 | `get_browser_status(model_id)` | Return the model's browser sweep statuses | `{model_id, browser}`; `browser` is the model's `cards/index.json` field, verbatim (per-backend statuses + `sweep_source`; `null` when never swept) |
 
 Contract: tool outputs are the schema-validated JSON
-objects produced by the earlier phases, **unchanged** — no reformatting, no
+objects, **unchanged** — no reformatting, no
 summarization (byte-equality is test-enforced). Matrix-backed responses embed
 the resolved snapshot's `backend` + `litert_version`,
 so no output can present one backend's result as another's. `unknown` means
@@ -72,6 +71,3 @@ directory would shadow the SDK package. Tests load `server.py` by file path
 and drive the served process through a real `mcp.ClientSession` over stdio
 (`tests/test_mcp_server.py`; they skip when the `mcp` extra is absent, and
 fail loudly if the SDK import is ever shadowed).
-
-Deferred: `get_npu_status(model_id)`, hosting/
-deployment/auth, telemetry (post-launch, opt-in per the proposal).

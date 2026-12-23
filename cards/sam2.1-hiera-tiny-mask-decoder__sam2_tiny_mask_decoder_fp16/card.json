@@ -317,8 +317,8 @@
     "task": "mask-generation"
   },
   "pitfalls": [
-    "SUPERSEDED — use sam2_tiny_mask_decoder_v2_fp16.tflite. This build is the documented specimen of 'fully delegated yet silently wrong': 358/358 LITERT_CL nodes, banned ops NONE, desktop parity corr 1.0, but Pixel 8a GPU masks at corr 0.265 vs CPU (fp32 GPU compute still 0.473); on Mac Metal 2.1.6 rel 8.1e-02; browser sweep max_abs 4.81 (HF card; rewrite-reach-survey addendum).",
-    "Root cause: attention exported with the batch dim collapsed (q/k/v [heads,N,d], rank 3); the delegate mis-computes the batchless layout at the fusion/partition level (isolation probes cleared every op family individually). Keep an explicit batch dim through attention blocks (survey addendum).",
+    "SUPERSEDED — use sam2_tiny_mask_decoder_v2_fp16.tflite. This build is the documented specimen of 'fully delegated yet silently wrong': 358/358 LITERT_CL nodes, banned ops NONE, desktop parity corr 1.0, but Pixel 8a GPU masks at corr 0.265 vs CPU (fp32 GPU compute still 0.473); on Mac Metal 2.1.6 rel 8.1e-02; browser sweep max_abs 4.81 (HF card).",
+    "Root cause: attention exported with the batch dim collapsed (q/k/v [heads,N,d], rank 3); the delegate mis-computes the batchless layout at the fusion/partition level (isolation probes cleared every op family individually). Keep an explicit batch dim through attention blocks.",
     "Kept on the HF repo for reference/reproduction of the miscompute; CPU execution is correct (HF card)."
   ],
   "schema_version": "1.2"

@@ -62,10 +62,10 @@ Model-level on-device results — measured behavior of this exact artifact on th
 
 | Device | Accelerator | Status | Full delegation | Output match | Prompt (tokens) | Latency p50 (ms) | Prefill tok/s | Decode tok/s | TTFT (ms) | Peak mem (MB) | Environment | Date | Provenance |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| galaxy-s26 | cpu_xnnpack | output_mismatch | no | MISMATCH | sig:CpuOptions numThreads=4 (XNNPACK); debug gate app com.gliner25multi.gate | 49.4759895 | - | - | - | - | Galaxy S26 (SM-S942Q) · Qualcomm SM8850 · litert 2.2.0 · Android 16 (SDK 36) | 2026-10-02 | measured |
-| galaxy-s26 | gpu_mldrift | output_mismatch | yes | MISMATCH | sig:GpuOptions precision=DEFAULT (fp16 compute) — diagnostic probe, not a shipping setting; debug gate app com.gliner25multi.gate | 15.035599000000001 | - | - | - | - | Galaxy S26 (SM-S942Q) · Qualcomm SM8850 · litert 2.2.0 · Android 16 (SDK 36) | 2026-10-02 | measured |
-| galaxy-s26 | gpu_mldrift | output_mismatch | yes | MISMATCH | sig:GpuOptions precision=FP32; debug gate app com.gliner25multi.gate | 24.286589 | - | - | - | - | Galaxy S26 (SM-S942Q) · Qualcomm SM8850 · litert 2.2.0 · Android 16 (SDK 36) | 2026-10-02 | measured |
-| galaxy-s26 | npu_qnn | output_mismatch | yes | MISMATCH | sig:QualcommOptions htpPerformanceMode=BURST, JIT (first compile, cache dir of a fresh app process); debug gate app com.gliner25multi.gate | 8.253828 | - | - | - | - | Galaxy S26 (SM-S942Q) · Qualcomm SM8850 · litert 2.2.0 · Android 16 (SDK 36) | 2026-10-02 | measured |
+| galaxy-s26 | cpu_xnnpack | output_mismatch | no | MISMATCH | sig:CpuOptions numThreads=4 (XNNPACK); debug test app | 49.4759895 | - | - | - | - | Galaxy S26 (SM-S942Q) · Qualcomm SM8850 · litert 2.2.0 · Android 16 (SDK 36) | 2026-10-02 | measured |
+| galaxy-s26 | gpu_mldrift | output_mismatch | yes | MISMATCH | sig:GpuOptions precision=DEFAULT (fp16 compute) — diagnostic probe, not a shipping setting; debug test app | 15.035599000000001 | - | - | - | - | Galaxy S26 (SM-S942Q) · Qualcomm SM8850 · litert 2.2.0 · Android 16 (SDK 36) | 2026-10-02 | measured |
+| galaxy-s26 | gpu_mldrift | output_mismatch | yes | MISMATCH | sig:GpuOptions precision=FP32; debug test app | 24.286589 | - | - | - | - | Galaxy S26 (SM-S942Q) · Qualcomm SM8850 · litert 2.2.0 · Android 16 (SDK 36) | 2026-10-02 | measured |
+| galaxy-s26 | npu_qnn | output_mismatch | yes | MISMATCH | sig:QualcommOptions htpPerformanceMode=BURST, JIT (first compile, cache dir of a fresh app process); debug test app | 8.253828 | - | - | - | - | Galaxy S26 (SM-S942Q) · Qualcomm SM8850 · litert 2.2.0 · Android 16 (SDK 36) | 2026-10-02 | measured |
 
 ## Pitfalls
 

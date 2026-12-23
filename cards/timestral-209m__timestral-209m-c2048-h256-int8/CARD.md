@@ -53,7 +53,7 @@ Model-level on-device results — measured behavior of this exact artifact on th
 
 | Device | Accelerator | Status | Full delegation | Output match | Prompt (tokens) | Latency p50 (ms) | Prefill tok/s | Decode tok/s | TTFT (ms) | Peak mem (MB) | Environment | Date | Provenance |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| galaxy-s26 | cpu_xnnpack | pass | yes | pass | sig:CPU XNNPACK 4 threads; gate app com.mlboydaisuke.d1omni.gate (generic mode) | 30.252813 | - | - | - | 623.727 | Galaxy S26 (SM-S942Q) · Qualcomm SM8850 (Adreno GPU, Hexagon HTP) · litert 2.2.0 · Android 16 BP4A.251205.006.S942QOPS1AZH9 | 2026-10-22 | measured |
+| galaxy-s26 | cpu_xnnpack | pass | yes | pass | sig:CPU XNNPACK 4 threads | 30.252813 | - | - | - | 623.727 | Galaxy S26 (SM-S942Q) · Qualcomm SM8850 (Adreno GPU, Hexagon HTP) · litert 2.2.0 · Android 16 BP4A.251205.006.S942QOPS1AZH9 | 2026-10-22 | measured |
 
 ## Pitfalls
 

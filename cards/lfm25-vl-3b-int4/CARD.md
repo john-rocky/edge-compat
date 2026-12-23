@@ -19,7 +19,7 @@ task: image-text-to-text
 
 | | |
 |---|---|
-| **Tool** | litert-torch export_hf --task image_text_to_text (public mirror hf-to-litertlm lfm_work/convert_lfm25_vl.py + quantize_lfm25_vl.py) 0.9.3 (.venv-vl093: transformers 5.14.1, torch 2.12.1, torchvision 0.27.1) |
+| **Tool** | litert-torch export_hf --task image_text_to_text (hf-to-litertlm lfm_work/convert_lfm25_vl.py + quantize_lfm25_vl.py) 0.9.3 (transformers 5.14.1, torch 2.12.1, torchvision 0.27.1) |
 | **Command** | `python convert_lfm25_vl3b.py ../src_models/lfm25-vl-3b out_vl3b_fp --fp && python quantize_vl.py out_vl3b_fp/model.litertlm LFM2.5-VL-3B_int4.litertlm` |
 | **Quantization** | text int4 blockwise-32 OCTAV linears + int8 embedding/lm_head; vision tower int8 dynamic (wi4b32_wi8 + embedder wi8 pass) |
 

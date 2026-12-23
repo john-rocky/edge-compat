@@ -14,8 +14,7 @@ WebGPU adapter, `@litertjs/core` version, machine label); results are only
 ever presented with it.
 
 **Model-level results only:** op-level matrix entries are never derived from
-sweep records (Phase 6 trap rule). "Model X fully delegated" licenses no
-per-op verdict.
+sweep records. "Model X fully delegated" licenses no per-op verdict.
 
 ## Prerequisites
 
@@ -151,7 +150,7 @@ INFO-level log lines (which carry pointer addresses) are filtered out of
 |---|---|---|
 | `wasm_xnnpack` | `wasm` | CPU reference for output match |
 | `webgpu_mldrift` | `webgpu` | JSPI-enabled load; `full_delegation` from `CompiledModel.isFullyAccelerated`; Chromium launched with `--enable-unsafe-webgpu --use-angle=metal` so headless uses the real GPU (SwiftShader otherwise — check `env.webgpu_adapter`) |
-| `webnn` | `webnn` | behind `--experimental`; public inclusion is not decided |
+| `webnn` | `webnn` | behind `--experimental` |
 
 ## Traps (measured)
 
@@ -182,10 +181,10 @@ slower than the default budget; 811 MB fails tensor allocation. WebGPU aborted a
 all three.
 
 **A hosted CI runner cannot hold the catalog, and a harness that cannot launch its browser must still exit.**
-The 2026-08-27 full-tier run (33032586477) pre-downloaded the catalog into `--cache-dir` — the catalog is 33 GB
+The 2026-08-27 full-tier run pre-downloaded the catalog into `--cache-dir` — the catalog is 33 GB
 (159 files, median 51 MB, 17 over 500 MB), the runner's disk filled after ~55 minutes (`ENOSPC`), Chromium then
 failed to launch, and because the local server was still listening the process never exited: five silent hours
 until GitHub's 6 h job cap. Nothing was measured. `actions/cache` could never have persisted that directory
-either (10 GB limit — the memory notes from 2026-08-23 already said so). Hence: models are staged one at a time,
+either (10 GB limit). Hence: models are staged one at a time,
 `--cache-max-bytes 0` in CI, the server and browser close in `finally`, and the CLI leaves within 10 s of the
 run ending whatever else is alive.

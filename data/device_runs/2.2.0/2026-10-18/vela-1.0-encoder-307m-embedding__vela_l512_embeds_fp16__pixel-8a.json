@@ -5,7 +5,7 @@
   "artifact": "vela_L512_embeds_fp16.tflite",
   "artifact_sha256": "fbb052ef8008953a4c16d7bca68fd1f88d8af69e7d8b9253adf2355bed84415e",
   "quantization": "fp16 fully connected weights (host fp16 token table)",
-  "notes": "Vela-1.0-Encoder-307M-Embedding sentence embedder (litert-community/Vela-1.0-Encoder-307M-Embedding-LiteRT, Hub revision f92189a9b751b3c5c927f3114419aa6c408012d3, published 2026-10-18): vllm-sr/Vela-1.0-Encoder-307M-Embedding (revision 290318fd, Apache-2.0) = a 22-layer ModernBERT encoder (768-d, 12 heads, GeGLU, the Gemma 256k tokenizer, alternating global / sliding-window(+-64) attention, YaRN RoPE) with mean pooling + L2 normalization in the graph; one static window per file (L64 / 128 / 256 / 512; a text runs in the smallest window that holds it). Two shipped forms per window, both float16 weights with float32 activations: the one-file form (input_ids; fp16 FULLY_CONNECTED weights + the fp16 token table in the graph) and the host-table form (inputs_embeds; the host reads tok_embeddings_fp16.bin, the checkpoint's float16 rows). Every shipped graph computes the LayerNorms of layers 12-21 and the final norm on x*2^-6 (eps*2^-12; layers 9-11 on x*2^-2) so float16 storage paths stay finite (bit-identical in fp32), and pools arithmetically ((h*m).sum / max(m.sum, eps), x*rsqrt(max(sum x^2, eps^2))) because the GPU delegate refuses the broadcast SELECT_V2 of torch.where. artifact_sha256 = the Hub LFS sha256 = the staged file (every LFS file MATCH). Reference for parity = the publisher's own stack (sentence-transformers 5.1.2 + transformers 4.57.6, CPU fp32, SDPA math), which reproduces the card's STS-B v2 Spearman (0.811867 vs 0.811864); check set = PAWS-X test en / es / ja / zh + STS-B v2 test + concatenated long texts (4,184 texts by dataset id + revision + row index; the phones run the subset that fits each window). Bar per row: cosine >= 0.999 on every text, top-1 retrieval agreement 100 % on non-near-tie queries, pair Spearman >= 0.999, the mask live, every output finite. Window L=512, host fp16 token table (inputs_embeds): the GPU (FP32 arithmetic) and NPU form: the host looks the token rows up in tok_embeddings_fp16.bin and feeds inputs_embeds; 140 device rows per check run at this window; the ship form at this window is the S26 HTP on the host-table file, GPU FP32 and CPU are the parity-passing fallbacks.",
+  "notes": "Vela-1.0-Encoder-307M-Embedding sentence embedder (litert-community/Vela-1.0-Encoder-307M-Embedding-LiteRT, Hub revision f92189a9b751b3c5c927f3114419aa6c408012d3, published 2026-10-18): vllm-sr/Vela-1.0-Encoder-307M-Embedding (revision 290318fd, Apache-2.0) = a 22-layer ModernBERT encoder (768-d, 12 heads, GeGLU, the Gemma 256k tokenizer, alternating global / sliding-window(+-64) attention, YaRN RoPE) with mean pooling + L2 normalization in the graph; one static window per file (L64 / 128 / 256 / 512; a text runs in the smallest window that holds it). Two shipped forms per window, both float16 weights with float32 activations: the one-file form (input_ids; fp16 FULLY_CONNECTED weights + the fp16 token table in the graph) and the host-table form (inputs_embeds; the host reads tok_embeddings_fp16.bin, the checkpoint's float16 rows). Every shipped graph computes the LayerNorms of layers 12-21 and the final norm on x*2^-6 (eps*2^-12; layers 9-11 on x*2^-2) so float16 storage paths stay finite (bit-identical in fp32), and pools arithmetically ((h*m).sum / max(m.sum, eps), x*rsqrt(max(sum x^2, eps^2))) because the GPU delegate refuses the broadcast SELECT_V2 of torch.where. artifact_sha256 = the Hub LFS sha256. Reference for parity = the publisher's own stack (sentence-transformers 5.1.2 + transformers 4.57.6, CPU fp32, SDPA math), which reproduces the card's STS-B v2 Spearman (0.811867 vs 0.811864); check set = PAWS-X test en / es / ja / zh + STS-B v2 test + concatenated long texts (4,184 texts by dataset id + revision + row index; the phones run the subset that fits each window). Bar per row: cosine >= 0.999 on every text, top-1 retrieval agreement 100 % on non-near-tie queries, pair Spearman >= 0.999, the mask live, every output finite. Window L=512, host fp16 token table (inputs_embeds): the GPU (FP32 arithmetic) and NPU form: the host looks the token rows up in tok_embeddings_fp16.bin and feeds inputs_embeds; 140 device rows per check run at this window; the ship form at this window is the S26 HTP on the host-table file, GPU FP32 and CPU are the parity-passing fallbacks.",
   "results": [
     {
       "accelerator": "gpu_mldrift",
@@ -25,7 +25,7 @@
       "ttft_ms": null,
       "peak_mem_mb": null,
       "context_length": null,
-      "signature": "GpuOptions precision=FP16 (the delegate default); host fp16 token table (inputs_embeds); gate app com.mlboydaisuke.d1omni.gate (generic mode)",
+      "signature": "GpuOptions precision=FP16 (the delegate default); host fp16 token table (inputs_embeds); test app (generic mode)",
       "metrics": {
         "fixtures": 140,
         "nonfinite_rows": 0,
@@ -54,11 +54,11 @@
         "mac_same_graph_min_cos": 0.9960227553545654
       },
       "evidence": [
-        "gate app com.mlboydaisuke.d1omni.gate in generic mode (Kotlin CompiledModel, LiteRT 2.2.0), one cold process per run, the fixture rows pushed as raw tensors, the host token-table lookup (embeds form) done on the Mac before the push; measured interval = input writes + run + output read-back per row.",
+        "test app in generic mode (Kotlin CompiledModel, LiteRT 2.2.0), one cold process per run, the fixture rows pushed as raw tensors, the host token-table lookup (embeds form) done on the Mac before the push; measured interval = input writes + run + output read-back per row.",
         "parity vs the publisher's fp32 stack (sentence-transformers 5.1.2 + transformers 4.57.6, CPU, SDPA math) on the 140 device rows of this window (20 edge512, 40 long256, 80 long512): cosine min 0.996044 (p01 0.999329, mean 0.999865), top-1 retrieval 70/70 on non-near-tie queries (0 near ties, reference top-2 gap <= 0.01), pair Spearman 0.992442 over 70 pairs, mask liveness moved, finite True; bar (cos >= 0.999 on every row, top-1 100 %, Spearman >= 0.999, live, finite): FAIL.",
-        "output_match = the Mac CPU run of the same file on the same rows (ai-edge-litert 2.2.0 XNNPACK, the chain's mac-baseline step): max |out - mac| 1.17e-02, min cos 0.99602276 over 141 rows; rule max_abs <= 1e-4 and cos >= 0.9999 on the unit-norm 768-d vectors -> False. max_rel_diff is not computed by the chain (null).",
-        "latency_p50_ms = this check run's warm median over 136 rows (209.03 ms; min 206.44, max 212.79; write + run + read-back per text, the gate app's own clock) on a working phone (thermal status before the run: Thermal Status: 0) — INFORMATIONAL: no rested timing run was run on this device for this form, and marks these numbers as check-run medians; on Mali the GPU work completes inside the read-back, so run_ms alone (16.9 ms) is not the time.",
-        "conditions: screen on (the gate activity over the keyguard), USB powered, one process per run; thermal status before the run: Thermal Status: 0; compile 1403 ms.",
+        "output_match = the Mac CPU run of the same file on the same rows (ai-edge-litert 2.2.0 XNNPACK, the script's mac-baseline step): max |out - mac| 1.17e-02, min cos 0.99602276 over 141 rows; rule max_abs <= 1e-4 and cos >= 0.9999 on the unit-norm 768-d vectors -> False. max_rel_diff is not computed by the script (null).",
+        "latency_p50_ms = this check run's warm median over 136 rows (209.03 ms; min 206.44, max 212.79; write + run + read-back per text, the test app's own clock) on a working phone (thermal status before the run: Thermal Status: 0) — INFORMATIONAL: no rested timing run was run on this device for this form, so these numbers are check-run medians; on Mali the GPU work completes inside the read-back, so run_ms alone (16.9 ms) is not the time.",
+        "conditions: screen on (the test activity over the keyguard), USB powered, one process per run; thermal status before the run: Thermal Status: 0; compile 1403 ms.",
         "10-18 10:30:51.031 16872 16897 I tflite  : Replacing 1690 out of 1690 node(s) with delegate (LITERT_CL) node, yielding 1 partitions for subgraph 0 (main)."
       ],
       "env": {
@@ -68,7 +68,7 @@
         "runtime_version": "2.2.0",
         "vendor_sdk": null,
         "machine_label": "pixel-8a-vela-gate",
-        "os_build": "Android SDK 36 (Build.VERSION.SDK_INT read by the gate app; Build.MODEL Pixel 8a)"
+        "os_build": "Android SDK 36 (Build.VERSION.SDK_INT read by the test app; Build.MODEL Pixel 8a)"
       },
       "date": "2026-10-18",
       "provenance": "measured"
@@ -91,7 +91,7 @@
       "ttft_ms": null,
       "peak_mem_mb": null,
       "context_length": null,
-      "signature": "GpuOptions precision=FP16_WITH_FP32_ACCUM; host fp16 token table (inputs_embeds); gate app com.mlboydaisuke.d1omni.gate (generic mode)",
+      "signature": "GpuOptions precision=FP16_WITH_FP32_ACCUM; host fp16 token table (inputs_embeds); test app (generic mode)",
       "metrics": {
         "fixtures": 140,
         "nonfinite_rows": 0,
@@ -120,11 +120,11 @@
         "mac_same_graph_min_cos": 0.9999638227341267
       },
       "evidence": [
-        "gate app com.mlboydaisuke.d1omni.gate in generic mode (Kotlin CompiledModel, LiteRT 2.2.0), one cold process per run, the fixture rows pushed as raw tensors, the host token-table lookup (embeds form) done on the Mac before the push; measured interval = input writes + run + output read-back per row.",
+        "test app in generic mode (Kotlin CompiledModel, LiteRT 2.2.0), one cold process per run, the fixture rows pushed as raw tensors, the host token-table lookup (embeds form) done on the Mac before the push; measured interval = input writes + run + output read-back per row.",
         "parity vs the publisher's fp32 stack (sentence-transformers 5.1.2 + transformers 4.57.6, CPU, SDPA math) on the 140 device rows of this window (20 edge512, 40 long256, 80 long512): cosine min 0.999568 (p01 0.999586, mean 1.000051), top-1 retrieval 70/70 on non-near-tie queries (0 near ties, reference top-2 gap <= 0.01), pair Spearman 0.998880 over 70 pairs, mask liveness moved, finite True; bar (cos >= 0.999 on every row, top-1 100 %, Spearman >= 0.999, live, finite): FAIL.",
-        "output_match = the Mac CPU run of the same file on the same rows (ai-edge-litert 2.2.0 XNNPACK, the chain's mac-baseline step): max |out - mac| 2.34e-03, min cos 0.99996382 over 141 rows; rule max_abs <= 1e-4 and cos >= 0.9999 on the unit-norm 768-d vectors -> False. max_rel_diff is not computed by the chain (null).",
-        "latency_p50_ms = this check run's warm median over 136 rows (230.85 ms; min 228.13, max 235.99; write + run + read-back per text, the gate app's own clock) on a working phone (thermal status before the run: Thermal Status: 1) — INFORMATIONAL: no rested timing run was run on this device for this form, and marks these numbers as check-run medians; on Mali the GPU work completes inside the read-back, so run_ms alone (17.3 ms) is not the time.",
-        "conditions: screen on (the gate activity over the keyguard), USB powered, one process per run; thermal status before the run: Thermal Status: 1; compile 1479 ms.",
+        "output_match = the Mac CPU run of the same file on the same rows (ai-edge-litert 2.2.0 XNNPACK, the script's mac-baseline step): max |out - mac| 2.34e-03, min cos 0.99996382 over 141 rows; rule max_abs <= 1e-4 and cos >= 0.9999 on the unit-norm 768-d vectors -> False. max_rel_diff is not computed by the script (null).",
+        "latency_p50_ms = this check run's warm median over 136 rows (230.85 ms; min 228.13, max 235.99; write + run + read-back per text, the test app's own clock) on a working phone (thermal status before the run: Thermal Status: 1) — INFORMATIONAL: no rested timing run was run on this device for this form, so these numbers are check-run medians; on Mali the GPU work completes inside the read-back, so run_ms alone (17.3 ms) is not the time.",
+        "conditions: screen on (the test activity over the keyguard), USB powered, one process per run; thermal status before the run: Thermal Status: 1; compile 1479 ms.",
         "10-18 10:31:40.108 17719 17742 I tflite  : Replacing 1690 out of 1690 node(s) with delegate (LITERT_CL) node, yielding 1 partitions for subgraph 0 (main)."
       ],
       "env": {
@@ -134,7 +134,7 @@
         "runtime_version": "2.2.0",
         "vendor_sdk": null,
         "machine_label": "pixel-8a-vela-gate",
-        "os_build": "Android SDK 36 (Build.VERSION.SDK_INT read by the gate app; Build.MODEL Pixel 8a)"
+        "os_build": "Android SDK 36 (Build.VERSION.SDK_INT read by the test app; Build.MODEL Pixel 8a)"
       },
       "date": "2026-10-18",
       "provenance": "measured"
@@ -157,7 +157,7 @@
       "ttft_ms": null,
       "peak_mem_mb": null,
       "context_length": null,
-      "signature": "GpuOptions precision=FP32; host fp16 token table (inputs_embeds); gate app com.mlboydaisuke.d1omni.gate (generic mode)",
+      "signature": "GpuOptions precision=FP32; host fp16 token table (inputs_embeds); test app (generic mode)",
       "metrics": {
         "fixtures": 140,
         "nonfinite_rows": 0,
@@ -186,11 +186,11 @@
         "mac_same_graph_min_cos": 0.9999999999565403
       },
       "evidence": [
-        "gate app com.mlboydaisuke.d1omni.gate in generic mode (Kotlin CompiledModel, LiteRT 2.2.0), one cold process per run, the fixture rows pushed as raw tensors, the host token-table lookup (embeds form) done on the Mac before the push; measured interval = input writes + run + output read-back per row.",
+        "test app in generic mode (Kotlin CompiledModel, LiteRT 2.2.0), one cold process per run, the fixture rows pushed as raw tensors, the host token-table lookup (embeds form) done on the Mac before the push; measured interval = input writes + run + output read-back per row.",
         "parity vs the publisher's fp32 stack (sentence-transformers 5.1.2 + transformers 4.57.6, CPU, SDPA math) on the 140 device rows of this window (20 edge512, 40 long256, 80 long512): cosine min 0.999974 (p01 0.999997, mean 0.999999), top-1 retrieval 70/70 on non-near-tie queries (0 near ties, reference top-2 gap <= 0.01), pair Spearman 0.999895 over 70 pairs, mask liveness moved, finite True; bar (cos >= 0.999 on every row, top-1 100 %, Spearman >= 0.999, live, finite): PASS.",
-        "output_match = the Mac CPU run of the same file on the same rows (ai-edge-litert 2.2.0 XNNPACK, the chain's mac-baseline step): max |out - mac| 1.50e-06, min cos 1.00000000 over 141 rows; rule max_abs <= 1e-4 and cos >= 0.9999 on the unit-norm 768-d vectors -> True. max_rel_diff is not computed by the chain (null).",
-        "latency_p50_ms = this check run's warm median over 136 rows (408.31 ms; min 387.80, max 420.78; write + run + read-back per text, the gate app's own clock) on a working phone (thermal status before the run: Thermal Status: 1) — INFORMATIONAL: no rested timing run was run on this device for this form, and marks these numbers as check-run medians; on Mali the GPU work completes inside the read-back, so run_ms alone (21.9 ms) is not the time.",
-        "conditions: screen on (the gate activity over the keyguard), USB powered, one process per run; thermal status before the run: Thermal Status: 1; compile 3636 ms.",
+        "output_match = the Mac CPU run of the same file on the same rows (ai-edge-litert 2.2.0 XNNPACK, the script's mac-baseline step): max |out - mac| 1.50e-06, min cos 1.00000000 over 141 rows; rule max_abs <= 1e-4 and cos >= 0.9999 on the unit-norm 768-d vectors -> True. max_rel_diff is not computed by the script (null).",
+        "latency_p50_ms = this check run's warm median over 136 rows (408.31 ms; min 387.80, max 420.78; write + run + read-back per text, the test app's own clock) on a working phone (thermal status before the run: Thermal Status: 1) — INFORMATIONAL: no rested timing run was run on this device for this form, so these numbers are check-run medians; on Mali the GPU work completes inside the read-back, so run_ms alone (21.9 ms) is not the time.",
+        "conditions: screen on (the test activity over the keyguard), USB powered, one process per run; thermal status before the run: Thermal Status: 1; compile 3636 ms.",
         "10-18 10:32:31.924 18567 18595 I tflite  : Replacing 1690 out of 1690 node(s) with delegate (LITERT_CL) node, yielding 1 partitions for subgraph 0 (main)."
       ],
       "env": {
@@ -200,7 +200,7 @@
         "runtime_version": "2.2.0",
         "vendor_sdk": null,
         "machine_label": "pixel-8a-vela-gate",
-        "os_build": "Android SDK 36 (Build.VERSION.SDK_INT read by the gate app; Build.MODEL Pixel 8a)"
+        "os_build": "Android SDK 36 (Build.VERSION.SDK_INT read by the test app; Build.MODEL Pixel 8a)"
       },
       "date": "2026-10-18",
       "provenance": "measured"

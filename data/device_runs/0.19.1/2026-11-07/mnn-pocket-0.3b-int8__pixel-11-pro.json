@@ -49,7 +49,7 @@
       "prefill_tokens_per_s": null,
       "provenance": "measured",
       "runs": true,
-      "signature": "the device line on the CPU: 8 short questions (each must end before the 1,024-token cap) and the first 20 GSM8K test questions (4-shot chain of thought, greedy, cap 1,024 new tokens), every reply compared with the Mac CPU's reply at 1 thread",
+      "signature": "check on the CPU: 8 short questions (each must end before the 1,024-token cap) and the first 20 GSM8K test questions (4-shot chain of thought, greedy, cap 1,024 new tokens), every reply compared with the Mac CPU's reply at 1 thread",
       "total_ops": null,
       "ttft_ms": null
     },

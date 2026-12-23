@@ -19,8 +19,8 @@ task: text-generation
 
 | | |
 |---|---|
-| **Tool** | litert-torch export_hf — the official upstream converter run from a clean git worktree at upstream/main, dev-fork patches excluded; Qwen2ForCausalLM rides the stock converter with no custom code (HF card Conversion) TODO (the HF card names the converter but not its version; no export log in the sources) |
-| **Command** | `TODO (the HF card states the recipe, not the invocation)` |
+| **Tool** | litert-torch export_hf — the official upstream converter run from a clean git worktree at upstream/main; Qwen2ForCausalLM rides the stock converter with no custom code (HF card Conversion) not recorded |
+| **Command** | `not recorded` |
 | **Quantization** | int4 blockwise (block 32) + OCTAV on linears, INT8 embedding externalized into its own bundle section; KV cache 4096 (HF card Conversion) |
 
 ## Artifacts

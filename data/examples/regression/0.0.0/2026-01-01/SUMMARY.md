@@ -19,5 +19,5 @@ Columns: desc = describe, paris = plain_paris, d1 = digit_default_1, d2 = digit_
 - [2] example-bundle digit_think_off: FAIL wrong_answer; raw_head "17 times 23 is 399. (example answer)"
 - [3] example-bundle tool_call_auto: FAIL not_called; raw_head "The weather in Paris is sunny. (example answer)"
 - [4] example-bundle engine_shared_2conv: FAIL state_leak; raw_head "Paris, arr! | 391, arr! | Blue, arr! (example answers)"
-- [5] example-bundle digit_gpu_default: NA not run: measurement window held past quiet_wait --max-wait 3600 s; raw_head ""
-- [6] example-bundle cpu_gpu_match: NA gpu gave no answer (not run: measurement window held past quiet_wait --max-wait 3600 s); raw_head "cpu PASS: 17 times 23 is 391. (example answer) | gpu NA:"
+- [5] example-bundle digit_gpu_default: NA not run: the machine was not free after a 3600 s wait; raw_head ""
+- [6] example-bundle cpu_gpu_match: NA gpu gave no answer (not run: the machine was not free after a 3600 s wait); raw_head "cpu PASS: 17 times 23 is 391. (example answer) | gpu NA:"

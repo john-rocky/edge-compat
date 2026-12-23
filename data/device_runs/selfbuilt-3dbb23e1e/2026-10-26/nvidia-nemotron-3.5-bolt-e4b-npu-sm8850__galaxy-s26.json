@@ -3,7 +3,7 @@
   "artifact_sha256": "86af693f6f2e59246f2a252008f3bbefc73ff10f75876b924238d4f7b0bac7a1",
   "device": "galaxy-s26",
   "model_id": "nvidia-nemotron-3.5-bolt-e4b-npu-sm8850",
-  "notes": "Landed 2026-10-27: the file is on the Hub at litert-community/NVIDIA-Nemotron-3.5-Bolt-E4B (upload commit cd51fa7b27ed8837c4fc6b79eb6ef353db0d7bd9, 2026-10-26 14:28:10 UTC = 2026-10-26 23:28 JST; main 3473e3fc6de480a5c9d34df808a0b789083baeaf at the read, the file unchanged there); its LFS oid equals artifact_sha256 and its size 5038493603 B (anonymous API read 2026-10-27 12:31 JST). Harness = a benchmark script; holds r2n2-a (17:22-17:48 JST), r2n2-b (18:05-18:30), r2n2-c (18:30-18:55), uptime continuous. Not entered: the a2_attn form (p128clchw: GSM8K 13 / 27 on the same NPU), w8 (refused by the AOT) and w8s21 (its 4.71 GB context does not load), unpublished.",
+  "notes": "Landed 2026-10-27: the file is on the Hub at litert-community/NVIDIA-Nemotron-3.5-Bolt-E4B (upload commit cd51fa7b27ed8837c4fc6b79eb6ef353db0d7bd9, 2026-10-26 14:28:10 UTC = 2026-10-26 23:28 JST; main 3473e3fc6de480a5c9d34df808a0b789083baeaf at the read, the file unchanged there); its LFS oid equals artifact_sha256 and its size 5038493603 B (anonymous API read 2026-10-27 12:31 JST). Harness = a benchmark script; 17:22-17:48, 18:05-18:30 and 18:30-18:55 JST, uptime continuous.",
   "quantization": "static-range quantized for the Qualcomm HTP: int16 activations of the FULLY_CONNECTED layers, int4 channelwise weights for the MLP gate and up projections and the output projection, int8 channelwise for the other FULLY_CONNECTED weights, int4 channelwise embedding tables, split KV cache 2048, prefill 128; compiled ahead of time for SM8850 (QAIRT 2.47.0.260601114230, the auxiliary graph left uncompiled) + two unused prefill inputs renamed (sig_fix)",
   "results": [
     {
@@ -48,7 +48,7 @@
       "prefill_tokens_per_s": null,
       "provenance": "measured",
       "runs": true,
-      "signature": "GSM8K test questions 0-98 (the first 99; question 99 not reached in three holds), thinking off, greedy, one process per question, at most 2,048 tokens of context",
+      "signature": "GSM8K test questions 0-98 (the first 99; question 99 not reached in three runs), thinking off, greedy, one process per question, at most 2,048 tokens of context",
       "total_ops": null,
       "ttft_ms": null
     },
@@ -155,7 +155,7 @@
       },
       "error": null,
       "evidence": [
-        "binary: litert_lm_advanced_main built from LiteRT-LM main 3dbb23e1e (sha256 b27172b1…; not in v0.18.0 or v0.18.1) + libLiteRtDispatch_Qualcomm.so 34699de3… + the 8 QNN libraries of QAIRT 2.47.0.260601114230, no compiler plugin pushed (sha256 read back on the phone per hold)",
+        "binary: litert_lm_advanced_main built from LiteRT-LM main 3dbb23e1e (sha256 b27172b1…; not in v0.18.0 or v0.18.1) + libLiteRtDispatch_Qualcomm.so 34699de3… + the 8 QNN libraries of QAIRT 2.47.0.260601114230, no compiler plugin pushed (sha256 read back on the phone per run)",
         "bundle: read back on the phone",
         "command: litert_lm_advanced_main --backend=npu --benchmark --benchmark_prefill_tokens=1024 --benchmark_decode_tokens=256 --max_num_tokens=2048 --use_hw_cache_update_for_npu=true (run config, plan r2n2-a lines z11 / z12)",
         "delegation: prefill_128 and decode each one DISPATCH_OP on the DispatchDelegate (delegated_ops / total_ops count those nodes); the embedders and the RoPE aux graph run on XNNPACK by design; context binary 3,275,247,616 B",

@@ -8,10 +8,10 @@
   ],
   "benchmarks": [],
   "conversion": {
-    "command": "TODO (not recorded in the HF card)",
-    "quantization": "TODO — the HF card states no quantization recipe; decoder exported with the externalized (tied) embedder (HF card Conversion notes)",
+    "command": "not recorded",
+    "quantization": "not recorded; decoder exported with the externalized (tied) embedder (HF card Conversion notes)",
     "tool": "litert-torch (LiteRT-LM fast_vlm bundle: SigLIP VISION_ENCODER [1,384,384,3]->[1,729,1152] + VISION_ADAPTER [1,729,1152]->[1,730,896] (projector + the learned image_newline token) + single-token EMBEDDER + PREFILL_DECODE) (HF card Conversion notes)",
-    "tool_version": "TODO (the HF card names the converter but not its version; no export log in the sources)"
+    "tool_version": "not recorded"
   },
   "cross_runtime": [],
   "delegation": null,

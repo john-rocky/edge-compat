@@ -8,7 +8,7 @@ LLM .litertlm bundles are NOT browser-sweepable (LiteRT.js runs .tflite only);
 the LLM data lives in data/device_runs/ instead.
 
 On the 2026-08-12 refresh, "own upload" was settled from a primary source
-rather than from the zoo README (which was not resolvable locally): every
+rather than from the zoo README: every
 candidate repo's full commit history on the Hub is authored solely by
 mlboydaisuke. The 17 repos touched since the first enumeration were checked
 that way; Matcha-TTS was already catalogued, and the two .litertlm repos
@@ -69,7 +69,7 @@ Same window, NOT catalogued: 16 new .litertlm repos (Falcon-H1 x4, LFM2.5-VL
 x3, Zamba2 x2, Qwen3.5 x2, Nemotron-H-4B, codegemma-7b, Qwen2.5-Coder-1.5B,
 granite-4.1-3b, North-Micro-Vision-Instruct) — LLM records only, not
 browser-sweepable (their device-run data is in data/device_runs/); and
-Moboil (commit author amir1334r, not an own upload; carries no .tflite or
+Moboil (not an own upload; carries no .tflite or
 .litertlm artifact either).
 
 2026-08-22 refresh (+13 rows, 129 -> 142). Scope unchanged (own uploads,
@@ -91,25 +91,22 @@ Twelve of the sixteen were small enough to fetch and parse in this run
   siblings of kitten-tts (predictor, prosody, vocoder x fp32/fp16),
   Inflect-Nano-v2 (decoder, text_encoder x fp32/fp16) and both NIMA graphs
   ([-1,224,224,3]). Every TTS/inflect repo here ships BOTH a dynamic graph and
-  a static one; only the static sibling is sweepable, which is why those two
+  a static one; only the static one is sweepable, which is why those two
   repos contribute one row each.
 
-NOT fetched this run — four own-upload .tflite repos totalling 34.6 GB, held
-for a later decision because the size is a different order from anything in the
+NOT fetched in the 08-22 refresh — four own-upload .tflite repos totalling
+34.6 GB, because the size is a different order from anything in the
 catalog and CI's model cache is already over GitHub's 10 GB limit:
 FLUX.2-klein-4B-LiteRT (21 files, 10.6 GB), Z-Image-Turbo-LiteRT (13, 9.8 GB),
-Bonsai-Image-ternary-4B (5, 9.7 GB), Nemotron-3-Embed-1B (3, 4.6 GB). The
-standing rule in this file is that oversized rows are kept on purpose (a
-recorded ceiling is data), so the default answer is probably "catalogue them",
-but 34.6 GB of one-time download is worth asking about first.
+Bonsai-Image-ternary-4B (5, 9.7 GB), Nemotron-3-Embed-1B (3, 4.6 GB).
 
 ⚠ Count drift in the older entries above: the running totals in the 08-13 and
 08-20 paragraphs (115 -> 124) do not match the committed file, which held 129
-data rows before this refresh (119 -> 120 -> 129 across 08caa64, d2b5cad,
-d58aaf3). The per-refresh deltas are right; only the cumulative figures drifted.
+data rows before this refresh (119 -> 120 -> 129).
+The per-refresh deltas are right; only the cumulative figures drifted.
 Counts in this paragraph are measured from the file.
 
-⚠ Correction to the 2026-08-22 commit message, same day. It said the four
+⚠ Correction, 2026-08-22, to an explanation given the same day. It said the four
 webgpu_mldrift output-match failures were "all small-magnitude with relative
 error blown up by near-zero reference elements ... tolerance-boundary behaviour
 rather than broken delegation". That was inference, not measurement, and it is
@@ -139,13 +136,13 @@ absolute deviation sits at a reference magnitude of 0.14 and genuinely exceeds
 `max(1e-5, 1e-3*|ref|)`. What is measured is that the affected fraction is tiny
 (0.0007%-0.018% of elements) and the absolute deviations are <= 4.8e-4. The
 CAUSE is not established: no mechanism was measured, and no per-op attribution
-is possible from a model-level sweep (Phase 6 trap rule). Other models on the
+is possible from a model-level sweep. Other models on the
 same backend and the same run pass output-match, which is a control against
 "webgpu is broken" but says nothing about these four.
 
-2026-08-23 refresh (+15 rows, 142 -> 157). The four large own-upload repos held
-back on 08-22 were resolved by splitting them on size rather than fetching or
-skipping them whole. Measured ceiling from this file: 431 MB loads and runs,
+2026-08-23 refresh (+15 rows, 142 -> 157). The four large own-upload repos not
+fetched on 08-22 were split on size rather than fetched or
+skipped whole. Measured ceiling from this file: 431 MB loads and runs,
 712 MB and 882 MB hit wasm_memory_ceiling. Files under ~500 MB therefore sit in
 the band where the verdict is genuinely unknown; files above it mostly re-confirm
 a ceiling already recorded, at a download cost CI cannot absorb (its model cache
@@ -193,7 +190,7 @@ variants were already catalogued/excluded earlier), FLUX.2-klein kc_double0 / kc
 Z-Image qwen_enc (3.5 GB) stay in the comment block above. Downloads via `hf download` (huggingface_hub); the
 first `hf download` of a 105 MB file died with IncompleteRead and succeeded on retry.
 
-2026-09-25 (later the same run): the catalog diff above had missed six own repos on a parsing slip (long
+2026-09-25 (same day): the catalog diff above had missed six own repos (long
 artifact lists); added the sweepable ones — GLiNER2.5-Small-LiteRT (s128/s256/s512 x fp32/wfp16, 54-128 MB),
 Laya-Multilingual-LiteRT (act head + s256/s512 embeds wfp16, 250 MB each), Laya-English-LiteRT and laya-LiteRT
 act heads (1 MB). Over the ceiling, not added: the Laya encoder fp32/wfp16 graphs (0.6-1.7 GB) and all four
@@ -260,8 +257,8 @@ failed to reshape runtime` + `Node number 1600 (TfLiteXNNPackDelegate) failed to
 weights unpack to fp32 — below the 431 MB "runs" datapoint by file size, so bytes alone do not explain it); codec_decoder_int8_T128 loads on wasm but its 3 + 10
 runs exceed the 60 s budget (timeout, >= 4.6 s per run; not re-run with a larger timeout). WebGPU: the fp16 T128 decoder fails compile after the
 DEQUANTIZE / EMBEDDING_LOOKUP refusals (compile_error, litert_compiled_model_next.h:70), the int8 decoder fails ML Drift kernel init ("Unable to parse bc coord
-for BATCH axis" on convolution1x1, compile_error), T192 and the encoder abort with `RuntimeError: memory access out of bounds` (wasm_memory_ceiling). The op-naming
-lines are staged in data/matrix_staging/webgpu_mldrift__2.5.3-audio8-additions.csv; the rest stays model-level in the sweep records.
+for BATCH axis" on convolution1x1, compile_error), T192 and the encoder abort with `RuntimeError: memory access out of bounds` (wasm_memory_ceiling). Apart from
+the op-naming lines, these results stay model-level in the sweep records.
 
 2026-10-05: the four graphs for float16 hardware of the typed-decisions models (own uploads; GLiNER2.5-Decide-LiteRT
 `gliner25_decide_s128_npu_wfp16.tflite` 660 MB at 310090c3, `gliner25_decide_s256_npu_wfp16.tflite` 711 MB and

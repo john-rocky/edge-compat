@@ -19,8 +19,8 @@ task: text-generation
 
 | | |
 |---|---|
-| **Tool** | litert-torch (official converter; Phi3ForCausalLM with LongRoPE + a nominal sliding window, two export-time adjustments) (HF card Conversion) TODO (the HF card names the converter but not its version; no export log in the sources) |
-| **Command** | `TODO (the HF card states the two adjustments and the recipe, not the invocation)` |
+| **Tool** | litert-torch (official converter; Phi3ForCausalLM with LongRoPE + a nominal sliding window, two export-time adjustments) (HF card Conversion) not recorded |
+| **Command** | `not recorded` |
 | **Quantization** | int4 blockwise-32 + OCTAV, embeddings INT8, KV cache 4096, externalize_embedder=True (HF card Conversion) |
 
 ## Artifacts

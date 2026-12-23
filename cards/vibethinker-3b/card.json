@@ -288,7 +288,7 @@
             "535 composite decomposition subgraphs (odml.*) delegated to TfLiteXNNPackDelegate one by one (lines not repeated here); the larger line per signature is the graph after the composite inline that runs the prompt",
             "process 2026-10-05T20:49:33+09:00: Prefill speed:        135.51 tokens/s; Decode speed:         24.62 tokens/s; Init time:            2.8714 s; Time to first token:  0.5272 s (load averages before: 4.75 3.96 3.52)",
             "process 2026-10-05T20:49:49+09:00: Prefill speed:        135.10 tokens/s; Decode speed:         24.84 tokens/s; Init time:            2.7654 s; Time to first token:  0.5258 s (load averages before: 4.93 4.04 3.56)",
-            "command: litert-lm benchmark model.litertlm --backend cpu -p 16 -d 32 --cache no --verbose (one process per run, 2 runs, median taken; harness sup_cardbench_mac.sh, GPU runs inside the shared _GPU_LOCK window)",
+            "command: litert-lm benchmark model.litertlm --backend cpu -p 16 -d 32 --cache no --verbose (one process per run, 2 runs, median taken)",
             "litert-lm benchmark runs the prefill twice: 'Time to first token' is the first prefill plus one decode step, 'Prefill speed' is the second (v0.17.1 runtime/core/session_advanced.cc)"
           ],
           "failure_class": null,
@@ -347,7 +347,7 @@
             "535 composite decomposition subgraphs (odml.*) delegated to TfLiteXNNPackDelegate one by one (lines not repeated here); the larger line per signature is the graph after the composite inline that runs the prompt",
             "process 2026-10-05T20:48:00+09:00: Prefill speed:        136.79 tokens/s; Decode speed:         30.00 tokens/s; Init time:            2.7402 s; Time to first token:  2.2293 s (load averages before: 3.45 3.61 3.36)",
             "process 2026-10-05T20:48:55+09:00: Prefill speed:        140.85 tokens/s; Decode speed:         29.68 tokens/s; Init time:            2.7539 s; Time to first token:  2.2167 s (load averages before: 4.16 3.75 3.43)",
-            "command: litert-lm benchmark model.litertlm --backend cpu -p 256 -d 256 --cache no --verbose (one process per run, 2 runs, median taken; harness sup_cardbench_mac.sh, GPU runs inside the shared _GPU_LOCK window)",
+            "command: litert-lm benchmark model.litertlm --backend cpu -p 256 -d 256 --cache no --verbose (one process per run, 2 runs, median taken)",
             "litert-lm benchmark runs the prefill twice: 'Time to first token' is the first prefill plus one decode step, 'Prefill speed' is the second (v0.17.1 runtime/core/session_advanced.cc)"
           ],
           "failure_class": null,
@@ -406,7 +406,7 @@
             "process 2026-10-05T20:47:14+09:00: Prefill speed:        816.46 tokens/s; Decode speed:         118.91 tokens/s; Init time:            2.8058 s; Time to first token:  0.0354 s (load averages before: 3.49 3.63 3.36)",
             "process 2026-10-05T20:47:21+09:00: Prefill speed:        808.35 tokens/s; Decode speed:         117.04 tokens/s; Init time:            2.8027 s; Time to first token:  0.0361 s (load averages before: 3.50 3.63 3.36)",
             "process 2026-10-05T20:47:28+09:00: Prefill speed:        822.75 tokens/s; Decode speed:         114.26 tokens/s; Init time:            2.8067 s; Time to first token:  0.0332 s (load averages before: 3.62 3.65 3.37)",
-            "command: litert-lm benchmark model.litertlm --backend gpu -p 16 -d 32 --cache no --verbose --activation-data-type fp16 (one process per run, 3 runs, median taken; harness sup_cardbench_mac.sh, GPU runs inside the shared _GPU_LOCK window)",
+            "command: litert-lm benchmark model.litertlm --backend gpu -p 16 -d 32 --cache no --verbose --activation-data-type fp16 (one process per run, 3 runs, median taken)",
             "litert-lm benchmark runs the prefill twice: 'Time to first token' is the first prefill plus one decode step, 'Prefill speed' is the second (v0.17.1 runtime/core/session_advanced.cc)"
           ],
           "failure_class": null,
@@ -465,7 +465,7 @@
             "process 2026-10-05T20:46:28+09:00: Prefill speed:        1458.51 tokens/s; Decode speed:         125.62 tokens/s; Init time:            2.8807 s; Time to first token:  0.1887 s (load averages before: 4.17 3.75 3.39)",
             "process 2026-10-05T20:46:45+09:00: Prefill speed:        1457.30 tokens/s; Decode speed:         118.32 tokens/s; Init time:            2.8046 s; Time to first token:  0.1859 s (load averages before: 4.00 3.74 3.39)",
             "process 2026-10-05T20:47:02+09:00: Prefill speed:        1458.64 tokens/s; Decode speed:         125.89 tokens/s; Init time:            2.8204 s; Time to first token:  0.1849 s (load averages before: 3.58 3.65 3.36)",
-            "command: litert-lm benchmark model.litertlm --backend gpu -p 256 -d 256 --cache no --verbose --activation-data-type fp16 (one process per run, 3 runs, median taken; harness sup_cardbench_mac.sh, GPU runs inside the shared _GPU_LOCK window)",
+            "command: litert-lm benchmark model.litertlm --backend gpu -p 256 -d 256 --cache no --verbose --activation-data-type fp16 (one process per run, 3 runs, median taken)",
             "litert-lm benchmark runs the prefill twice: 'Time to first token' is the first prefill plus one decode step, 'Prefill speed' is the second (v0.17.1 runtime/core/session_advanced.cc)"
           ],
           "failure_class": null,

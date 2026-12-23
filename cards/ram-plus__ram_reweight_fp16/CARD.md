@@ -19,7 +19,7 @@ task: image-classification
 
 | | |
 |---|---|
-| **Tool** | litert-torch (ramplus-work build scripts, litert_torch.convert; fp16 via ai_edge_quantizer float_casting) 0.10.0 (editable dev checkout 115a136 + local patches) |
+| **Tool** | litert-torch (litert_torch.convert; fp16 via ai_edge_quantizer float_casting) 0.10.0 (editable dev checkout 115a136 + local patches) |
 | **Command** | `python build_head.py reweight` |
 | **Quantization** | fp16 |
 

@@ -219,7 +219,7 @@
             "Android sample app (zoo main 7cf7a55 gliclass/, mirrored as android/sample/ in the Hub repo; Kotlin host GliclassTokenizer.kt + GliclassInputs.kt + GliclassClassifier.kt + GliclassDecoder.kt), debug build, gate launched by intent extra; one process for both windows (the smallest window that fits each request); graph ms = first input write through logits readback.",
             "on-device token ids, <<LABEL>> positions and padding equal the captured official inputs on 482/482 requests of this window; single-label 482/482 and multi-label 482/482 answers equal the official pipeline; max |dlogit| 0.009016.",
             "output_match null: the app gate is a text-to-answer check against the official pipeline, not a same-bytes element comparison (adapter rule); the debug-gate rows above carry the element rule.",
-            "conditions: thermal status 1 before and after (state files beside the report), USB powered, top-app.",
+            "conditions: thermal status 1 before and after, USB powered, top-app.",
             "10-02 12:55:10.912 23279 23375 I tflite  : Replacing 670 out of 670 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 1 partitions for subgraph 0 (main).",
             "10-02 12:55:10.995 23279 23375 I tflite  : Replacing 670 out of 670 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 1 partitions for subgraph 0 (main)."
           ],
@@ -270,7 +270,7 @@
           },
           "error": null,
           "evidence": [
-            "Debug gate app com.gliclass.gate (android_gate/ of the run dir, Kotlin CompiledModel 2.2.0, Environment.create(context, DispatchLibraryDir + CompilerPluginLibraryDir = nativeLibraryDir with the Qualcomm dispatch/compiler libraries in jniLibs), one process per run, the official token ids + <<LABEL>> positions pushed as JSON, host fp16 table lookup (android.util.Half) outside the timed interval; timed interval = the three input writes + run + logits readback per request, warm median after 5 warm-up requests. Source, logcat, state / .state_after.txt.",
+            "A debug test app (Kotlin CompiledModel 2.2.0, Environment.create(context, DispatchLibraryDir + CompilerPluginLibraryDir = nativeLibraryDir with the Qualcomm dispatch/compiler libraries in jniLibs), one process per run, the official token ids + <<LABEL>> positions pushed as JSON, host fp16 table lookup (android.util.Half) outside the timed interval; timed interval = the three input writes + run + logits readback per request, warm median after 5 warm-up requests.",
             "conditions: before thermal status 0, battery 37.9 C; after thermal status 0, battery 38.0 C; screen on (FLAG_KEEP_SCREEN_ON, setShowWhenLocked), USB powered, gate activity top-resumed (cgroup top-app).",
             "parity vs the official gliclass 0.1.20 pipeline (CPU fp32, transformers 5.17.0): same top label (softmax argmax) on 482/482 requests and same multi-label set (sigmoid >= 0.5) on 482/482 (351/351 boundary = reference top-1 < 0.9); max |dlogit| 0.009016; max |dp| softmax 0.00145 / sigmoid 0.0018; non-finite requests 0.",
             "output_match = shared element rule |out - ref| <= max(1e-5, 1e-3 * |ref|) over the valid label logits (4588 elements over 482 requests) against the Mac ai-edge-litert 2.1.6 CPU run of the same graph bytes on the same fp16-table inputs (recomputed by scripts/litert_compat_records.py 2026-10-02): 0 violating elements, max |d| 0, max |d|/|ref| 0.",
@@ -312,7 +312,7 @@
           "prefill_tokens_per_s": null,
           "provenance": "measured",
           "runs": true,
-          "signature": "CpuOptions numThreads=4 (XNNPACK); debug gate app com.gliclass.gate",
+          "signature": "CpuOptions numThreads=4 (XNNPACK); a debug test app",
           "total_ops": 670,
           "ttft_ms": null
         },
@@ -337,7 +337,7 @@
           },
           "error": null,
           "evidence": [
-            "Debug gate app com.gliclass.gate (android_gate/ of the run dir, Kotlin CompiledModel 2.2.0, Environment.create(context, DispatchLibraryDir + CompilerPluginLibraryDir = nativeLibraryDir with the Qualcomm dispatch/compiler libraries in jniLibs), one process per run, the official token ids + <<LABEL>> positions pushed as JSON, host fp16 table lookup (android.util.Half) outside the timed interval; timed interval = the three input writes + run + logits readback per request, warm median after 5 warm-up requests. Source, logcat, state / .state_after.txt.",
+            "A debug test app (Kotlin CompiledModel 2.2.0, Environment.create(context, DispatchLibraryDir + CompilerPluginLibraryDir = nativeLibraryDir with the Qualcomm dispatch/compiler libraries in jniLibs), one process per run, the official token ids + <<LABEL>> positions pushed as JSON, host fp16 table lookup (android.util.Half) outside the timed interval; timed interval = the three input writes + run + logits readback per request, warm median after 5 warm-up requests.",
             "conditions: before thermal status 1, battery 40.2 C; after thermal status 1, battery 40.0 C; screen on (FLAG_KEEP_SCREEN_ON, setShowWhenLocked), USB powered, gate activity top-resumed (cgroup top-app).",
             "parity vs the official gliclass 0.1.20 pipeline (CPU fp32, transformers 5.17.0): same top label (softmax argmax) on 475/482 requests and same multi-label set (sigmoid >= 0.5) on 455/482 (344/351 boundary = reference top-1 < 0.9); max |dlogit| 0.3723; max |dp| softmax 0.0396 / sigmoid 0.0753; non-finite requests 0.",
             "output_match = shared element rule |out - ref| <= max(1e-5, 1e-3 * |ref|) over the valid label logits (4588 elements over 482 requests) against the Mac ai-edge-litert 2.1.6 CPU run of the same graph bytes on the same fp16-table inputs (recomputed by scripts/litert_compat_records.py 2026-10-02): 4337 violating elements, max |d| 0.3671, max |d|/|ref| 79.12.",
@@ -379,7 +379,7 @@
           "prefill_tokens_per_s": null,
           "provenance": "measured",
           "runs": true,
-          "signature": "GpuOptions precision=DEFAULT (fp16 compute) — diagnostic probe, not a shipping setting; debug gate app com.gliclass.gate",
+          "signature": "GpuOptions precision=DEFAULT (fp16 compute) — diagnostic probe, not a shipping setting; a debug test app",
           "total_ops": 670,
           "ttft_ms": null
         },
@@ -407,7 +407,7 @@
             "Android sample app (zoo main 7cf7a55 gliclass/, mirrored as android/sample/ in the Hub repo; Kotlin host GliclassTokenizer.kt + GliclassInputs.kt + GliclassClassifier.kt + GliclassDecoder.kt), debug build, gate launched by intent extra; one process for both windows (the smallest window that fits each request); graph ms = first input write through logits readback.",
             "on-device token ids, <<LABEL>> positions and padding equal the captured official inputs on 482/482 requests of this window; single-label 482/482 and multi-label 482/482 answers equal the official pipeline; max |dlogit| 0.009079.",
             "output_match null: the app gate is a text-to-answer check against the official pipeline, not a same-bytes element comparison (adapter rule); the debug-gate rows above carry the element rule.",
-            "conditions: thermal status 1 before and after (state files beside the report), USB powered, top-app.",
+            "conditions: thermal status 1 before and after, USB powered, top-app.",
             "10-02 12:54:21.100 22777 22866 I tflite  : Replacing 670 out of 670 node(s) with delegate (LITERT_CL) node, yielding 1 partitions for subgraph 0 (main).",
             "10-02 12:54:21.604 22777 22866 I tflite  : Replacing 670 out of 670 node(s) with delegate (LITERT_CL) node, yielding 1 partitions for subgraph 0 (main)."
           ],
@@ -458,7 +458,7 @@
           },
           "error": null,
           "evidence": [
-            "Debug gate app com.gliclass.gate (android_gate/ of the run dir, Kotlin CompiledModel 2.2.0, Environment.create(context, DispatchLibraryDir + CompilerPluginLibraryDir = nativeLibraryDir with the Qualcomm dispatch/compiler libraries in jniLibs), one process per run, the official token ids + <<LABEL>> positions pushed as JSON, host fp16 table lookup (android.util.Half) outside the timed interval; timed interval = the three input writes + run + logits readback per request, warm median after 5 warm-up requests. Source, logcat, state / .state_after.txt.",
+            "A debug test app (Kotlin CompiledModel 2.2.0, Environment.create(context, DispatchLibraryDir + CompilerPluginLibraryDir = nativeLibraryDir with the Qualcomm dispatch/compiler libraries in jniLibs), one process per run, the official token ids + <<LABEL>> positions pushed as JSON, host fp16 table lookup (android.util.Half) outside the timed interval; timed interval = the three input writes + run + logits readback per request, warm median after 5 warm-up requests.",
             "conditions: before thermal status 0, battery 37.3 C; after thermal status 0, battery 37.2 C; screen on (FLAG_KEEP_SCREEN_ON, setShowWhenLocked), USB powered, gate activity top-resumed (cgroup top-app).",
             "parity vs the official gliclass 0.1.20 pipeline (CPU fp32, transformers 5.17.0): same top label (softmax argmax) on 482/482 requests and same multi-label set (sigmoid >= 0.5) on 482/482 (351/351 boundary = reference top-1 < 0.9); max |dlogit| 0.009079; max |dp| softmax 0.00146 / sigmoid 0.00181; non-finite requests 0.",
             "output_match = shared element rule |out - ref| <= max(1e-5, 1e-3 * |ref|) over the valid label logits (4588 elements over 482 requests) against the Mac ai-edge-litert 2.1.6 CPU run of the same graph bytes on the same fp16-table inputs (recomputed by scripts/litert_compat_records.py 2026-10-02): 1 violating elements, max |d| 6.312e-05, max |d|/|ref| 0.01848.",
@@ -500,7 +500,7 @@
           "prefill_tokens_per_s": null,
           "provenance": "measured",
           "runs": true,
-          "signature": "GpuOptions precision=FP32; debug gate app com.gliclass.gate",
+          "signature": "GpuOptions precision=FP32; a debug test app",
           "total_ops": 670,
           "ttft_ms": null
         },
@@ -664,7 +664,7 @@
     "task": "zero-shot-classification"
   },
   "pitfalls": [
-    "Weight storage does not set the GPU compute precision: request GpuOptions(precision = FP32). At the default precision the outputs stay finite but the answers move: Galaxy S26 475/482 top labels and 455/482 label sets, Mac Metal 479/469 (card 'Galaxy S26, gate app' and 'fp16, the GPU default precision and the NPU').",
+    "Weight storage does not set the GPU compute precision: request GpuOptions(precision = FP32). At the default precision the outputs stay finite but the answers move: Galaxy S26 475/482 top labels and 455/482 label sets, Mac Metal 479/469 (card 'Galaxy S26, test app' and 'fp16, the GPU default precision and the NPU').",
     "The graph takes host-built inputs: inputs_embeds [1,128,384] from host_assets/tok_embeddings_fp16.bin ([50370,384] float16 rows upcast to float32, [PAD] 50283 rows at padded positions), attention_mask [1,128] (1 real / 0 pad), label_routing [1,25,128] (row k = 1 at the k-th <<LABEL>> token); output logits [1,1,1,25], slots past the request's labels are ignored; softmax (single-label) or sigmoid >= threshold (multi-label) runs on the host (card 'Host contract').",
     "The request string is <<LABEL>>label 1<<LABEL>>label 2…<<SEP>> + prompt + text with nothing between the prompt and the text; tokenize with the source tokenizer.json ([CLS] … [SEP], ByteLevel prefix space per piece between added tokens); at most 25 labels and 128 tokens, longer requests raise an error, nothing is truncated (card 'Host contract', 'Limits').",
     "The shipped graph computes 15 LayerNorms on x*2^-k with eps*2^-2k (k = 5 in layers 3-6, 6 in layers 7-9 and the final norm) and uses a -1e4 mask; this is exact in FP32 (bit-identical logits to the unmodified graph) and keeps fp16 computation finite but not exact: the Galaxy S26 Hexagon NPU (JIT, one partition, 2.51 ms) keeps 480/482 top labels and 462/482 label sets, every change a near tie, so the card reports the NPU and does not call it a validated path (card 'fp16, the GPU default precision and the NPU').",

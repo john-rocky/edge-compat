@@ -5,7 +5,7 @@
  "artifact": "Qwen3_1.7B.litertlm",
  "artifact_sha256": "362ec1c906a49bbe1e68b118fdb789b70a713063b00ac914043cbda03bcf3d9a",
  "quantization": "int8 channelwise FC weights (the Hub card's recipe dynamic_wi8_afp32), fp32 activations; prefill_128 + decode signatures with the embedder in its own TFLite section, KV cache 4096, odml.rms_norm composites only, unfused q / k / v / o / gate / up / down; LiteRT-LM's official qwen3 metadata since the Hub's metadata-only re-pack of 2026-10-11 (PR #6)",
- "notes": "The published bundle as the control, same measurement run as Q17B, Galaxy S26 hold t1c-qwen3-s26-r5a 2026-10-15 22:03:42–22:43:36 JST (2394 s; GPU protocol A / B / C, dashboard row, GPU and CPU peak; the CPU protocol, 8Q and GSM8K groups of this file did not run: the phone left adb before the next hold). The cloud-lab (DDP) rows of this file are not entered here; lab results are not published and get no litert-compat record.",
+ "notes": "The published bundle, measured on the Galaxy S26 2026-10-15 22:03:42–22:43:36 JST: GPU speed, GPU and CPU peak memory. The CPU speed runs, the 8-question check and GSM8K were not run on this file: the phone disconnected first.",
  "results": [
   {
    "accelerator": "gpu",

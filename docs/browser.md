@@ -2,7 +2,7 @@
 
 ## `web/sweep` — LiteRT.js browser sweep harness
 
-The Phase 5 instrument (TypeScript + Playwright, the repo's one non-Python
+A TypeScript + Playwright harness (the repo's one non-Python
 part): batch-measures real `.tflite` models on LiteRT.js in headless Chromium
 — loads / runs / full-delegation / output-match-vs-CPU / latency p50, per
 model × backend (`wasm_xnnpack`, `webgpu_mldrift`, `webnn` behind
@@ -12,7 +12,7 @@ JSON per model. Every record carries a mandatory `env` block (browser,
 headless flag, WebGPU adapter, `@litertjs/core` version, machine label):
 headless desktop Chromium is not a user's phone, and results are only ever
 presented with their environment. Sweep results are model-level facts only —
-op-level matrix entries are never derived from them (Phase 6 trap rule).
+op-level matrix entries are never derived from them (the trap rule below).
 
 ```sh
 cd web/sweep && npm install && npx playwright install chromium
@@ -25,7 +25,7 @@ The committed example results under `data/examples/sweep/` were produced by
 this harness from the example catalog (which includes a deliberately broken
 entry — a model that fails is a result, not an error).
 
-## `site/` — demo zoo (Phase 7)
+## `site/` — demo zoo
 
 The public human-facing layer, generated from the machine-facing data: a
 sortable model × backend × status × latency table (env-labeled; passing AND
@@ -45,10 +45,9 @@ npm test          # unit tests + headless Playwright smoke on a demo page
 Demo pages exist only for models whose sweep results pass (`runs` on ≥ 1
 backend — the honesty gate). Deployment is `deploy-zoo.yml` (manual
 `workflow_dispatch`; deploys to GitHub Pages only on green build + smoke +
-weights guard). Details: [site/README.md](../site/README.md). The site is deployed
-from the public mirror; the lab repo only builds it as a CI check.
+weights guard). Details: [site/README.md](../site/README.md).
 
-### "Check your model" playground (Phase 9)
+### "Check your model" playground
 
 `site/dist/check/` — a page where a visitor drops their own `.tflite` and
 gets sweep-equivalent results (loads / runs / full delegation / output match

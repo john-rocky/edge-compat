@@ -140,7 +140,7 @@
           },
           "error": null,
           "evidence": [
-            "binary: LiteRT-LM v0.18.0 Android kit litert_lm_advanced_main sha256 cf3636070a8e51b0ea13d9a4a8b26fc9a2f9aa38f9e1c7687fe009ce7550f815 + its 7 .so (edge-llm-bench android/bin/v0.18.0), pushed to /data/local/tmp/q17_ladder and run through q17_run_r4.sh (memory guard + wall limit), one process per clip, --audio_backend=cpu --sampler_backend=cpu --num_cpu_threads=4 --max_num_tokens=1024 --max_output_tokens=256 --benchmark --report_peak_memory_footprint",
+            "binary: LiteRT-LM v0.18.0 Android kit litert_lm_advanced_main sha256 cf3636070a8e51b0ea13d9a4a8b26fc9a2f9aa38f9e1c7687fe009ce7550f815 + its 7 .so (edge-llm-bench android/bin/v0.18.0), pushed to the phone and run through a benchmark script (a memory limit and a time limit), one process per clip, --audio_backend=cpu --sampler_backend=cpu --num_cpu_threads=4 --max_num_tokens=1024 --max_output_tokens=256 --benchmark --report_peak_memory_footprint",
             "s26_cpu_ship: 4 processes, raw = the expected demo answers 4/4; warm en (fleurs_en_1698, 6.42 s, 23 output tokens): response 2.1083 s = audio_executor 0.5089 s + TTFT 0.74 s + (decode tokens - 1) / decode tok/s 0.8594 s; prefill 570.73 tok/s, decode 25.6 tok/s, peak private 4229.54 MB; CPU capped 0/3 1 s samples",
             "Replacing 1126 out of 1298 node(s) with delegate (TfLiteXNNPackDelegate) ... subgraph prefill_128",
             "Replacing 1070 out of 1244 node(s) with delegate (TfLiteXNNPackDelegate) ... subgraph decode",
@@ -208,13 +208,13 @@
           },
           "error": null,
           "evidence": [
-            "binary: LiteRT-LM v0.18.0 Android kit litert_lm_advanced_main sha256 cf3636070a8e51b0ea13d9a4a8b26fc9a2f9aa38f9e1c7687fe009ce7550f815 + its 7 .so (edge-llm-bench android/bin/v0.18.0), pushed to /data/local/tmp/q17_ladder and run through q17_run_r4.sh (memory guard + wall limit), one process per clip, --audio_backend=cpu --sampler_backend=cpu --num_cpu_threads=4 --max_num_tokens=1024 --max_output_tokens=256 --benchmark --report_peak_memory_footprint",
+            "binary: LiteRT-LM v0.18.0 Android kit litert_lm_advanced_main sha256 cf3636070a8e51b0ea13d9a4a8b26fc9a2f9aa38f9e1c7687fe009ce7550f815 + its 7 .so (edge-llm-bench android/bin/v0.18.0), pushed to the phone and run through a benchmark script (a memory limit and a time limit), one process per clip, --audio_backend=cpu --sampler_backend=cpu --num_cpu_threads=4 --max_num_tokens=1024 --max_output_tokens=256 --benchmark --report_peak_memory_footprint",
             "s26_gpu_ship: 3 processes, raw = the expected demo answers 3/3; warm en (fleurs_en_1698, 6.42 s, 23 output tokens): response 2.1124 s = audio_executor 0.5049 s + TTFT 0.72 s + (decode tokens - 1) / decode tok/s 0.8875 s; prefill 587.28 tok/s, decode 24.79 tok/s, peak private 2505.65 MB; CPU capped 2/6 1 s samples",
             "Replacing 1298 out of 1298 node(s) with delegate (LITERT_CL) ... subgraph prefill_128",
             "Replacing 1244 out of 1244 node(s) with delegate (LITERT_CL) ... subgraph decode",
             "Replacing 1 out of 4 node(s) with delegate (TfLiteXNNPackDelegate) ... subgraph main",
             "Replacing 534 out of 588 node(s) with delegate (TfLiteXNNPackDelegate) ... subgraph main",
-            "s26_gpu_ship_ret: the same form later in the hold (after the other forms' GPU runs), warm en response 2.8142 s = audio_executor 1.2024 + TTFT 0.72 + 0.8918 s; prefill 585.79 tok/s, decode 24.67 tok/s"
+            "s26_gpu_ship_ret: the same form later in the run, warm en response 2.8142 s = audio_executor 1.2024 + TTFT 0.72 + 0.8918 s; prefill 585.79 tok/s, decode 24.67 tok/s"
           ],
           "failure_class": null,
           "full_delegation": true,
@@ -515,7 +515,7 @@
           },
           "error": null,
           "evidence": [
-            "binary: LiteRT-LM v0.18.0 Android kit litert_lm_advanced_main sha256 cf3636070a8e51b0ea13d9a4a8b26fc9a2f9aa38f9e1c7687fe009ce7550f815 + its 7 .so (edge-llm-bench android/bin/v0.18.0), pushed to /data/local/tmp/q17_ladder and run through q17_run_r4.sh (memory guard + wall limit), one process per clip, --audio_backend=cpu --sampler_backend=cpu --num_cpu_threads=4 --max_num_tokens=1024 --max_output_tokens=256 --benchmark --report_peak_memory_footprint",
+            "binary: LiteRT-LM v0.18.0 Android kit litert_lm_advanced_main sha256 cf3636070a8e51b0ea13d9a4a8b26fc9a2f9aa38f9e1c7687fe009ce7550f815 + its 7 .so (edge-llm-bench android/bin/v0.18.0), pushed to the phone and run through a benchmark script (a memory limit and a time limit), one process per clip, --audio_backend=cpu --sampler_backend=cpu --num_cpu_threads=4 --max_num_tokens=1024 --max_output_tokens=256 --benchmark --report_peak_memory_footprint",
             "p8a_cpu_ship: 4 processes, raw = the expected demo answers 4/4; warm en (fleurs_en_1698, 6.42 s, 23 output tokens): response 8.3926 s = audio_executor 3.0698 s + TTFT 3.33 s + (decode tokens - 1) / decode tok/s 1.9928 s; prefill 122.68 tok/s, decode 11.04 tok/s, peak private 4148.64 MB; CPU capped 0/11 1 s samples",
             "Replacing 1126 out of 1298 node(s) with delegate (TfLiteXNNPackDelegate) ... subgraph prefill_128",
             "Replacing 1070 out of 1244 node(s) with delegate (TfLiteXNNPackDelegate) ... subgraph decode",
@@ -583,13 +583,13 @@
           },
           "error": null,
           "evidence": [
-            "binary: LiteRT-LM v0.18.0 Android kit litert_lm_advanced_main sha256 cf3636070a8e51b0ea13d9a4a8b26fc9a2f9aa38f9e1c7687fe009ce7550f815 + its 7 .so (edge-llm-bench android/bin/v0.18.0), pushed to /data/local/tmp/q17_ladder and run through q17_run_r4.sh (memory guard + wall limit), one process per clip, --audio_backend=cpu --sampler_backend=cpu --num_cpu_threads=4 --max_num_tokens=1024 --max_output_tokens=256 --benchmark --report_peak_memory_footprint",
+            "binary: LiteRT-LM v0.18.0 Android kit litert_lm_advanced_main sha256 cf3636070a8e51b0ea13d9a4a8b26fc9a2f9aa38f9e1c7687fe009ce7550f815 + its 7 .so (edge-llm-bench android/bin/v0.18.0), pushed to the phone and run through a benchmark script (a memory limit and a time limit), one process per clip, --audio_backend=cpu --sampler_backend=cpu --num_cpu_threads=4 --max_num_tokens=1024 --max_output_tokens=256 --benchmark --report_peak_memory_footprint",
             "p8a_gpu_ship: 3 processes, raw = the expected demo answers 3/3; warm en (fleurs_en_1698, 6.42 s, 23 output tokens): response 9.8585 s = audio_executor 5.0131 s + TTFT 2.73 s + (decode tokens - 1) / decode tok/s 2.1154 s; prefill 151.32 tok/s, decode 10.4 tok/s, peak private 2702.2 MB; CPU capped 7/21 1 s samples",
             "Replacing 1298 out of 1298 node(s) with delegate (LITERT_CL) ... subgraph prefill_128",
             "Replacing 1244 out of 1244 node(s) with delegate (LITERT_CL) ... subgraph decode",
             "Replacing 1 out of 4 node(s) with delegate (TfLiteXNNPackDelegate) ... subgraph main",
             "Replacing 534 out of 588 node(s) with delegate (TfLiteXNNPackDelegate) ... subgraph main",
-            "p8a_gpu_ship_ret: the same form later in the hold (after the other forms' GPU runs), warm en response 8.6204 s = audio_executor 3.6858 + TTFT 2.7 + 2.2346 s; prefill 152.75 tok/s, decode 10.74 tok/s"
+            "p8a_gpu_ship_ret: the same form later in the run, warm en response 8.6204 s = audio_executor 3.6858 + TTFT 2.7 + 2.2346 s; prefill 152.75 tok/s, decode 10.74 tok/s"
           ],
           "failure_class": null,
           "full_delegation": true,

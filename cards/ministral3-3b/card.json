@@ -11,7 +11,7 @@
     "command": "extract_ministral3_text.py (drops the Pixtral vision tower) -> CACHE=4096 EXTERNALIZE_EMBEDDER=1 export_simple_template.py <text-only src> <out> templates/mistral_simple.jinja BOCTAV4",
     "quantization": "int4 weights, BLOCKWISE_32 symmetric + OCTAV; tied embedding/lm_head INT8",
     "tool": "litert-torch (hf-to-litertlm reproduce_llm.sh key `ministral3-3b`)",
-    "tool_version": "TODO"
+    "tool_version": "not recorded"
   },
   "cross_runtime": [],
   "delegation": null,
@@ -591,7 +591,7 @@
             "385 composite decomposition subgraphs (odml.*) delegated to TfLiteXNNPackDelegate one by one (lines not repeated here); the larger line per signature is the graph after the composite inline that runs the prompt",
             "process 2026-10-05T20:45:50+09:00: Prefill speed:        112.43 tokens/s; Decode speed:         17.78 tokens/s; Init time:            3.2266 s; Time to first token:  0.5853 s (load averages before: 4.13 3.68 3.35)",
             "process 2026-10-05T20:46:09+09:00: Prefill speed:        112.26 tokens/s; Decode speed:         17.76 tokens/s; Init time:            3.1120 s; Time to first token:  0.5918 s (load averages before: 4.39 3.76 3.38)",
-            "command: litert-lm benchmark Ministral-3-3B-Instruct-2512_q4_block32_ekv4096.litertlm --backend cpu -p 16 -d 32 --cache no --verbose (one process per run, 2 runs, median taken; harness sup_cardbench_mac.sh, GPU runs inside the shared _GPU_LOCK window)",
+            "command: litert-lm benchmark Ministral-3-3B-Instruct-2512_q4_block32_ekv4096.litertlm --backend cpu -p 16 -d 32 --cache no --verbose (one process per run, 2 runs, median taken)",
             "litert-lm benchmark runs the prefill twice: 'Time to first token' is the first prefill plus one decode step, 'Prefill speed' is the second (v0.17.1 runtime/core/session_advanced.cc)"
           ],
           "failure_class": null,
@@ -650,7 +650,7 @@
             "385 composite decomposition subgraphs (odml.*) delegated to TfLiteXNNPackDelegate one by one (lines not repeated here); the larger line per signature is the graph after the composite inline that runs the prompt",
             "process 2026-10-05T20:43:55+09:00: Prefill speed:        124.00 tokens/s; Decode speed:         22.44 tokens/s; Init time:            3.0500 s; Time to first token:  2.4963 s (load averages before: 3.75 3.45 3.23)",
             "process 2026-10-05T20:45:04+09:00: Prefill speed:        125.25 tokens/s; Decode speed:         22.47 tokens/s; Init time:            3.1078 s; Time to first token:  2.5169 s (load averages before: 3.75 3.55 3.28)",
-            "command: litert-lm benchmark Ministral-3-3B-Instruct-2512_q4_block32_ekv4096.litertlm --backend cpu -p 256 -d 256 --cache no --verbose (one process per run, 2 runs, median taken; harness sup_cardbench_mac.sh, GPU runs inside the shared _GPU_LOCK window)",
+            "command: litert-lm benchmark Ministral-3-3B-Instruct-2512_q4_block32_ekv4096.litertlm --backend cpu -p 256 -d 256 --cache no --verbose (one process per run, 2 runs, median taken)",
             "litert-lm benchmark runs the prefill twice: 'Time to first token' is the first prefill plus one decode step, 'Prefill speed' is the second (v0.17.1 runtime/core/session_advanced.cc)"
           ],
           "failure_class": null,
@@ -709,7 +709,7 @@
             "process 2026-10-05T20:43:02+09:00: Prefill speed:        924.92 tokens/s; Decode speed:         123.98 tokens/s; Init time:            2.8323 s; Time to first token:  0.0376 s (load averages before: 3.88 3.45 3.22)",
             "process 2026-10-05T20:43:09+09:00: Prefill speed:        918.37 tokens/s; Decode speed:         122.09 tokens/s; Init time:            2.7988 s; Time to first token:  0.0367 s (load averages before: 3.73 3.42 3.21)",
             "process 2026-10-05T20:43:17+09:00: Prefill speed:        892.38 tokens/s; Decode speed:         122.96 tokens/s; Init time:            2.8439 s; Time to first token:  0.0411 s (load averages before: 3.68 3.43 3.21)",
-            "command: litert-lm benchmark Ministral-3-3B-Instruct-2512_q4_block32_ekv4096.litertlm --backend gpu -p 16 -d 32 --cache no --verbose --activation-data-type fp16 (one process per run, 3 runs, median taken; harness sup_cardbench_mac.sh, GPU runs inside the shared _GPU_LOCK window)",
+            "command: litert-lm benchmark Ministral-3-3B-Instruct-2512_q4_block32_ekv4096.litertlm --backend gpu -p 16 -d 32 --cache no --verbose --activation-data-type fp16 (one process per run, 3 runs, median taken)",
             "litert-lm benchmark runs the prefill twice: 'Time to first token' is the first prefill plus one decode step, 'Prefill speed' is the second (v0.17.1 runtime/core/session_advanced.cc)"
           ],
           "failure_class": null,
@@ -768,7 +768,7 @@
             "process 2026-10-05T20:42:17+09:00: Prefill speed:        1343.30 tokens/s; Decode speed:         129.49 tokens/s; Init time:            2.8548 s; Time to first token:  0.2012 s (load averages before: 3.87 3.41 3.20)",
             "process 2026-10-05T20:42:33+09:00: Prefill speed:        1339.78 tokens/s; Decode speed:         128.56 tokens/s; Init time:            2.7544 s; Time to first token:  0.2013 s (load averages before: 3.75 3.40 3.20)",
             "process 2026-10-05T20:42:50+09:00: Prefill speed:        1340.49 tokens/s; Decode speed:         131.06 tokens/s; Init time:            2.8115 s; Time to first token:  0.1984 s (load averages before: 3.47 3.36 3.19)",
-            "command: litert-lm benchmark Ministral-3-3B-Instruct-2512_q4_block32_ekv4096.litertlm --backend gpu -p 256 -d 256 --cache no --verbose --activation-data-type fp16 (one process per run, 3 runs, median taken; harness sup_cardbench_mac.sh, GPU runs inside the shared _GPU_LOCK window)",
+            "command: litert-lm benchmark Ministral-3-3B-Instruct-2512_q4_block32_ekv4096.litertlm --backend gpu -p 256 -d 256 --cache no --verbose --activation-data-type fp16 (one process per run, 3 runs, median taken)",
             "litert-lm benchmark runs the prefill twice: 'Time to first token' is the first prefill plus one decode step, 'Prefill speed' is the second (v0.17.1 runtime/core/session_advanced.cc)"
           ],
           "failure_class": null,
@@ -819,7 +819,7 @@
           },
           "error": "app process died ~90 s into the benchmark (no Java exception) — suspected 3B-class GPU memory exhaustion on Pixel 8a",
           "evidence": [
-            "hand-recorded device phase: device-phase table (committed 0559ad3, 2026-07-23; Gallery 1.0.15 official Benchmark, ML Drift GPU, p256/d256 x3 runs; runtime version axis = the Gallery app version — the embedded litert-lm version is not recorded)",
+            "hand-recorded (2026-07-23; Gallery 1.0.15 official Benchmark, ML Drift GPU, p256/d256 x3 runs; runtime version axis = the Gallery app version — the embedded litert-lm version is not recorded)",
             "row: '❌ アプリごと native 死 — ベンチ~90秒でプロセス死 = 3B 級 GPU メモリ枯渇の疑い'"
           ],
           "failure_class": "process_crash",
@@ -902,10 +902,10 @@
           },
           "error": null,
           "evidence": [
-            "pi5 LLM sweep row: `litert-lm benchmark --backend cpu --cpu-thread-count 4 -p 256 -d 256 --runs 1 --cache memory` (wave-2 driver pi5_llm_bench.py; --cache memory rather than the house --cache no, which OOM-kills every >=1.2B file on the 8 GB Pi — equivalence measured on granite-350m int8, +2-3%), 3 invocations per file with cool-down to <=52 C between them, vcgencmd measure_temp + get_throttled logged per invocation, peak RSS polled from /proc; throughput = median of the three invocations (spread in metrics); a row counts as measured only when the real-generation check (`litert-lm run`, degenerate-output check) passed and every invocation exited 0 with get_throttled 0x0",
+            "pi5 LLM sweep row: `litert-lm benchmark --backend cpu --cpu-thread-count 4 -p 256 -d 256 --runs 1 --cache memory` (driver pi5_llm_bench.py; --cache memory rather than --cache no, which OOM-kills every >=1.2B file on the 8 GB Pi — equivalence measured on granite-350m int8, +2-3%), 3 invocations per file with cool-down to <=52 C between them, vcgencmd measure_temp + get_throttled logged per invocation, peak RSS polled from /proc; throughput = median of the three invocations (spread in metrics); a row counts as measured only when the real-generation check (`litert-lm run`, degenerate-output check) passed and every invocation exited 0 with get_throttled 0x0",
             "versions: cpu=Raspberry Pi 5 Model B Rev 1.1, litert-lm=0.16.1, litert-lm-api=0.16.1, platform=Linux-6.18.34+rpt-rpi-2712-aarch64-with-glibc2.41, python=3.13.5",
             "cache mode 'memory'; -p 256 -d 256 --runs 1 --cpu-thread-count 4",
-            "gate ('What is 17 plus 26? Answer with the number only.'): status pass, exit 0, wall 102.5 s, output head '43'",
+            "check ('What is 17 plus 26? Answer with the number only.'): status pass, exit 0, wall 102.5 s, output head '43'",
             "invocation 0: exit=0 wall_s=408.3 temp 51.0->54.9C throttled=0x0 prefill_tps=13.74 decode_tps=1.89 ttft_s=21.6413 init_s=56.9749 peak_rss_mb=3812",
             "invocation 1: exit=0 wall_s=404.3 temp 49.9->54.3C throttled=0x0 prefill_tps=13.73 decode_tps=1.91 ttft_s=21.2617 init_s=55.1212 peak_rss_mb=3828",
             "invocation 2: exit=0 wall_s=402.3 temp 49.4->56.5C throttled=0x0 prefill_tps=13.85 decode_tps=1.91 ttft_s=21.1142 init_s=55.255 peak_rss_mb=3796"

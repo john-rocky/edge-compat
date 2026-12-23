@@ -35,7 +35,7 @@
         "Axolotl PSNR 42.34 dB (4 views pooled; line 25 dB), per view 40.72, 44.21, 40.59, 46.32; scored .ply sha256 28f4dee9dd0e9e49…",
         "Succulent PSNR 41.43 dB (4 views pooled; line 25 dB), per view 40.30, 41.09, 42.18, 42.51; scored .ply sha256 bac22800aac360cf…",
         "(the first release's app): line (a) 20 / 20 PASS (cos >= 0.99), lowest gaussians rotation cos 0.999858, matting IoU 1.0",
-        "(the first release's app, e2e_cool run 0 (hold 4, plan 18:00:39-18:05:52)): first photo after start 303.182088895 s, thermal status 1 and skin 38.5 C at the start",
+        "(the first release's app, e2e_cool run 0): first photo after start 303.182088895 s, thermal status 1 and skin 38.5 C at the start",
         "(the first release's app, a phone already warm): photo 1: nb-armchair (run 0) 338.624296746 s, thermal status 2 at the start; photo 2: nb-armchair (run 1) 415.952925466 s, thermal status 2 at the start; photo 3: nb-armchair (run 2) 414.203138696 s, thermal status 2 at the start; photo 4: succulent 448.74610087 s, thermal status 2 at the start; photo 5: axolotl 416.201500674 s, thermal status 2 at the start"
       ],
       "failure_class": null,

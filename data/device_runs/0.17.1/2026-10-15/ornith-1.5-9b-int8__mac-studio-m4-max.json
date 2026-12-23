@@ -24,13 +24,12 @@
       "error": null,
       "evidence": [
         "command (\"$(F $n)\" = Ornith-1.5-9B_int8.litertlm): uvx --from litert-lm==0.17.1 litert-lm run \"$(F $n)\" --backend cpu --prompt \"What is the capital of France? Answer in one word.\" --cache no",
-        "bundle: Ornith-1.5-9B_int8.litertlm sha256 f21058268a2b66a351007a1c3268dba79387943ea27cb595e6203c3b36d05586 (now a hard link of Ornith-1.5-9B_int8.litertlm) = the Hugging Face LFS oid of litert-community/Ornith-1.5-9B at main (upload commit 75418dc3), tree API read 2026-10-17 17:48 JST",
-        "RAM check: held 3 samples after 120 s (reclaimable 110.2 GB (need 70))",
+        "bundle: Ornith-1.5-9B_int8.litertlm sha256 f21058268a2b66a351007a1c3268dba79387943ea27cb595e6203c3b36d05586 = the Hugging Face LFS oid of litert-community/Ornith-1.5-9B at main (upload commit 75418dc3), tree API read 2026-10-17 17:48 JST",
         "stdout: Paris",
         "EXIT=0",
-        "process footprint (swap guard, 15 s samples): max 39 GB; no guard kill",
+        "process footprint (15 s samples): max 39 GB",
         "2026-10-15 10:42:18 JST 0.17.1 run int8 exit 0: Paris EXIT=0",
-        "Engine.tokenize on the litert-lm 0.17.1 wheel (CPU engine, cache_dir ':nocache', 2026-10-15T11:14:23+0900 .. 2026-10-15T11:15:32+0900): ids equal to the tokenizers library on the repo's tokenizer.json for 174 of 174 probes (21 corpus texts + every gate / eval prompt + the 8 rendered 8-question prompts); detokenize round trip 171 of 174 (the 3 others are NFD inputs that tokenizers itself does not return)"
+        "Engine.tokenize on the litert-lm 0.17.1 wheel (CPU engine, cache_dir ':nocache', 2026-10-15T11:14:23+0900 .. 2026-10-15T11:15:32+0900): ids equal to the tokenizers library on the repo's tokenizer.json for 174 of 174 inputs (21 corpus texts + every check / eval prompt + the 8 rendered 8-question prompts); detokenize round trip 171 of 174 (the 3 others are NFD inputs that tokenizers itself does not return)"
       ],
       "failure_class": null,
       "full_delegation": null,

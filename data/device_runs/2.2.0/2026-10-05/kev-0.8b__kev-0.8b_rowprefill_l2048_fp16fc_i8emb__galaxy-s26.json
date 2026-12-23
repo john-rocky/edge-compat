@@ -85,7 +85,7 @@
    "ttft_ms": null,
    "peak_mem_mb": null,
    "context_length": null,
-   "signature": "GpuOptions precision=FP32; gate app (per-call build), timing mode, 1,805-token row",
+   "signature": "GpuOptions precision=FP32; test app (per-call build), timing mode, 1,805-token row",
    "metrics": {
     "load_compile_ms": 15278.190775,
     "warmup_calls": 2.0,
@@ -128,7 +128,7 @@
     "sampler_samples": 32.0
    },
    "evidence": [
-    "Debug gate app com.mlboydaisuke.kev.gate (published copy android/measure/GateActivity.kt in the staged repo), Kotlin CompiledModel, com.google.ai.edge.litert:litert 2.2.0, one process per run after force-stop = cold compile without a program cache; build (environment): run 14 holds 1-7 the run-10 build (sha256 6071dea8...), from hold 9 the per-call builds, the last one _cool (sha256 e22ae9ea...: every call's device time and ms, warm-up count, repetitions, cool_ms; timing reports of holds 10-13 record cool_ms 20000); the app writes ids int32 [1,L] and valid float32 [1,L], runs the signature and reads hidden float32 [1,L,1024], keeping the read-out rows ([decide, *option ends]) for the host pointer head.",
+    "Debug test app com.mlboydaisuke.kev.gate (published copy android/measure/GateActivity.kt in the repo), Kotlin CompiledModel, com.google.ai.edge.litert:litert 2.2.0, one process per run after force-stop = cold compile without a program cache; build (environment): first the build with sha256 6071dea8..., then the per-call builds, the last one (sha256 e22ae9ea...: every call's device time and ms, warm-up count, repetitions, cool_ms; some timing reports record cool_ms 20000); the app writes ids int32 [1,L] and valid float32 [1,L], runs the signature and reads hidden float32 [1,L,1024], keeping the read-out rows ([decide, *option ends]) for the host pointer head.",
     "timed interval per call = writeInt(ids) + writeFloat(valid) + CompiledModel.run + readFloat(hidden) (the GPU run() returns in milliseconds; the compute is waited for in readFloat()). Per-call classification (scripts/r18_burst.py): burst = calls whose nearest-start 2 s sample shows kgsl max_clock_mhz 1300 with thermal_pwrlevel 0 and every CPU policy at its cpuinfo maximum; sustained = the other timed calls (GPU, CPU or both capped). latency_p50_ms = the burst median.",
     "timing mode, run kev_s26_r14_T4_C_gpu_fp32_L2048_timing: set long1805 (row tokens [1805]), 2 warm-up + 6 timed calls, cool_ms 20000 (waited 20085 ms until the kgsl limit and temperature were back: base 43400 m°C, end 43800 m°C). burst 3119.6 ms (n 2), sustained 3121.2 ms (n 4; GPU / CPU / both capped 0 / 0 / 4); lowest kgsl max clock during the run 826 MHz.",
     "ready check before the run: clean; rested 172s since 09:45:26 (clean = thermal status 0, scaling_max_freq == cpuinfo_max_freq on every policy, kgsl thermal_pwrlevel 0).",
@@ -168,7 +168,7 @@
    "ttft_ms": null,
    "peak_mem_mb": null,
    "context_length": null,
-   "signature": "GpuOptions precision=FP32; gate app, gate mode 11 rows",
+   "signature": "GpuOptions precision=FP32; test app, gate mode 11 rows",
    "metrics": {
     "rows": 11.0,
     "finite_rows": 11.0,
@@ -221,7 +221,7 @@
     "tv4_000_max_abs_dp_vs_oracle": 0.0010842829942703247
    },
    "evidence": [
-    "Debug gate app com.mlboydaisuke.kev.gate (published copy android/measure/GateActivity.kt in the staged repo), Kotlin CompiledModel, com.google.ai.edge.litert:litert 2.2.0, one process per run after force-stop = cold compile without a program cache; build (environment): run 14 holds 1-7 the run-10 build (sha256 6071dea8...), from hold 9 the per-call builds, the last one _cool (sha256 e22ae9ea...: every call's device time and ms, warm-up count, repetitions, cool_ms; timing reports of holds 10-13 record cool_ms 20000); the app writes ids int32 [1,L] and valid float32 [1,L], runs the signature and reads hidden float32 [1,L,1024], keeping the read-out rows ([decide, *option ends]) for the host pointer head.",
+    "Debug test app com.mlboydaisuke.kev.gate (published copy android/measure/GateActivity.kt in the repo), Kotlin CompiledModel, com.google.ai.edge.litert:litert 2.2.0, one process per run after force-stop = cold compile without a program cache; build (environment): first the build with sha256 6071dea8..., then the per-call builds, the last one (sha256 e22ae9ea...: every call's device time and ms, warm-up count, repetitions, cool_ms; some timing reports record cool_ms 20000); the app writes ids int32 [1,L] and valid float32 [1,L], runs the signature and reads hidden float32 [1,L,1024], keeping the read-out rows ([decide, *option ends]) for the host pointer head.",
     "gate mode, run kev_s26_r14_G_C_gpu_fp32_L2048_long11_gate: one row per call over the fixture rows (sha256 91a92923efadecdd...); recomputed against the unrounded oracle (C_fp32_L2048_long11: 10 questions without the red-arm row, non-near-tie 10/10, near-tie 0/0). latency_p50_ms = the report's warm median of write + run + readFloat after 5 warm-up rows; a check run, not a speed row.",
     "parity vs the author's torch fp32 oracle (tag kev-1.0; unrounded probs = Kev-0.8B-LiteRT/fixtures/oracle_probs.json); 'near-tie' = oracle top-2 gap <= 0.02; counts in metrics include the red-arm row: argmax 11/11, non-near-tie 11/11, near-tie 0/0 (flips none), max |dp| 0.001501, mean |dp| 0.000437, red arm (red_arm_000 vs oracle tv4_000, one word changed) 0.04769 > 0.02.",
     "output_match true: shared element rule |out - ref| <= max(1e-5, 1e-3*|ref|) computed by this generator from the raw read-out dump against the Mac ai-edge-litert 2.2.0 CPU (8 threads) read-out rows of the same bytes on the same ids: 0 of 51200 values violate (0 of 11 rows), max |d| 2.384e-05, max |d|/|ref| 0.08845; the per-question probabilities against the same Mac CPU run are in metrics (same_bytes_mac_cpu8_*).",

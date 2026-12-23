@@ -3,7 +3,7 @@
   "artifact_sha256": "3ed1e7d4a3429e75a77b7445cbc4ce051aba888104eb254dcede457b5dfc70d9",
   "device": "mac-studio-m4-max",
   "model_id": "granite-4.1-8b-int8",
-  "notes": "Hub litert-community/granite-4.1-8b (upload commit 99579c31). The clean re-measurement of the shipped files (2026-10-15, CPU pass 20:42-21:10 JST, GPU pass 22:05-22:32 JST) = the Hub card's Mac table. litert-lm 0.18.0 CLI benchmark, --cache no, 1024-token prefill / 256 decode / context 2048, one warmup then the mean of 3 iterations; two passes per file in ABBA order (int8, int4, int4, int8), each run in its own quiet window (8 windows released rc=0), the batch with no export or quantize job beside it, the CPU runs behind a RAM gate (reclaimable >= 70 GB x 3) and a swap guard. Cells = the median of the two passes (per-pass values in metrics). GPU = WebGPU on Metal; the verbose run of the same bytes on 2026-10-14 delegated all 7 decoder signatures whole to LITERT_WEBGPU (1860 / 1661 / 1693 nodes) - not printed in these runs, so the delegation cells are null here. The first measurement of 2026-10-14 (not on a quiet machine) is not entered; it is within 0.3-0.7 % (GPU, CPU int4) of these cells.",
+  "notes": "Hub litert-community/granite-4.1-8b (upload commit 99579c31). The clean re-measurement of the shipped files (2026-10-15, CPU pass 20:42-21:10 JST, GPU pass 22:05-22:32 JST) = the Hub card's Mac table. litert-lm 0.18.0 CLI benchmark, --cache no, 1024-token prefill / 256 decode / context 2048, one warmup then the mean of 3 iterations; two passes per file in ABBA order (int8, int4, int4, int8). Cells = the median of the two passes (per-pass values in metrics). GPU = WebGPU on Metal; the verbose run of the same bytes on 2026-10-14 delegated all 7 decoder signatures whole to LITERT_WEBGPU (1860 / 1661 / 1693 nodes) - not printed in these runs, so the delegation cells are null here. The first measurement of 2026-10-14 (not on a quiet machine) is not entered; it is within 0.3-0.7 % (GPU, CPU int4) of these cells.",
   "quantization": "int8 dynamic on linears, float activations; GPU-composite graph (odml.cache_update / odml.runtime_bmm)",
   "results": [
     {
@@ -26,7 +26,7 @@
         "command (both passes): litert-lm benchmark granite-4.1-8b_int8.litertlm --backend cpu -p 1024 -d 256 --max-num-tokens 2048 --runs 3 --cache no",
         "pass 1: prefill 111.22 / decode 9.97 tok/s, TTFT 9.3078 s, init 63.4007 s",
         "pass 2: prefill 109.98 / decode 9.66 tok/s, TTFT 9.415 s, init 65.0144 s",
-        "process footprint (swap guard, 15 s samples, binary GB); swap unchanged"
+        "process footprint (15 s samples, binary GB); swap unchanged"
       ],
       "failure_class": null,
       "full_delegation": null,

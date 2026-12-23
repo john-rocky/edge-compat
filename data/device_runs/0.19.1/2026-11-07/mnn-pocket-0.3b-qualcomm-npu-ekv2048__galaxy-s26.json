@@ -25,7 +25,7 @@
       "evidence": [
         "artifact: litert-community/MNN-Pocket-0.3B `MNN-Pocket-0.3B_qualcomm_npu_ekv2048.litertlm` at main 6ea52447: LFS sha256 e8af457e3d2840a1c5b35f66e7e8bf17d1c88212608f2ec0c374ef01966060a0, 374213768 B (anonymous Hub API tree read 2026-11-07 13:13:06 JST)",
         "runtime: the PyPI litert-lm-api 0.19.1 Android wheel's Python API on the phone (liblitert-lm.so sha256 3bc61c88a5998a41cc0eb35c5b133c14e5635790290839452d35cc936231d903), with the Qualcomm dispatch and compiler-plugin libraries of the LiteRT-LM main 292d4e52c build, byte-identical to the v0.19.1 tag's, QAIRT 2.47.0.260601114230 (QNN JIT libraries); HW cache update on; one engine per prompt set (a QNN compile per process)",
-        "57 / 100 (the source model in bf16 58; paired both / R only / NPU only / neither 51 / 7 / 6 / 36, McNemar p 1.0; cap hits 23; first 40: 24); runs v9-npu-k1a, v9-npu-k1b, v9-npu-k1c, v9-npu-k1d, v9-npu-k1e in holds h1, h2 (l; every run's model_sha256 = the artifact); verdict PASS",
+        "57 / 100 (the source model in bf16 58; paired both / R only / NPU only / neither 51 / 7 / 6 / 36, McNemar p 1.0; cap hits 23; first 40: 24); every run's model_sha256 = the artifact; verdict PASS",
         "Every run ran with the main graph whole on the HTP (prefill_128 1,477 / 1,477 and decode 1,376 / 1,376 ops, each with its DispatchDelegate line); the logs put 2 of 13 nodes of prefill_rope_128, 2 of 12 of decode_rope and 1 of 4 of each embedder on XNNPACK, the rest of those graphs on the CPU kernels"
       ],
       "failure_class": null,
@@ -66,7 +66,7 @@
       "error": null,
       "evidence": [
         "artifact: litert-community/MNN-Pocket-0.3B `MNN-Pocket-0.3B_qualcomm_npu_ekv2048.litertlm` at main 6ea52447: LFS sha256 e8af457e3d2840a1c5b35f66e7e8bf17d1c88212608f2ec0c374ef01966060a0, 374213768 B (anonymous Hub API tree read 2026-11-07 13:13:06 JST)",
-        "L (holds a1, a2) ITEMJSON full texts: items 50, equal 50 (q8 8 / 8, mt 2 / 2, gsm 40 / 40), different 0, missing 0",
+        "(runs a1, a2) full texts compared item by item: items 50, equal 50, different 0, missing 0",
         "every one of the 8 short questions stopped at the stop token (8 to 21 tokens out); in both conversations the third reply recalls the first turn"
       ],
       "failure_class": null,

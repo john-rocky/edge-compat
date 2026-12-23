@@ -23,7 +23,7 @@
       },
       "error": "NONFINITE_STOP model[0] nonfinite_values=193536 of 193536 in 3 fixtures (the reference has 0)",
       "evidence": [
-        "the LiteRT C API runner tools/r3_rt_runner.cc (private; binary sha256 7e7539e5…, built against the 2.3.0 libLiteRt.so); link run with --stop-nonfinite 1: the runner stops after the parity pass when output 0 holds a non-finite value",
+        "a LiteRT C API runner (binary sha256 7e7539e5…, built against the 2.3.0 libLiteRt.so); run with --stop-nonfinite 1: the runner stops after the parity pass when output 0 holds a non-finite value",
         "Status RUNNER_FAILED, verdict NONFINITE, 193536 of 193536 output values NaN over 3 inputs, signature=encode index=0 inputs=1 outputs=1 out0_elems=64512 compile_ms=559.7 fully_accelerated=true",
         "`Replacing 1 out of 1 node(s) with delegate (DispatchDelegate)`, `Context binary (2.44.0) is older than the current SDK (2.50.0)`",
         "LiteRT issue #11038 (the same file bytes, LiteRT 2.2.0 + QAIRT 2.47.0: all NaN)"

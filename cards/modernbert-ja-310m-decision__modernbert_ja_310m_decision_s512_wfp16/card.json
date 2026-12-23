@@ -110,7 +110,7 @@
           },
           "error": null,
           "evidence": [
-            "Debug gate app com.decisionja.gate (android_gate/, Kotlin CompiledModel 2.2.0, Environment with the Qualcomm dispatch/compiler libraries in jniLibs), one process per run, fixture pair ids pushed as JSON, host float16 table lookup (android.util.Half for float16) outside the timed interval; timed interval = input writes + run + output readback per PAIR (one graph call per candidate).",
+            "Debug test app (Kotlin CompiledModel 2.2.0, Environment with the Qualcomm dispatch/compiler libraries in jniLibs), one process per run, fixture pair ids pushed as JSON, host float16 table lookup (android.util.Half for float16) outside the timed interval; timed interval = input writes + run + output readback per PAIR (one graph call per candidate).",
             "conditions: before thermal status 3, battery 44.7 C; after thermal status 3, battery 44.8 C; screen on (FLAG_KEEP_SCREEN_ON), USB powered.",
             "parity vs the reference (the card's transformers snippet, transformers 5.17.0 CPU fp32): same winning candidate on 60/60 questions (3/3 boundary = reference top-1 < 0.9); max |dprob| 0.02017; questions over 0.01: 2.",
             "output_match = shared element rule |out - ref| <= max(1e-5, 1e-3 * |ref|) against the Mac ai-edge-litert 2.1.6 CPU run of the same graph bytes on the same pair ids with the float16 table: 160 violating of 180 compared pair logits, max |d| 0.11835193634033203.",
@@ -154,7 +154,7 @@
           "prefill_tokens_per_s": null,
           "provenance": "measured",
           "runs": true,
-          "signature": "GpuOptions precision=DEFAULT (fp16 kernels); debug gate app com.decisionja.gate; first 60 JNLI requests",
+          "signature": "GpuOptions precision=DEFAULT (fp16 kernels); debug test app; first 60 JNLI requests",
           "total_ops": 1911,
           "ttft_ms": null
         },
@@ -179,7 +179,7 @@
           },
           "error": null,
           "evidence": [
-            "Debug gate app com.decisionja.gate (android_gate/, Kotlin CompiledModel 2.2.0, Environment with the Qualcomm dispatch/compiler libraries in jniLibs), one process per run, fixture pair ids pushed as JSON, host float16 table lookup (android.util.Half for float16) outside the timed interval; timed interval = input writes + run + output readback per PAIR (one graph call per candidate).",
+            "Debug test app (Kotlin CompiledModel 2.2.0, Environment with the Qualcomm dispatch/compiler libraries in jniLibs), one process per run, fixture pair ids pushed as JSON, host float16 table lookup (android.util.Half for float16) outside the timed interval; timed interval = input writes + run + output readback per PAIR (one graph call per candidate).",
             "conditions: before thermal status 3, battery 44.8 C; after thermal status 3, battery 45.0 C; screen on (FLAG_KEEP_SCREEN_ON), USB powered.",
             "parity vs the reference (the card's transformers snippet, transformers 5.17.0 CPU fp32): same winning candidate on 60/60 questions (3/3 boundary = reference top-1 < 0.9); max |dprob| 0.02017; questions over 0.01: 2.",
             "output_match = shared element rule |out - ref| <= max(1e-5, 1e-3 * |ref|) against the Mac ai-edge-litert 2.1.6 CPU run of the same graph bytes on the same pair ids with the float16 table: 160 violating of 180 compared pair logits, max |d| 0.11835193634033203.",
@@ -223,7 +223,7 @@
           "prefill_tokens_per_s": null,
           "provenance": "measured",
           "runs": true,
-          "signature": "GpuOptions precision=FP16; debug gate app com.decisionja.gate; first 60 JNLI requests",
+          "signature": "GpuOptions precision=FP16; debug test app; first 60 JNLI requests",
           "total_ops": 1911,
           "ttft_ms": null
         },
@@ -248,7 +248,7 @@
           },
           "error": null,
           "evidence": [
-            "Debug gate app com.decisionja.gate (android_gate/, Kotlin CompiledModel 2.2.0, Environment with the Qualcomm dispatch/compiler libraries in jniLibs), one process per run, fixture pair ids pushed as JSON, host float16 table lookup (android.util.Half for float16) outside the timed interval; timed interval = input writes + run + output readback per PAIR (one graph call per candidate).",
+            "Debug test app (Kotlin CompiledModel 2.2.0, Environment with the Qualcomm dispatch/compiler libraries in jniLibs), one process per run, fixture pair ids pushed as JSON, host float16 table lookup (android.util.Half for float16) outside the timed interval; timed interval = input writes + run + output readback per PAIR (one graph call per candidate).",
             "conditions: before thermal status 3, battery 44.8 C; after thermal status 3, battery 44.8 C; screen on (FLAG_KEEP_SCREEN_ON), USB powered.",
             "parity vs the reference (the card's transformers snippet, transformers 5.17.0 CPU fp32): same winning candidate on 60/60 questions (3/3 boundary = reference top-1 < 0.9); max |dprob| 0.00446; questions over 0.01: 0.",
             "output_match = shared element rule |out - ref| <= max(1e-5, 1e-3 * |ref|) against the Mac ai-edge-litert 2.1.6 CPU run of the same graph bytes on the same pair ids with the float16 table: 100 violating of 180 compared pair logits, max |d| 0.025213241577148438.",
@@ -292,7 +292,7 @@
           "prefill_tokens_per_s": null,
           "provenance": "measured",
           "runs": true,
-          "signature": "GpuOptions precision=FP16_WITH_FP32_ACCUM; debug gate app com.decisionja.gate; first 60 JNLI requests",
+          "signature": "GpuOptions precision=FP16_WITH_FP32_ACCUM; debug test app; first 60 JNLI requests",
           "total_ops": 1911,
           "ttft_ms": null
         },
@@ -317,7 +317,7 @@
           },
           "error": null,
           "evidence": [
-            "Debug gate app com.decisionja.gate (android_gate/, Kotlin CompiledModel 2.2.0, Environment with the Qualcomm dispatch/compiler libraries in jniLibs), one process per run, fixture pair ids pushed as JSON, host float16 table lookup (android.util.Half for float16) outside the timed interval; timed interval = input writes + run + output readback per PAIR (one graph call per candidate).",
+            "Debug test app (Kotlin CompiledModel 2.2.0, Environment with the Qualcomm dispatch/compiler libraries in jniLibs), one process per run, fixture pair ids pushed as JSON, host float16 table lookup (android.util.Half for float16) outside the timed interval; timed interval = input writes + run + output readback per PAIR (one graph call per candidate).",
             "conditions: before thermal status 0, battery 34.9 C; after thermal status 2, battery 44.8 C; screen on (FLAG_KEEP_SCREEN_ON), USB powered.",
             "parity vs the reference (the card's transformers snippet, transformers 5.17.0 CPU fp32): same winning candidate on 621/621 questions (123/123 boundary = reference top-1 < 0.9); max |dprob| 0.00079; questions over 0.01: 0.",
             "output_match = shared element rule |out - ref| <= max(1e-5, 1e-3 * |ref|) against the Mac ai-edge-litert 2.1.6 CPU run of the same graph bytes on the same pair ids with the float16 table: 0 violating of 2357 compared pair logits, max |d| 3.814697265625e-05.",
@@ -363,7 +363,7 @@
           "prefill_tokens_per_s": null,
           "provenance": "measured",
           "runs": true,
-          "signature": "GpuOptions precision=FP32; debug gate app com.decisionja.gate",
+          "signature": "GpuOptions precision=FP32; debug test app",
           "total_ops": 1911,
           "ttft_ms": null
         },
@@ -388,7 +388,7 @@
           },
           "error": null,
           "evidence": [
-            "Debug gate app com.decisionja.gate (android_gate/, Kotlin CompiledModel 2.2.0, Environment with the Qualcomm dispatch/compiler libraries in jniLibs), one process per run, fixture pair ids pushed as JSON, host float16 table lookup (android.util.Half for float16) outside the timed interval; timed interval = input writes + run + output readback per PAIR (one graph call per candidate).",
+            "Debug test app (Kotlin CompiledModel 2.2.0, Environment with the Qualcomm dispatch/compiler libraries in jniLibs), one process per run, fixture pair ids pushed as JSON, host float16 table lookup (android.util.Half for float16) outside the timed interval; timed interval = input writes + run + output readback per PAIR (one graph call per candidate).",
             "conditions: before thermal status 3, battery 46.5 C; after thermal status 3, battery 47.0 C; screen on (FLAG_KEEP_SCREEN_ON), USB powered.",
             "parity vs the reference (the card's transformers snippet, transformers 5.17.0 CPU fp32): same winning candidate on 621/621 questions (123/123 boundary = reference top-1 < 0.9); max |dprob| 0.01128; questions over 0.01: 1.",
             "output_match = shared element rule |out - ref| <= max(1e-5, 1e-3 * |ref|) against the Mac ai-edge-litert 2.1.6 CPU run of the same graph bytes on the same pair ids with the float16 table: 1332 violating of 2357 compared pair logits, max |d| 0.06473922729492188.",
@@ -435,7 +435,7 @@
           "prefill_tokens_per_s": null,
           "provenance": "measured",
           "runs": true,
-          "signature": "QualcommOptions htpPerformanceMode=BURST, JIT (first compile, no cache); debug gate app com.decisionja.gate",
+          "signature": "QualcommOptions htpPerformanceMode=BURST, JIT (first compile, no cache); debug test app",
           "total_ops": 1,
           "ttft_ms": null
         },

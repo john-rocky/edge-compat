@@ -19,8 +19,8 @@ task: image-text-to-text
 
 | | |
 |---|---|
-| **Tool** | litert-torch (LiteRT-LM fast_vlm bundle: static-NaViT VISION_ENCODER [1,560,560,3]->[1,1600,1152] + VISION_ADAPTER [1,1600,1152]->[1,400,1024] + single-token EMBEDDER + PREFILL_DECODE; the ERNIE-4.5-0.3B decoder re-hosted as a standalone LlamaForCausalLM, cache 4096) (HF card Conversion notes) TODO (the HF card names the converter but not its version; no export log in the sources) |
-| **Command** | `TODO (not recorded in the HF card)` |
+| **Tool** | litert-torch (LiteRT-LM fast_vlm bundle: static-NaViT VISION_ENCODER [1,560,560,3]->[1,1600,1152] + VISION_ADAPTER [1,1600,1152]->[1,400,1024] + single-token EMBEDDER + PREFILL_DECODE; the ERNIE-4.5-0.3B decoder re-hosted as a standalone LlamaForCausalLM, cache 4096) (HF card Conversion notes) not recorded |
+| **Command** | `not recorded` |
 | **Quantization** | decoder shipped fp16 (int4 and integer-compute int8 measurably corrupt transcription on this 0.36B decoder, ~460 MB spent on exactness); vision tower/adapter recipe not stated (HF card Quality + Conversion notes) |
 
 ## Artifacts

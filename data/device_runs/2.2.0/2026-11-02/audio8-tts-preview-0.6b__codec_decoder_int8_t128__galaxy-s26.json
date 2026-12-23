@@ -23,12 +23,12 @@
       },
       "error": null,
       "evidence": [
-        "the LiteRT C API runner a8c_runner (private; binary sha256 8356e891610fd34d…, the same bytes built against the LiteRT v2.2.0 and v2.3.2 headers) driven by a benchmark script, one runner process per run; per call = input write + run + read back of output 0; --cpu-threads 4 on every run and --cpu-fallback 1 on the GPU runs (the Preview Android app's Options(GPU, CPU))",
-        "file measured: codec_decoder_int8_T128.tflite (132429760 B, sha256 8f7bb7d518bf77e33c3a729aeae55d96b79c592b465b60bd9f78f0143619d80b = the Hub LFS oid of litert-community/Audio8-TTS-Preview-0.6b main 56fcb491 (tree read 2026-11-02 14:15:32 JST); the phone's copy read back MATCH",
+        "the LiteRT C API runner a8c_runner (binary sha256 8356e891610fd34d…, the same bytes built against the LiteRT v2.2.0 and v2.3.2 headers) driven by a benchmark script, one runner process per run; per call = input write + run + read back of output 0; --cpu-threads 4 on every run and --cpu-fallback 1 on the GPU runs (Options(GPU, CPU))",
+        "file measured: codec_decoder_int8_T128.tflite (132429760 B, sha256 8f7bb7d518bf77e33c3a729aeae55d96b79c592b465b60bd9f78f0143619d80b = the Hub LFS oid of litert-community/Audio8-TTS-Preview-0.6b main 56fcb491 (tree read 2026-11-02 14:15:32 JST); the phone's copy matched when read back",
         "`Replacing 954 out of 991 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 6 partitions for subgraph 0 (main).`",
-        "Run s1-c-i8-220-clean: a timing run with 3 fixtures (clean; rested 144s since 00:40:38); its outputs equal the Mac CPU's byte for byte (max |d| 0.0); the judge marks it FAIL only because most scored utterances are not in this run (2 of them are), so no bar_pass",
-        "Run s1-c-i8-220-clean 2026-11-02 00:43:03 – 2026-11-02 00:43:38, ready check `clean; rested 144s since 00:40:38`",
-        "`3710.1 ms (8; capped during the timed calls); 3113.0 ms (5; clean gate, first call 2894.0)`",
+        "A timing run with 3 fixtures (clean; rested 144s since 00:40:38); its outputs equal the Mac CPU's byte for byte (max |d| 0.0); only 2 of the scored utterances are in this run, so no bar_pass",
+        "Run 2026-11-02 00:43:03 – 2026-11-02 00:43:38, ready check `clean; rested 144s since 00:40:38`",
+        "`3710.1 ms (8; capped during the timed calls); 3113.0 ms (5; clean check, first call 2894.0)`",
         "thread count corrected 2026-11-08: this runner build passed --cpu-threads under the CPU option name \"cpu_options\"; LiteRT 2.2.0 and 2.3.2 read the name \"xnnpack\" and drop an option under another name without an error, so the CPU work of this run ran on one thread. Read on 2026-11-08: the same runner binaries with the same library (libLiteRt.so 97355a36…) ran one thread on the same two phones (/proc/<pid>/task, CPU time over wall time 0.99), and the fixed runner on four threads gave the same outputs."
       ],
       "failure_class": null,
@@ -68,7 +68,7 @@
       "prefill_tokens_per_s": null,
       "provenance": "measured",
       "runs": true,
-      "signature": "CPU XNNPACK 1 thread; a short timing run started at the clean ready check (rested phone)",
+      "signature": "CPU XNNPACK 1 thread; a short timing run (rested phone)",
       "total_ops": 991,
       "ttft_ms": null
     }

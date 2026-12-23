@@ -3,7 +3,7 @@
   "artifact_sha256": "126a91221cd3af6c3b968d98c3f35e8c48df97b0f57a4eb496dced40fd19aa81",
   "device": "pixel-11-pro",
   "model_id": "d1-omni-2b__d1-omni-2b_audio_t2000_fp16fc",
-  "notes": "d1-Omni-2B (litert-community/d1-Omni-2B-LiteRT main bbbff8de, created 2026-11-02; card license other (lfm1.0), base model LiquidAI/d1-Omni-2B; anonymous Hub API read 2026-11-03T02:46:35+0900): the `audio` graph, bucket `T2000`, form `fp16fc` (the fp16-FC). Hub file `d1-omni-2b_audio_T2000_fp16fc.tflite` 231,822,368 B; artifact_sha256 = its LFS oid = the phone's read-back in each run's hold. Signature `audio`; its I/O as the app read it: inputs mel float32 [1,2000,128], valid float32 [1,2000,1,1] -> outputs features float32 [1,250,2048]. Measured on the Pixel 11 Pro (device holds of runs r7): one result per run, and per timing set in a timing run. output_match is null on every result: the work compares each row with its own Mac Metal fp32 run of the same rows (metrics.vs_mac_metal_fp32_*: max |d| and the smallest cosine over the rows with the same input bytes), not with a CPU reference of the same bytes under the element rule.",
+  "notes": "d1-Omni-2B (litert-community/d1-Omni-2B-LiteRT main bbbff8de, created 2026-11-02; card license other (lfm1.0), base model LiquidAI/d1-Omni-2B; anonymous Hub API read 2026-11-03T02:46:35+0900): the `audio` graph, bucket `T2000`, form `fp16fc`. Hub file `d1-omni-2b_audio_T2000_fp16fc.tflite` 231,822,368 B; artifact_sha256 = its LFS oid = the phone's read-back in each run. Signature `audio`; its I/O as the app read it: inputs mel float32 [1,2000,128], valid float32 [1,2000,1,1] -> outputs features float32 [1,250,2048]. Measured on the Pixel 11 Pro: one result per run, and per timing set in a timing run. output_match is null on every result: each row is compared with its own Mac Metal fp32 run of the same rows (metrics.vs_mac_metal_fp32_*: max |d| and the smallest cosine over the rows with the same input bytes), not with a CPU reference of the same bytes under the element rule.",
   "quantization": null,
   "results": [
     {
@@ -23,7 +23,7 @@
       },
       "error": null,
       "evidence": [
-        "the gate app r10 (com.mlboydaisuke.d1omni.gate, Kotlin CompiledModel on LiteRT 2.2.0 from Maven; APK sha256 0b6d6f70ac0cf4c7…, the APK its run config installs), one app process per run; per call = write every input + CompiledModel.run() + read every output (the app's write_run_read_ms; the GPU's run() returns before the compute ends and the read waits for it)",
+        "the test app (com.mlboydaisuke.d1omni.gate, Kotlin CompiledModel on LiteRT 2.2.0 from Maven; APK sha256 0b6d6f70ac0cf4c7…, the APK its run config installs), one app process per run; per call = write every input + CompiledModel.run() + read every output (the app's write_run_read_ms; the GPU's run() returns before the compute ends and the read waits for it)",
         "file measured: d1-omni-2b_audio_T2000_fp16fc.tflite = litert-community/d1-Omni-2B-LiteRT `d1-omni-2b_audio_T2000_fp16fc.tflite` (231,822,368 B), LFS oid 126a91221cd3af6c3b968d98c3f35e8c48df97b0f57a4eb496dced40fd19aa81 (Hub tree read 2026-11-03T02:46:35+0900); the phone's copy read back equal (MATCH)",
         "(app pid 11311): `11-02 08:29:24.940 11311 11335 I tflite  : Replacing 1037 out of 1037 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 1 partitions for subgraph 0 (main).`",
         "Run c7_auT2000 started 2026-11-02 08:29:23 JST, ready check `clean; rested 9s since 08:29:14; front com.android.systemui (a system app: left alone)`; build Android 17 CD1A.260905.001.B1: `ro.build.fingerprint=google/grizzly/grizzly:17/CD1A.260905.001.B1/16238327:user/release-keys`",
@@ -68,7 +68,7 @@
       "prefill_tokens_per_s": null,
       "provenance": "measured",
       "runs": true,
-      "signature": "CPU XNNPACK 4 threads, weight cache file; gate app r10; gate mode, 1 row(s) of auT2000.json; run r7 hold p7 run c7_auT2000",
+      "signature": "CPU XNNPACK 4 threads, weight cache file; test app; gate mode, 1 row(s) of auT2000.json; run c7_auT2000",
       "total_ops": 1037,
       "ttft_ms": null
     },
@@ -89,7 +89,7 @@
       },
       "error": null,
       "evidence": [
-        "the gate app r10 (com.mlboydaisuke.d1omni.gate, Kotlin CompiledModel on LiteRT 2.2.0 from Maven; APK sha256 0b6d6f70ac0cf4c7…, the APK its run config installs), one app process per run; per call = write every input + CompiledModel.run() + read every output (the app's write_run_read_ms; the GPU's run() returns before the compute ends and the read waits for it)",
+        "the test app (com.mlboydaisuke.d1omni.gate, Kotlin CompiledModel on LiteRT 2.2.0 from Maven; APK sha256 0b6d6f70ac0cf4c7…, the APK its run config installs), one app process per run; per call = write every input + CompiledModel.run() + read every output (the app's write_run_read_ms; the GPU's run() returns before the compute ends and the read waits for it)",
         "file measured: d1-omni-2b_audio_T2000_fp16fc.tflite = litert-community/d1-Omni-2B-LiteRT `d1-omni-2b_audio_T2000_fp16fc.tflite` (231,822,368 B), LFS oid 126a91221cd3af6c3b968d98c3f35e8c48df97b0f57a4eb496dced40fd19aa81 (Hub tree read 2026-11-03T02:46:35+0900); the phone's copy read back equal (MATCH)",
         "(app pid 18720): `11-02 07:47:12.318 18720 18745 I tflite  : Replacing 1037 out of 1037 node(s) with delegate (LITERT_CL) node, yielding 1 partitions for subgraph 0 (main).`",
         "Run g7_auT2000 started 2026-11-02 07:47:11 JST, ready check `clean; rested 11s since 07:46:59; front com.android.systemui (a system app: left alone)`; build Android 17 CD1A.260905.001.B1: `ro.build.fingerprint=google/grizzly/grizzly:17/CD1A.260905.001.B1/16238327:user/release-keys`",
@@ -134,7 +134,7 @@
       "prefill_tokens_per_s": null,
       "provenance": "measured",
       "runs": true,
-      "signature": "GPU (ML Drift OpenCL) precision FP32; gate app r10; gate mode, 1 row(s) of auT2000.json; run r7 hold p7 run g7_auT2000",
+      "signature": "GPU (ML Drift OpenCL) precision FP32; test app; gate mode, 1 row(s) of auT2000.json; run g7_auT2000",
       "total_ops": 1037,
       "ttft_ms": null
     }

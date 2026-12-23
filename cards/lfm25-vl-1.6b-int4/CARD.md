@@ -19,7 +19,7 @@ task: image-text-to-text
 
 | | |
 |---|---|
-| **Tool** | litert-torch export_hf --task image_text_to_text (public mirror hf-to-litertlm lfm_work/convert_lfm25_vl.py + quantize_lfm25_vl.py) 0.9.3 (.venv-vl093: transformers 5.14.1, torch 2.12.1, torchvision 0.27.1) |
+| **Tool** | litert-torch export_hf --task image_text_to_text (hf-to-litertlm lfm_work/convert_lfm25_vl.py + quantize_lfm25_vl.py) 0.9.3 (transformers 5.14.1, torch 2.12.1, torchvision 0.27.1) |
 | **Command** | `python convert_lfm25_vl3b.py ../src_models/lfm25-vl-16b out_vl16b_fp --fp && python quantize_vl.py out_vl16b_fp/model.litertlm LFM2.5-VL-1.6B_int4.litertlm` |
 | **Quantization** | text int4 blockwise-32 OCTAV linears + int8 embedding/lm_head; vision tower int8 dynamic (wi4b32_wi8 + embedder wi8 pass; embedder 537 -> 135 MB) |
 
@@ -47,7 +47,7 @@ Model-level on-device results — measured behavior of this exact artifact on th
 ## Pitfalls
 
 - Vocab split inside one family: the 1.6B and 450M use the old 64k vocab (stop ids 7/2, same as the 1.2B text family), the 3B the 128k one (124900/124895) — verify generation_config before reusing a metadata pbtext across sizes (REPRODUCE.md).
-- Text is the family's best on our checks (8/8 on all four int4/int8 x cpu/gpu configs), but fine-grained shape/counting image fixtures deterministically miss on-device across ALL quant levels including an unquantized test, while the torch reference answers them — with conversion exonerated by experiment (vision+projector tflite vs torch cosine 1.0000; token-identical prompt streams; on-device geometry probes correct; chunk-boundary alignment probe negative). Engine-internal residue; the 3B is unaffected. Card as coarse-understanding/OCR/localization-strong, defer fine shape/counting to the 3B (REPRODUCE.md warning block).
+- Text is the family's best on our checks (8/8 on all four int4/int8 x cpu/gpu configs), but fine-grained shape/counting image fixtures deterministically miss on-device across ALL quant levels including an unquantized test, while the torch reference answers them — with conversion exonerated by experiment (vision+projector tflite vs torch cosine 1.0000; token-identical prompt streams; on-device geometry probes correct; chunk-boundary alignment probe negative). Engine-internal residue; the 3B is unaffected. It is strong at coarse understanding, OCR and localization; for fine shape and counting use the 3B (REPRODUCE.md warning block).
 - Same VLM-bundle mechanics as the 3B: transformers==5.14.1 pin; llm_model_type { lfm2 {} } with bare <image> template; externalized-embedder int8 pass; pack/unpack post-processing (single-tflite tools drop vision sections) (REPRODUCE.md).
 - int4 zero-scale fix found 0 all-zero blocks on this checkpoint (like the 450M and the 1.2B family) — only the 3B/2.6B dense lineage carries the 746k-block signature; run the fix regardless, it is a no-op when clean.
 - iPhone GPU blocked (LiteRT-LM#3129) — iOS runs CPU; Android OpenCL delegates fully (543/543) and macOS GPU is measured on the HF card.

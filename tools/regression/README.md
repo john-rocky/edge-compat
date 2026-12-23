@@ -2,8 +2,8 @@
 
 One litert-lm wheel, every own `.litertlm` chat bundle, the same functional
 suite, one fresh process per check. It answers "does each bundle we ship still
-do what a developer will ask of it on this wheel?" — a question a per-file ship
-gate answers once, on the day of the ship, and never again.
+do what a developer will ask of it on this wheel?" — a question a per-file check before upload
+answers once, on the day of the upload, and never again.
 
 ## Suite v1
 
@@ -46,7 +46,7 @@ never passed: the bundle's default is what an app gets. The Engine gets
 `max_num_tokens = min(1024, Max Context Tokens)` and an engine `cache_dir`
 under the work directory. Timeouts: 900 s per CPU process,
 1800 s per GPU process, counted from the probe's start. Every model run goes
-through `quiet_wait.py`, one process at a time.
+through the wait script set by `--quiet-wait` (or `QUIET_WAIT`), one process at a time.
 
 ## Roles
 
@@ -82,7 +82,7 @@ uv run python tools/regression/summarize.py data/regression/<ver>/<date> --prev 
 - Two timeouts in one bundle record its remaining checks as NA and the run
   moves on. Exit codes: 0 done; 3 = 10 bundles in a row created no engine;
   4 = the free disk would fall under the file's size + 30 GB; 5 = 5 bundles
-  in a row failed to download; 6 = quiet_wait gave up on 3 checks. Without
+  in a row failed to download; 6 = the wait script gave up on 3 checks. Without
   `--only` the code is also written to `<workdir>/logs/full_run.done`.
   `SUMMARY.md` is regenerated after every bundle.
 
@@ -91,14 +91,14 @@ uv run python tools/regression/summarize.py data/regression/<ver>/<date> --prev 
 `.litertlm`; a file added to a litert-community repo needs the per-file
 ownership check, so only a regeneration finds it. `list_bundles.py` (no
 `--check`) regenerates `data/regression/bundles.json` from the shipping
-manifests, the lab cards and the Hub API; a file that left the Hub keeps its
+manifests, the cards and the Hub API; a file that left the Hub keeps its
 row as `hub_missing`, and every row keeps the `bundle_id` it had. A Hub token
 (`HF_TOKEN`, else `$HF_HOME/token`) opens the commit history of gated repos and
 the downloads of their files; it is sent from a header file only (never on a
 command line, in a log or in the list), and private repos it can see are
 skipped.
 
-When a hazard row is added (a new runtime or device hazard), re-run only what
+When a check is added for a new runtime or device hazard, re-run only what
 it touches:
 
 ```sh
@@ -136,7 +136,7 @@ verdicts of the same judge, and `notes` add `, m earlier attempts`.
 
 - `data/regression/bundles.json` — the own-bundle list: live Hub `hub_commit` /
   LFS `sha256` / `size_bytes` per row, kind (chat / chat+vision → suite v1;
-  chat+audio / other → v2), role (Roles above), the lab card that names the
+  chat+audio / other → v2), role (Roles above), the card that names the
   file, the evidence.
 - `data/regression/<wheel>/<YYYY-MM-DD>/<bundle_id>.json` — one result per
   bundle (`schemas/regression_result.schema.json`), and the generated

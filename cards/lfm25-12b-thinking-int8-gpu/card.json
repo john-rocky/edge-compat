@@ -9,7 +9,7 @@
   "benchmarks": [],
   "conversion": {
     "command": "build_int8_gpu.sh",
-    "quantization": "int8 dynamic (linears + embedding via wi8fc; convs float) — GSM8K 77% vs 76% for export-time conv-int8 on this finetune (build_int8_gpu.sh primary pointers)",
+    "quantization": "int8 dynamic (linears + embedding via wi8fc; convs float) — GSM8K 77%",
     "tool": "litert-torch 0.9.3 lineage export + post-hoc ai-edge-quantizer (wi8fc recipe), per build_int8_gpu.sh",
     "tool_version": "same toolchain as the GPU-variant build (0.9.3-lineage GPU-safe ShortConv); quantizer recipe wi8fc"
   },
@@ -82,10 +82,10 @@
           },
           "error": null,
           "evidence": [
-            "pi5 LLM sweep row: `litert-lm benchmark --backend cpu --cpu-thread-count 4 -p 256 -d 256 --runs 1 --cache memory` (wave-2 driver pi5_llm_bench.py; --cache memory rather than the house --cache no, which OOM-kills every >=1.2B file on the 8 GB Pi — equivalence measured on granite-350m int8, +2-3%), 3 invocations per file with cool-down to <=52 C between them, vcgencmd measure_temp + get_throttled logged per invocation, peak RSS polled from /proc; throughput = median of the three invocations (spread in metrics); a row counts as measured only when the real-generation check (`litert-lm run`, degenerate-output check) passed and every invocation exited 0 with get_throttled 0x0",
+            "pi5 LLM sweep row: `litert-lm benchmark --backend cpu --cpu-thread-count 4 -p 256 -d 256 --runs 1 --cache memory` (driver pi5_llm_bench.py; --cache memory rather than --cache no, which OOM-kills every >=1.2B file on the 8 GB Pi — equivalence measured on granite-350m int8, +2-3%), 3 invocations per file with cool-down to <=52 C between them, vcgencmd measure_temp + get_throttled logged per invocation, peak RSS polled from /proc; throughput = median of the three invocations (spread in metrics); a row counts as measured only when the real-generation check (`litert-lm run`, degenerate-output check) passed and every invocation exited 0 with get_throttled 0x0",
             "versions: cpu=Raspberry Pi 5 Model B Rev 1.1, litert-lm=0.16.1, litert-lm-api=0.16.1, platform=Linux-6.18.34+rpt-rpi-2712-aarch64-with-glibc2.41, python=3.13.5",
             "cache mode 'memory'; -p 256 -d 256 --runs 1 --cpu-thread-count 4",
-            "gate ('What is 17 plus 26? Answer with the number only.'): status pass, exit 0, wall 98.5 s, output head '[thought]  Okay, let me see. The question is asking \"What is 17 plus 26? Answer '",
+            "check ('What is 17 plus 26? Answer with the number only.'): status pass, exit 0, wall 98.5 s, output head '[thought]  Okay, let me see. The question is asking \"What is 17 plus 26? Answer '",
             "invocation 0: exit=0 wall_s=108.1 temp 50.5->54.9C throttled=0x0 prefill_tps=75.12 decode_tps=7.03 ttft_s=3.5504 init_s=30.9851 peak_rss_mb=1884",
             "invocation 1: exit=0 wall_s=112.1 temp 51.6->54.3C throttled=0x0 prefill_tps=75.47 decode_tps=7.04 ttft_s=3.534 init_s=30.7704 peak_rss_mb=1893",
             "invocation 2: exit=0 wall_s=112.1 temp 49.9->53.8C throttled=0x0 prefill_tps=74.91 decode_tps=6.99 ttft_s=3.5604 init_s=30.6476 peak_rss_mb=1885"
@@ -132,10 +132,10 @@
     "task": "text-generation"
   },
   "pitfalls": [
-    "The published _int4/_int8 (non-gpu) siblings stall GPU delegation at 536/579 ops on Adreno (0.9.1-era ShortConv INT64 block; 5/12). This _int8_gpu delegates 542/542 on the Galaxy S26 (device_runs 2026-08-25).",
-    "Thinking bundle: the runtime needs the think opener prefilled and the bundle's declared thought channel to show reasoning; gate multi-turn behaviour at sizes where the thinking completes (family records).",
+    "The published _int4/_int8 (non-gpu) files stall GPU delegation at 536/579 ops on Adreno (0.9.1-era ShortConv INT64 block). This _int8_gpu delegates 542/542 on the Galaxy S26 (device_runs 2026-08-25).",
+    "Thinking bundle: the runtime needs the think opener prefilled and the bundle's declared thought channel to show reasoning; check multi-turn behaviour at sizes where the thinking completes.",
     "add_executor_metadata is required after post-hoc quantization (0.9.3 emits no ExecutorMetadataProto; litert-lm >=0.15 needs it) (build_int8_gpu.sh).",
-    "One arm of the 08-25 Mac Metal sieve refused engine creation for a JP/Thinking variant while S26 OpenCL passed the same file — see before quoting Mac Metal numbers for this family."
+    "In one Mac Metal run of 08-25, engine creation was refused for a JP/Thinking variant while S26 OpenCL passed the same file."
   ],
   "schema_version": "1.2"
 }

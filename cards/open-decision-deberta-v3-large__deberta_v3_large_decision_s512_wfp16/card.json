@@ -165,7 +165,7 @@
           },
           "error": null,
           "evidence": [
-            "Debug gate app com.decision.gate (android_gate/, Kotlin CompiledModel 2.2.0, Environment with the Qualcomm dispatch/compiler libraries in jniLibs), one process per run, fixture ids + spans pushed as JSON, host fp16 table lookup (android.util.Half) outside the timed interval; timed interval = input writes + run + output readback per request.",
+            "Debug test app (Kotlin CompiledModel 2.2.0, Environment with the Qualcomm dispatch/compiler libraries in jniLibs), one process per run, fixture ids + spans pushed as JSON, host fp16 table lookup (android.util.Half) outside the timed interval; timed interval = input writes + run + output readback per request.",
             "conditions: before thermal status 0, battery 31.0 C; after thermal status 3, battery 44.9 C; screen on (FLAG_KEEP_SCREEN_ON), USB powered, no cool-start wait (the S26 came warm from the earlier runs where stated in notes).",
             "parity vs the author's implementation (CPU fp32 typed_decisions package): same winning option on 1302/1302 questions (754/754 boundary = reference top-1 < 0.9); max |dprob| at T=1.05 0.00083; questions over 0.01: 0.",
             "output_match = shared element rule |out - ref| <= max(1e-5, 1e-3 * |ref|) against the Mac ai-edge-litert 2.1.6 CPU run of the same graph bytes on the same ids: 0 violating of 9741 compared option logits, max |d| 5.0067901611328125e-05.",
@@ -208,7 +208,7 @@
           "prefill_tokens_per_s": null,
           "provenance": "measured",
           "runs": true,
-          "signature": "GpuOptions precision=FP32; debug gate app com.decision.gate",
+          "signature": "GpuOptions precision=FP32; a debug test app",
           "total_ops": 1785,
           "ttft_ms": null
         },
@@ -655,7 +655,7 @@
             "10-02 00:04:36.457  8191  8232 I litert  : [compiler_plugin.cc:741] Partitioned subgraph<0>, selected 1785 ops, from a total of 1785 ops. resulted in 1 partitions.",
             "10-02 00:06:09.641  8191  8232 F libc    : Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 8232 (DecisionGate), pid 8191 (m.decision.gate)",
             "10-02 00:06:10.931  8449  8449 F DEBUG   : Abort message: 'Scudo ERROR: internal map failure (error desc=Out of memory)'",
-            "10-02 00:06:10.931  8449  8449 F DEBUG   :       #17 pc 00000000030ec050  /data/app/~~5uBIgH4pC_a1qEFiEYN5MQ==/com.decision.gate-coUwnWQN9ARmSXz4TteWHw==/lib/arm64/libQnnHtpPrepare.so (GraphPrepare::sequencing_stage(VtcmCacheInstance&, int&, bool, std::__ndk1::vector<hnnx::tagx<1u>, std::__ndk1::all"
+            "10-02 00:06:10.931  8449  8449 F DEBUG   :       #17 pc 00000000030ec050  /data/app/~~5uBIgH4pC_a1qEFiEYN5MQ==/<app>-coUwnWQN9ARmSXz4TteWHw==/lib/arm64/libQnnHtpPrepare.so (GraphPrepare::sequencing_stage(VtcmCacheInstance&, int&, bool, std::__ndk1::vector<hnnx::tagx<1u>, std::__ndk1::all"
           ],
           "failure_class": "engine_create_failed",
           "full_delegation": null,
@@ -673,7 +673,7 @@
           "prefill_tokens_per_s": null,
           "provenance": "measured",
           "runs": false,
-          "signature": "QualcommOptions htpPerformanceMode=BURST, JIT (no AOT); debug gate app com.decision.gate",
+          "signature": "QualcommOptions htpPerformanceMode=BURST, JIT (no AOT); a debug test app",
           "total_ops": null,
           "ttft_ms": null
         },
@@ -689,7 +689,7 @@
     "task": "typed decisions (state + choice / score / noul questions -> one calibrated distribution per question; text-classification)"
   },
   "pitfalls": [
-    "Run the GPU with explicit FP32 precision (GpuOptions precision = FP32 on Android, enforce_f32=True in Python). At the default precision every output is non-finite on Mac Metal (the attention mask constant -3.4e38 is -inf in fp16) and, on the Galaxy S26 with a finite-mask build, finite but wrong (216/274 answers).",
+    "Run the GPU with explicit FP32 precision (GpuOptions precision = FP32 on Android, enforce_f32=True in Python). At the default precision every output is non-finite on Mac Metal (the attention mask constant -3.4e38 is -inf in fp16).",
     "In fp16 computation two parts fail: the mask constant (NaN) and the LayerNorm sums of squares (1024 x 28.5^2 overflows fp16). The card documents the fp32-exact fix (-1e4 mask + SafeLayerNorm 2^-3); it is not applied to the shipped graphs, and the resulting NPU graph is not shipped (274/276 answers on the S26 Hexagon NPU at 110 ms).",
     "The S512 graph cannot be JIT-compiled for the Galaxy S26 NPU (Hexagon HTP prepare runs out of host memory 94 s in); the S256 graph compiles in 170-200 s as one DispatchDelegate node.",
     "Host contract: [CLS] [STATE] state[:256] ([Q] instructions ([OPT] option)+)+ [SEP] from the source tokenizer.json (keep the Precompiled charsmap; spm.model differs on exotic characters); the state is cut at 256 tokens, the sequence must fit the window (512) and the options the 128 slots; q_routing / o_routing rows are 1/len over the question / option text tokens; softmax at temperature 1.05 within each question.",

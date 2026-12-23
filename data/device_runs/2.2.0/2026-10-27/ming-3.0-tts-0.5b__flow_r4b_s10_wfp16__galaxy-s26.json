@@ -23,7 +23,7 @@
       },
       "error": null,
       "evidence": [
-        "harness: release APK sha256 20c7f77b1fd667ad6526ca8ae90194c5c1b1d45089293196e0125105b3d32d44, self-test run bench_Q4D16 (hold 1)",
+        "harness: release APK sha256 20c7f77b1fd667ad6526ca8ae90194c5c1b1d45089293196e0125105b3d32d44, self-test run bench_Q4D16",
         "bench: placement 'Q4D16: prefill NPU, step NPU, flow NPU, agg NPU, dec NPU (dec_c16_wfp16.tflite)', RTFx median 1.3469 (timed reps 1.3577 / 1.3315 / 1.3469), TTFA 1104.4 ms, frame 57.5 ms median / 58.2 ms mean (lm 15.7 + flow 37.0 + agg 4.9), decoder 22.0 ms per call, 111 latents = 8.88 s of audio",
         "conditions (timed reps): thermal 1, kgsl cap 1300 MHz; thermal 1, kgsl cap 1300 MHz; thermal 1, kgsl cap 1300 MHz",
         "memory after load: VmHWM 4752 MiB (/proc/self/status kB / 1024)",
@@ -66,7 +66,7 @@
       "prefill_tokens_per_s": null,
       "provenance": "measured",
       "runs": true,
-      "signature": "the app's optional faster placement (every graph on the NPU, decoder on its own thread); Android sample app ming3tts, release APK sha256 20c7f77b1fd6; this graph Hexagon HTP through the Qualcomm compiler plugin's JIT, QualcommOptions BURST; E5 bench in the app's host loop with playback, 1 warm-up + 3 timed after the ready check (hold 1)",
+      "signature": "the app's optional faster placement (every graph on the NPU, decoder on its own thread); Android sample app ming3tts, release APK sha256 20c7f77b1fd6; this graph Hexagon HTP through the Qualcomm compiler plugin's JIT, QualcommOptions BURST; E5 bench in the app's host loop with playback, 1 warm-up + 3 timed after the ready check",
       "total_ops": 2834,
       "ttft_ms": null
     },
@@ -87,7 +87,7 @@
       },
       "error": null,
       "evidence": [
-        "harness: release APK sha256 20c7f77b1fd667ad6526ca8ae90194c5c1b1d45089293196e0125105b3d32d44, self-test run chain_Q4D16 (hold 1)",
+        "harness: release APK sha256 20c7f77b1fd667ad6526ca8ae90194c5c1b1d45089293196e0125105b3d32d44, self-test run chain_Q4D16",
         "chain: 10/10 PASS (paired 4), worst HNR diff -0.828 dB (line 1 dB), worst 4-12 kHz band diff +1.219 dB (line 1.5 dB), speaker cos >= 0.9657 (CAM++), latent corr >= 0.473, openai/whisper-large-v3 WER / CER not worse than the reference's on 10",
         "reference: the upstream code (GitHub inclusionAI/Ming-3.0-tts 028c1eac) on the Mac CPU in float32, seed 1895, cfg 2.0, the same text, voice and noise list; HNR on voiced frames paired when the lengths are equal, else each waveform's own voiced frames (the pre-registered line)",
         "ui_default.logcat.txt: 10-27 12:22:48.345 12519 12549 I litert  : [compiler_plugin.cc:741] Partitioned subgraph<0>, selected 2834 ops, from a total of 2834 ops. resulted in 1 partitions.",
@@ -116,7 +116,7 @@
       "prefill_tokens_per_s": null,
       "provenance": "measured",
       "runs": true,
-      "signature": "the app's optional faster placement (every graph on the NPU, decoder on its own thread); Android sample app ming3tts, release APK sha256 20c7f77b1fd6; this graph Hexagon HTP through the Qualcomm compiler plugin's JIT, QualcommOptions BURST; free-running chain of 10 sentences with the reference noise against the PyTorch float32 reference (hold 1)",
+      "signature": "the app's optional faster placement (every graph on the NPU, decoder on its own thread); Android sample app ming3tts, release APK sha256 20c7f77b1fd6; this graph Hexagon HTP through the Qualcomm compiler plugin's JIT, QualcommOptions BURST; free-running chain of 10 sentences with the reference noise against the PyTorch float32 reference",
       "total_ops": 2834,
       "ttft_ms": null
     },
@@ -137,7 +137,7 @@
       },
       "error": null,
       "evidence": [
-        "harness: Android sample app ming3tts (zoo ming3tts/app), release APK sha256 20c7f77b1fd667ad6526ca8ae90194c5c1b1d45089293196e0125105b3d32d44, LiteRT 2.2.0 Kotlin CompiledModel, self-test run graphs_Q4D16 (hold 1)",
+        "harness: Android sample app ming3tts (zoo ming3tts/app), release APK sha256 20c7f77b1fd667ad6526ca8ae90194c5c1b1d45089293196e0125105b3d32d44, LiteRT 2.2.0 Kotlin CompiledModel, self-test run graphs_Q4D16",
         "flow: latent corr 0.999997579 (line 0.99), max|diff| 0.00546598 -> PASS",
         "ui_default.logcat.txt: 10-27 12:22:48.345 12519 12549 I litert  : [compiler_plugin.cc:741] Partitioned subgraph<0>, selected 2834 ops, from a total of 2834 ops. resulted in 1 partitions.",
         "10-27 12:26:31.360 15375 15396 I tflite  : Replacing 1 out of 1 node(s) with delegate (DispatchDelegate) node, yielding 1 partitions for subgraph 0 (main).",
@@ -161,7 +161,7 @@
       "prefill_tokens_per_s": null,
       "provenance": "measured",
       "runs": true,
-      "signature": "the app's optional faster placement (every graph on the NPU, decoder on its own thread); Android sample app ming3tts, release APK sha256 20c7f77b1fd6; this graph Hexagon HTP through the Qualcomm compiler plugin's JIT, QualcommOptions BURST; one-call graph check against the same graph's float32 export on the Mac CPU (LiteRT 2.2.0), the device fixture of sentence E2 (hold 1)",
+      "signature": "the app's optional faster placement (every graph on the NPU, decoder on its own thread); Android sample app ming3tts, release APK sha256 20c7f77b1fd6; this graph Hexagon HTP through the Qualcomm compiler plugin's JIT, QualcommOptions BURST; one-call graph check against the same graph's float32 export on the Mac CPU (LiteRT 2.2.0), the device fixture of sentence E2",
       "total_ops": 2834,
       "ttft_ms": null
     },
@@ -182,7 +182,7 @@
       },
       "error": null,
       "evidence": [
-        "harness: release APK sha256 c3ff18ba62f4be5e710777adcf66a65931a15ce7abf37a010b4de698e5b4707b, self-test run bench_Q2D16 (hold D1)",
+        "harness: release APK sha256 c3ff18ba62f4be5e710777adcf66a65931a15ce7abf37a010b4de698e5b4707b, self-test run bench_Q2D16",
         "bench: placement 'Q2D16: lm GPU FP32, flow NPU, agg GPU FP32, dec GPU (dec_c16_wfp16.tflite)', RTFx median 0.9278 (timed reps 0.9278 / 0.9311 / 0.9172), TTFA 1870.0 ms, frame 78.1 ms median / 81.5 ms mean (lm 31.5 + flow 36.7 + agg 9.8), decoder 110.5 ms per call, 111 latents = 8.88 s of audio",
         "conditions (timed reps): thermal 1, kgsl cap 902 MHz; thermal 1, kgsl cap 902 MHz; thermal 1, kgsl cap 902 MHz",
         "memory after load: VmHWM 4747 MiB (/proc/self/status kB / 1024)",
@@ -225,7 +225,7 @@
       "prefill_tokens_per_s": null,
       "provenance": "measured",
       "runs": true,
-      "signature": "the default placement (language model and aggregator on the GPU at FP32, flow on the NPU, decoder on the GPU at the default precision on its own thread); Android sample app ming3tts, release APK sha256 c3ff18ba62f4; this graph Hexagon HTP through the Qualcomm compiler plugin's JIT, QualcommOptions BURST; E5 bench in the app's host loop with playback, 1 warm-up + 3 timed after the ready check (hold D1)",
+      "signature": "the default placement (language model and aggregator on the GPU at FP32, flow on the NPU, decoder on the GPU at the default precision on its own thread); Android sample app ming3tts, release APK sha256 c3ff18ba62f4; this graph Hexagon HTP through the Qualcomm compiler plugin's JIT, QualcommOptions BURST; E5 bench in the app's host loop with playback, 1 warm-up + 3 timed after the ready check",
       "total_ops": 2834,
       "ttft_ms": null
     },
@@ -246,7 +246,7 @@
       },
       "error": null,
       "evidence": [
-        "harness: release APK sha256 c3ff18ba62f4be5e710777adcf66a65931a15ce7abf37a010b4de698e5b4707b, self-test run chain_Q2D16 (hold D1)",
+        "harness: release APK sha256 c3ff18ba62f4be5e710777adcf66a65931a15ce7abf37a010b4de698e5b4707b, self-test run chain_Q2D16",
         "chain: 10/10 PASS (paired 6), worst HNR diff -0.768 dB (line 1 dB), worst 4-12 kHz band diff +1.279 dB (line 1.5 dB), speaker cos >= 0.9783 (CAM++), latent corr >= 0.650, openai/whisper-large-v3 WER / CER not worse than the reference's on 10",
         "reference: the upstream code (GitHub inclusionAI/Ming-3.0-tts 028c1eac) on the Mac CPU in float32, seed 1895, cfg 2.0, the same text, voice and noise list; HNR on voiced frames paired when the lengths are equal, else each waveform's own voiced frames (the pre-registered line)",
         "jit_Q2.logcat.txt: 10-27 09:56:34.043 24686 24711 I litert  : [compiler_plugin.cc:741] Partitioned subgraph<0>, selected 2834 ops, from a total of 2834 ops. resulted in 1 partitions.",
@@ -275,7 +275,7 @@
       "prefill_tokens_per_s": null,
       "provenance": "measured",
       "runs": true,
-      "signature": "the default placement (language model and aggregator on the GPU at FP32, flow on the NPU, decoder on the GPU at the default precision on its own thread); Android sample app ming3tts, release APK sha256 c3ff18ba62f4; this graph Hexagon HTP through the Qualcomm compiler plugin's JIT, QualcommOptions BURST; free-running chain of 10 sentences with the reference noise against the PyTorch float32 reference (hold D1)",
+      "signature": "the default placement (language model and aggregator on the GPU at FP32, flow on the NPU, decoder on the GPU at the default precision on its own thread); Android sample app ming3tts, release APK sha256 c3ff18ba62f4; this graph Hexagon HTP through the Qualcomm compiler plugin's JIT, QualcommOptions BURST; free-running chain of 10 sentences with the reference noise against the PyTorch float32 reference",
       "total_ops": 2834,
       "ttft_ms": null
     },
@@ -296,7 +296,7 @@
       },
       "error": null,
       "evidence": [
-        "harness: Android sample app ming3tts (zoo ming3tts/app), release APK sha256 c3ff18ba62f4be5e710777adcf66a65931a15ce7abf37a010b4de698e5b4707b, LiteRT 2.2.0 Kotlin CompiledModel, self-test run graphs_Q2D16 (hold D1)",
+        "harness: Android sample app ming3tts (zoo ming3tts/app), release APK sha256 c3ff18ba62f4be5e710777adcf66a65931a15ce7abf37a010b4de698e5b4707b, LiteRT 2.2.0 Kotlin CompiledModel, self-test run graphs_Q2D16",
         "flow: latent corr 0.999997579 (line 0.99), max|diff| 0.00546598 -> PASS",
         "jit_Q2.logcat.txt: 10-27 09:56:34.043 24686 24711 I litert  : [compiler_plugin.cc:741] Partitioned subgraph<0>, selected 2834 ops, from a total of 2834 ops. resulted in 1 partitions.",
         "10-27 09:57:28.088 25282 25302 I tflite  : Replacing 1 out of 1 node(s) with delegate (DispatchDelegate) node, yielding 1 partitions for subgraph 0 (main).",
@@ -320,7 +320,7 @@
       "prefill_tokens_per_s": null,
       "provenance": "measured",
       "runs": true,
-      "signature": "the default placement (language model and aggregator on the GPU at FP32, flow on the NPU, decoder on the GPU at the default precision on its own thread); Android sample app ming3tts, release APK sha256 c3ff18ba62f4; this graph Hexagon HTP through the Qualcomm compiler plugin's JIT, QualcommOptions BURST; one-call graph check against the same graph's float32 export on the Mac CPU (LiteRT 2.2.0), the device fixture of sentence E2 (hold D1)",
+      "signature": "the default placement (language model and aggregator on the GPU at FP32, flow on the NPU, decoder on the GPU at the default precision on its own thread); Android sample app ming3tts, release APK sha256 c3ff18ba62f4; this graph Hexagon HTP through the Qualcomm compiler plugin's JIT, QualcommOptions BURST; one-call graph check against the same graph's float32 export on the Mac CPU (LiteRT 2.2.0), the device fixture of sentence E2",
       "total_ops": 2834,
       "ttft_ms": null
     }

@@ -21,10 +21,10 @@
       },
       "error": null,
       "evidence": [
-        "pi5 LLM sweep row: `litert-lm benchmark --backend cpu --cpu-thread-count 4 -p 256 -d 256 --runs 1 --cache memory` (wave-2 driver pi5_llm_bench.py; --cache memory rather than the house --cache no, which OOM-kills every >=1.2B file on the 8 GB Pi — equivalence measured on granite-350m int8, +2-3%), 3 invocations per file with cool-down to <=52 C between them, vcgencmd measure_temp + get_throttled logged per invocation, peak RSS polled from /proc; throughput = median of the three invocations (spread in metrics); a row counts as measured only when the real-generation check (`litert-lm run`, degenerate-output check) passed and every invocation exited 0 with get_throttled 0x0",
+        "pi5 LLM sweep row: `litert-lm benchmark --backend cpu --cpu-thread-count 4 -p 256 -d 256 --runs 1 --cache memory` (driver pi5_llm_bench.py; --cache memory rather than --cache no, which OOM-kills every >=1.2B file on the 8 GB Pi — equivalence measured on granite-350m int8, +2-3%), 3 invocations per file with cool-down to <=52 C between them, vcgencmd measure_temp + get_throttled logged per invocation, peak RSS polled from /proc; throughput = median of the three invocations (spread in metrics); a row counts as measured only when the real-generation check (`litert-lm run`, degenerate-output check) passed and every invocation exited 0 with get_throttled 0x0",
         "versions: cpu=Raspberry Pi 5 Model B Rev 1.1, litert-lm=0.16.1, litert-lm-api=0.16.1, platform=Linux-6.18.34+rpt-rpi-2712-aarch64-with-glibc2.41, python=3.13.5",
         "cache mode 'memory'; -p 256 -d 256 --runs 1 --cpu-thread-count 4",
-        "gate ('What is 17 plus 26? Answer with the number only.'): status pass, exit 0, wall 306.0 s, output head \"[thought] I need to add 17 and 26 together. \\n\\nFirst, I'll add the units digits: \"",
+        "check ('What is 17 plus 26? Answer with the number only.'): status pass, exit 0, wall 306.0 s, output head \"[thought] I need to add 17 and 26 together. \\n\\nFirst, I'll add the units digits: \"",
         "invocation 0: exit=0 wall_s=522.3 temp 48.3->53.8C throttled=0x0 prefill_tps=10.41 decode_tps=1.73 ttft_s=29.8071 init_s=111.3886 peak_rss_mb=5509",
         "invocation 1: exit=0 wall_s=506.3 temp 49.9->53.8C throttled=0x0 prefill_tps=10.99 decode_tps=1.76 ttft_s=28.2533 init_s=111.3452 peak_rss_mb=5511",
         "invocation 2: exit=0 wall_s=506.3 temp 49.9->54.3C throttled=0x0 prefill_tps=11.01 decode_tps=1.77 ttft_s=28.1467 init_s=111.5353 peak_rss_mb=5497"

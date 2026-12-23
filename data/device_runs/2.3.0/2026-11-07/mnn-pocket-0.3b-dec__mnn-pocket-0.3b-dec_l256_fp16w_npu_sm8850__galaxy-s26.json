@@ -3,7 +3,7 @@
   "artifact_sha256": "b5c25051c96cc5f396b1f017bc4823afc9c2df0353687ca609218c1589d3350a",
   "device": "galaxy-s26",
   "model_id": "mnn-pocket-0.3b-dec__mnn-pocket-0.3b-dec_l256_fp16w_npu_sm8850",
-  "notes": "mnn-pocket-0.3b-dec_L256_fp16w_npu_SM8850.tflite of litert-community/MNN-Pocket-0.3B-Dec-LiteRT (taobao-mnn/MNN-Pocket-0.3B-Dec, Apache-2.0; the source model's LoRA folded in, linear-layer weights stored as float16): the Qualcomm NPU form compiled ahead of time for the SM8850 (a DISPATCH_OP holding the QAIRT 2.50 context), requests of up to 256 tokens; takes the token embeddings [1,256,896], the rotary tables and the attention mask, returns the hidden states after the final norm (the host reads the answers). Hub main 92110e85 (the tree at that commit): LFS sha256 and size = artifact_sha256 (498,327,576 B), the bytes every record's run read back. Phone rows: the C++ runner on LiteRT 2.3.0's C API (one process per run; the host's inputs computed on the Mac), the run records with their run directories (input list, read-back, setup, clock samples). The line (pre-registered): against the reference (the source model's inference.py, float32 CPU, one thread), the winner equal on every question whose reference top two are more than 0.02 apart, max |Δp| <= 0.02, mean |Δp| <= 0.002, the control above 0.02 where the file holds it, the hidden state finite; on a phone the winner also equals the same file's on the Mac CPU, on an NPU one partition holds every op; a runtime passes on a device only when it passes on every file it ran (metrics arm_files_run / arm_files_passed). output_match stays null: the line is against that reference, not the shared element tolerance against a CPU run of the same bytes.",
+  "notes": "mnn-pocket-0.3b-dec_L256_fp16w_npu_SM8850.tflite of litert-community/MNN-Pocket-0.3B-Dec-LiteRT (taobao-mnn/MNN-Pocket-0.3B-Dec, Apache-2.0; the source model's LoRA folded in, linear-layer weights stored as float16): the Qualcomm NPU form compiled ahead of time for the SM8850 (a DISPATCH_OP holding the QAIRT 2.50 context), requests of up to 256 tokens; takes the token embeddings [1,256,896], the rotary tables and the attention mask, returns the hidden states after the final norm (the host reads the answers). Hub main 92110e85 (the tree at that commit): LFS sha256 and size = artifact_sha256 (498,327,576 B), the bytes every record's run read back. Phone rows: the C++ runner on LiteRT 2.3.0's C API (one process per run; the host's inputs computed on the Mac). The pass bar (pre-registered): against the reference (the source model's inference.py, float32 CPU, one thread), the winner equal on every question whose reference top two are more than 0.02 apart, max |Δp| <= 0.02, mean |Δp| <= 0.002, the control above 0.02 where the file holds it, the hidden state finite; on a phone the winner also equals the same file's on the Mac CPU, on an NPU one partition holds every op; a runtime passes on a device only when it passes on every file it ran (metrics arm_files_run / arm_files_passed). output_match stays null: the pass bar compares with that reference, not with a CPU run of the same bytes under the shared element tolerance.",
   "quantization": "fp16 linear-layer weights",
   "results": [
     {
@@ -64,7 +64,7 @@
       "prefill_tokens_per_s": null,
       "provenance": "measured",
       "runs": true,
-      "signature": "the line: 61 questions of the L256 set against the source model's reference; the C-API runner build 7e7539e5 (LiteRT 2.3.0), Qualcomm HTP, the SM8850 context compiled ahead of time on the Mac, HTP performance mode Burst",
+      "signature": "check: 61 questions of the L256 set against the source model's reference; the C-API runner (LiteRT 2.3.0), Qualcomm HTP, the SM8850 context compiled ahead of time on the Mac, HTP performance mode Burst",
       "total_ops": 2600,
       "ttft_ms": null
     },
@@ -120,7 +120,7 @@
       "prefill_tokens_per_s": null,
       "provenance": "measured",
       "runs": true,
-      "signature": "timing: `default_request` (inference.py's DEFAULT_REQUEST) (85 tokens, 3 questions), the median of 20 calls after 5 warm-up calls in one process, a call = write the four inputs, run, read `hidden` back; the C-API runner build 7e7539e5 (LiteRT 2.3.0), Qualcomm HTP, the SM8850 context compiled ahead of time on the Mac, HTP performance mode Burst",
+      "signature": "timing: `default_request` (inference.py's DEFAULT_REQUEST) (85 tokens, 3 questions), the median of 20 calls after 5 warm-up calls in one process, a call = write the four inputs, run, read `hidden` back; the C-API runner (LiteRT 2.3.0), Qualcomm HTP, the SM8850 context compiled ahead of time on the Mac, HTP performance mode Burst",
       "total_ops": 2600,
       "ttft_ms": null
     },
@@ -176,7 +176,7 @@
       "prefill_tokens_per_s": null,
       "provenance": "measured",
       "runs": true,
-      "signature": "timing: `readme_request` (the source model card's example) (60 tokens, 1 question), the median of 20 calls after 5 warm-up calls in one process, a call = write the four inputs, run, read `hidden` back; the C-API runner build 7e7539e5 (LiteRT 2.3.0), Qualcomm HTP, the SM8850 context compiled ahead of time on the Mac, HTP performance mode Burst",
+      "signature": "timing: `readme_request` (the source model card's example) (60 tokens, 1 question), the median of 20 calls after 5 warm-up calls in one process, a call = write the four inputs, run, read `hidden` back; the C-API runner (LiteRT 2.3.0), Qualcomm HTP, the SM8850 context compiled ahead of time on the Mac, HTP performance mode Burst",
       "total_ops": 2600,
       "ttft_ms": null
     }

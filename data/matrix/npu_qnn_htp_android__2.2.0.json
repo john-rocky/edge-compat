@@ -34,7 +34,7 @@
       "provenance": "measured",
       "rewrite_hints": [
         {
-          "expected_effect": "measured on an 8-block sibling of the same model (static-range, 1,049,127,458 B, sha256 7083ec20…): 'Partitioned subgraph<0>, selected 637 ops, from a total of 637 ops. resulted in 1 partitions.' (subgraph<1> 649 of 649), '1 compiler plugins were applied successfully: Qualcomm compiler plugin (ver 0.1.0)', 'Replacing 1 out of 1 node(s) with delegate (DispatchDelegate)' for prefill_64 and decode; the full 4B static-range graph was also taken whole (6,493 and 5,855 ops, 1 partition each) but its on-phone compile then ran the phone's free memory down from 6.93 to 0.92 GB in 9 s (the harness's 1,000,000 kB guard), so the published files carry no NPU form",
+          "expected_effect": "in measurements of static-range graphs of this model the NPU took each signature whole in one partition, but the full 4B graph's on-phone compile ran the phone's free memory down, so the published files carry no NPU form",
           "rewrite": "a static-range quantized (SRQ) graph: int16 activations and int8 weights, so every FULLY_CONNECTED reads and writes quantized tensors (litert-torch export_hf's npu_export stages 1-3)",
           "symptom": "a dynamic-range int8 LLM bundle (float activations, int8 weights) splits into hundreds of NPU partitions per signature (444 / 444 / 394) and its on-phone JIT compile does not finish in 300 s; the run never reaches generation"
         }
@@ -55,7 +55,7 @@
       "evidence": {
         "date": "2026-10-29",
         "litert_version": "2.2.0",
-        "source_model": "LiquidAI/LFM3-VL-2B @f83d2b0a: the unpublished probe = a tiny LFM3 decoder with every FULLY_CONNECTED at int16 weights (54,554,374 B bundle, deleted later; the published file has no NPU graph)"
+        "source_model": "LiquidAI/LFM3-VL-2B @f83d2b0a: a small test graph (a tiny LFM3 decoder with every FULLY_CONNECTED at int16 weights), not a file of the model's repository"
       },
       "op": "FULLY_CONNECTED",
       "provenance": "measured",

@@ -11,7 +11,7 @@
     "command": "convert_granite4h.py (hf-to-litertlm, 2026-08-25; invocation not stated in the card) (card L50)",
     "quantization": "fp16 weights (convs/SSM fp32) (card L37)",
     "tool": "hf-to-litertlm, family recipe (2026-08-25) (card L49-L50)",
-    "tool_version": "TODO (the card names the converter but not its version)"
+    "tool_version": "not recorded"
   },
   "cross_runtime": [],
   "delegation": null,

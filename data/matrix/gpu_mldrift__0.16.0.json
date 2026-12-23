@@ -30,7 +30,7 @@
       "status": "fallback"
     },
     {
-      "conditions": "delegate error: Updated_slice shape must be less or equal to the array to update — triggered by a benchmark token config exceeding the KV bounds (updated_slice 18102464 vs array 1825664); the correctly-sized sibling run on the same day did not report this op, so this is the constraint's violation face, not a blanket unsupport",
+      "conditions": "delegate error: Updated_slice shape must be less or equal to the array to update — triggered by a benchmark token config exceeding the KV bounds (updated_slice 18102464 vs array 1825664); the correctly-sized related run on the same day did not report this op, so this is the constraint's violation face, not a blanket unsupport",
       "evidence": {
         "date": "2026-08-23",
         "litert_version": "0.16.0",

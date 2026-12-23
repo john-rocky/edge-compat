@@ -3,7 +3,7 @@
   "artifact_sha256": "c5f39b4191926786c3e6668b62af4d6eb15248dfc7a5348252a9b406f33f2108",
   "device": "mac-studio-m4-max",
   "model_id": "qwen3-0.6b",
-  "notes": "Registry (2026-10-19/20): the published file (litert-community/Qwen3-0.6B at e6687177, 613,722,264 B; sha256 = the HF API read 2026-10-19 19:1x JST = shasum of the measured blob) as the comparison column of the Tensor API executor in public repo john-rocky/tensor-api-harness (models/qwen3-0.6b/results/litert_lm_levers.md, iteration 10, rows C1 / G1 / G2). The Tensor API rows of the same window have no published artifact and are not records. The file's decode graph (1306 ops) runs every RMSNorm as the odml.rms_norm composite, keeps a 4096-entry KV cache (V transposed) whatever --max_num_tokens is, and its only prefill signature takes 128 tokens.",
+  "notes": "Registry (2026-10-19/20): the published file (litert-community/Qwen3-0.6B at e6687177, 613,722,264 B; sha256 = the HF API read 2026-10-19 19:1x JST = shasum of the measured blob) as the comparison column of the Tensor API executor in public repo john-rocky/tensor-api-harness (models/qwen3-0.6b/results/litert_lm_levers.md, iteration 10, rows C1 / G1 / G2). The file's decode graph (1306 ops) runs every RMSNorm as the odml.rms_norm composite, keeps a 4096-entry KV cache (V transposed) whatever --max_num_tokens is, and its only prefill signature takes 128 tokens.",
   "quantization": "int8 weights (the decode signature's 197 FULLY_CONNECTED ops and its EMBEDDING_LOOKUP, read from the file's TFLite section)",
   "results": [
     {

@@ -36,7 +36,7 @@
           },
           "error": "2026-11-07 22:42:30 MemAvailable 1417132 kB < 1500000 kB -> kill -9 runner pid 32300",
           "evidence": [
-            "(tag s26_j_L2048, run r4): run OOM_GUARD rc 137, start 2026-11-07 22:40:48, the 6 requests, none answered",
+            "(tag s26_j_L2048, run r4): run stopped by the memory limit, rc 137, start 2026-11-07 22:40:48, the 6 requests, none answered",
             "Push mnn_pocket_dec_ns4_in_6-27_post_6-27_final-xsilu_L2048_w16.tflite rc=0 bytes 488906048/488906048 sha256 phone=8fb1fc76153c92a097f5d5499cd96cf7bc6b490afa48fcc8d30415c24ee72999 = mac = the Hub LFS sha256",
             "Runner 7e7539e5bd0c73ed… and libs: 12/12 OK",
             "Device: SM-S942Q 16 BP4A.251205.006.S942QOPS1AZH9",
@@ -61,7 +61,7 @@
           "prefill_tokens_per_s": null,
           "provenance": "measured",
           "runs": false,
-          "signature": "the line: the L2048 set against the source model's reference; the C-API runner build 7e7539e5 (LiteRT 2.3.0), Qualcomm HTP, the graph compiled on the phone by the compiler plugin, HTP performance mode Burst",
+          "signature": "check: the L2048 set against the source model's reference; the C-API runner (LiteRT 2.3.0), Qualcomm HTP, the graph compiled on the phone by the compiler plugin, HTP performance mode Burst",
           "total_ops": 2600,
           "ttft_ms": null
         },
@@ -122,7 +122,7 @@
           "prefill_tokens_per_s": null,
           "provenance": "measured",
           "runs": true,
-          "signature": "the line: 2409 questions (the requests that fit L2048) against the source model's reference; Python CompiledModel (ai-edge-litert 2.3.0), CPU XNNPACK, 4 threads",
+          "signature": "check: 2409 questions (the requests that fit L2048) against the source model's reference; Python CompiledModel (ai-edge-litert 2.3.0), CPU XNNPACK, 4 threads",
           "total_ops": null,
           "ttft_ms": null
         },
@@ -182,7 +182,7 @@
           "prefill_tokens_per_s": null,
           "provenance": "measured",
           "runs": true,
-          "signature": "the line: 2409 questions (the requests that fit L2048) against the source model's reference; Python CompiledModel (ai-edge-litert 2.3.0), GPU Metal, GpuOptions(enforce_f32=True)",
+          "signature": "check: 2409 questions (the requests that fit L2048) against the source model's reference; Python CompiledModel (ai-edge-litert 2.3.0), GPU Metal, GpuOptions(enforce_f32=True)",
           "total_ops": null,
           "ttft_ms": null
         },
@@ -205,7 +205,7 @@
     "The repository has no Android host yet: an Android app has to port `host/pocket_dec_litert.py`; the phones ran LiteRT 2.3.0 through its C API with inputs the Mac computed with the host's code (README L137).",
     "Set the HTP performance mode to Burst: without it the calls on the Galaxy S26 took 5.5 to 6.7 times as long (76.3 ms against 11.3 ms for the 60-token example); in the C API it is `htp_performance_mode = 2` (`kLiteRtQualcommHtpPerformanceModeBurst`) in the Qualcomm options, in Kotlin `CompiledModel.QualcommOptions(htpPerformanceMode = CompiledModel.QualcommOptions.HtpPerformanceMode.BURST)` set as `qualcommOptions` of `CompiledModel.Options` (README L127).",
     "LiteRT compiles the file on the phone at its first load: on the Galaxy S26 9 s (64 tokens) to 315 s (1,024 tokens), with a process peak of 2.8 to 5.0 GB; later loads read the compiled result only when the app gives LiteRT a compiler cache directory (`kLiteRtEnvOptionTagCompilerCacheDir` in the C API's environment options), otherwise every load compiles again; tested on the SM8850 only (README L81, L129).",
-    "The 2,048-token file did not finish compiling on the Galaxy S26: the memory watch stopped it at 7.0 GB, when the phone's available memory fell below 1.5 GB; the SM8850 file of the same length loads in 1.2 s (README L129).",
+    "The 2,048-token file did not finish compiling on the Galaxy S26: a memory limit stopped it at 7.0 GB, when the phone's available memory fell below 1.5 GB; the SM8850 file of the same length loads in 1.2 s (README L129).",
     "SiLU is written with EXP in place of LOGISTIC, because the NPU's LOGISTIC returned 0 for inputs below about -5.7 (measured on the Galaxy S26 with QAIRT 2.47, on another model's graph) (README L129).",
     "Running it needs LiteRT's Qualcomm NPU runtime (Maven `litert-npu-runtime-qualcomm` 2.3.0) and Qualcomm's QAIRT 2.50 libraries (README L129).",
     "On the Google Tensor NPU of the Pixel 11 Pro the Qualcomm NPU files changed the winner on up to 31 of 305 questions: that NPU ran the graphs in FP16, where values below 2^-14 became 0, and the squares of small values in the norms were lost; the `_tensor` files of the repository are written for it (README L82, L131)."

@@ -5,7 +5,7 @@
  "artifact": "Qwen3-0.6B_dynamic_wi4b32_afp32.litertlm",
  "artifact_sha256": "03e7da1eb1108b50dffaa9bb52cc7bcbad2eb0c66ca990267f480c1e545d2856",
  "quantization": "dynamic int4 block-32 FC (dynamic_wi4b32_afp32), fp32 activations declared; prefill 128 + 1024 signatures, cache 32768; litert-torch 731ef0a export of 2026-09-20 with odml.rope / swiglu / cache_update / runtime_bmm composites (no qkv_norm_rope, no sdpa composite)",
- "notes": "The published bundle as the control on Mac Metal, same window as E2. The same file's Mac rows on the PyPI nightly (litert-lm-api-nightly 0.19.0.dev20261013: WebGPU and CPU speed, GSM8K-100 greedy 47/100 GPU and 48/100 CPU) have no axis and are not entered here.",
+ "notes": "The published bundle on Mac Metal. The same file's Mac rows on the PyPI nightly (litert-lm-api-nightly 0.19.0.dev20261013: WebGPU and CPU speed, GSM8K-100 greedy 47/100 GPU and 48/100 CPU) are not entered here.",
  "results": [
   {
    "accelerator": "gpu",

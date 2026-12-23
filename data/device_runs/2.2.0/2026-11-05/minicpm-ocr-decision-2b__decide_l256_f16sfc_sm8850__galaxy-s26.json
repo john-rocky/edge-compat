@@ -3,7 +3,7 @@
   "artifact_sha256": "646be785d0f7e26c89d85259d875df608b15e535fa13fa642666741bb35c04ed",
   "device": "galaxy-s26",
   "model_id": "minicpm-ocr-decision-2b__decide_l256_f16sfc_sm8850",
-  "notes": "MiniCPM-OCR-Decision-2B (litert-community/MiniCPM-OCR-Decision-2B-LiteRT main 7f589bb7, created 2026-11-06; card license apache-2.0, base model openbmb/MiniCPM-OCR-Jev; anonymous Hub API read 2026-11-07 12:54:30 JST): the `decide` graph, bucket `L256`, form `f16sfc`, compiled ahead of time for the Snapdragon SM8850 HTP (`_SM8850`). Hub file `npu/sm8850/decide_L256_f16sfc_SM8850.tflite` 2,783,922,048 B at Hub commit(s) be1043e2; artifact_sha256 = its LFS oid = the phone's read-back in each run's hold. The runner's inputs: embeds (524,288 float32 elements), valid (256 float32 elements), cos (16,384 float32 elements), sin (16,384 float32 elements); output 524,288 float32 elements. Measured on the Galaxy S26 (SM-S942Q) (device holds of runs r4): one result per run, and per timing set in a timing run. output_match is null on every result: the work compares each row with its own Mac Metal fp32 run of the same rows (metrics.vs_mac_metal_fp32_*: max |d| and the smallest cosine over the rows with the same input bytes), not with a CPU reference of the same bytes under the element rule.",
+  "notes": "MiniCPM-OCR-Decision-2B (litert-community/MiniCPM-OCR-Decision-2B-LiteRT main 7f589bb7, created 2026-11-06; card license apache-2.0, base model openbmb/MiniCPM-OCR-Jev; anonymous Hub API read 2026-11-07 12:54:30 JST): the `decide` graph, bucket `L256`, form `f16sfc`, compiled ahead of time for the Snapdragon SM8850 HTP (`_SM8850`). Hub file `npu/sm8850/decide_L256_f16sfc_SM8850.tflite` 2,783,922,048 B at Hub commit(s) be1043e2; artifact_sha256 = its LFS oid = the phone's read-back in each run. The runner's inputs: embeds (524,288 float32 elements), valid (256 float32 elements), cos (16,384 float32 elements), sin (16,384 float32 elements); output 524,288 float32 elements. Measured on the Galaxy S26 (SM-S942Q): one result per run, and per timing set in a timing run. output_match is null on every result: each row is compared with its own Mac Metal fp32 run of the same rows (metrics.vs_mac_metal_fp32_*: max |d| and the smallest cosine over the rows with the same input bytes), not with a CPU reference of the same bytes under the element rule.",
   "quantization": null,
   "results": [
     {
@@ -23,7 +23,7 @@
       },
       "error": null,
       "evidence": [
-        "the LiteRT C API runner d1c_npu_runner (binary sha256 102a0f0a815df1a2…, read back MATCH) with the LiteRT 2.2.0 runtime and the QAIRT 2.47.0.260601114230 HTP libraries (every library sha256 MATCH in s0_setup.txt), one runner process per run, --accel npu+cpu --burst 1: the file's compiled HTP context runs through the LiteRT Qualcomm dispatch library; per call = write every input + run + read back the output (the runner's write+run+readback_ms)",
+        "the LiteRT C API runner d1c_npu_runner (binary sha256 102a0f0a815df1a2…, matched when read back) with the LiteRT 2.2.0 runtime and the QAIRT 2.47.0.260601114230 HTP libraries (every library sha256 MATCH in s0_setup.txt), one runner process per run, --accel npu+cpu --burst 1: the file's compiled HTP context runs through the LiteRT Qualcomm dispatch library; per call = write every input + run + read back the output (the runner's write+run+readback_ms)",
         "file measured: decide_L256_f16sfc_SM8850.tflite = litert-community/MiniCPM-OCR-Decision-2B-LiteRT `npu/sm8850/decide_L256_f16sfc_SM8850.tflite` (2,783,922,048 B) at Hub commit(s) be1043e2, LFS oid 646be785d0f7e26c89d85259d875df608b15e535fa13fa642666741bb35c04ed (Hub tree read 2026-11-07 12:54:30 JST); the phone's copy read back equal (MATCH)",
         "Verdict PASS (every output finite; the runner exited DONE, killed_by null); each row's output against the Mac Metal fp32 run of the same rows (by key)",
         "latency_p50_ms = the runner's latency phase: the median of 5 calls on fixture 000 after 2 warm-up calls (--rounds 5)",
@@ -64,7 +64,7 @@
       "prefill_tokens_per_s": null,
       "provenance": "measured",
       "runs": true,
-      "signature": "NPU (HTP, the file compiled ahead of time for SM8850) with CPU; the C API runner; gate mode, 12 fixture(s) = the rows of mdL256.json; run r4 hold n4a run N4s_L256",
+      "signature": "NPU (HTP, the file compiled ahead of time for SM8850) with CPU; the C API runner; gate mode, 12 fixture(s) = the rows of mdL256.json; run N4s_L256",
       "total_ops": 1,
       "ttft_ms": null
     }

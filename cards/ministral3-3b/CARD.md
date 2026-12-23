@@ -19,7 +19,7 @@ task: text-generation
 
 | | |
 |---|---|
-| **Tool** | litert-torch (hf-to-litertlm reproduce_llm.sh key `ministral3-3b`) TODO |
+| **Tool** | litert-torch (hf-to-litertlm reproduce_llm.sh key `ministral3-3b`) not recorded |
 | **Command** | `extract_ministral3_text.py (drops the Pixtral vision tower) -> CACHE=4096 EXTERNALIZE_EMBEDDER=1 export_simple_template.py <text-only src> <out> templates/mistral_simple.jinja BOCTAV4` |
 | **Quantization** | int4 weights, BLOCKWISE_32 symmetric + OCTAV; tied embedding/lm_head INT8 |
 

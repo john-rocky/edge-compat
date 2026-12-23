@@ -1,4 +1,4 @@
-# `site/` — demo zoo static site generator (Phases 7 + 9)
+# `site/` — demo zoo static site generator
 
 Generates the public human-facing layer from the machine-facing data: a
 sortable compatibility-and-latency table, one live demo page per model that
@@ -19,8 +19,8 @@ dist/
   index.html           # model × backend × status × latency (env-labeled), sortable;
                        #   passing AND failing models — a model that does not run
                        #   in the browser is information, not something to hide
-  models/<id>/         # demo page per PASSING model (honesty gate below)
-  check/               # "Check your model" playground (Phase 9)
+  models/<id>/         # demo page per PASSING model (honesty rules below)
+  check/               # "Check your model" playground
   matrix/<backend>.json# web-backend matrix snapshots, byte-verbatim (playground input;
                        #   absent while data/matrix/ has no web snapshots — the default)
   cards/<id>/          # card.json + CARD.md, byte-verbatim copies
@@ -38,7 +38,7 @@ recomputed with the index's status vocabulary and cross-checked against
 
 - **Demo pages only for models that pass**: at least one backend with
   `runs: true` in the sweep results. Models with fixture-file input specs are
-  also skipped (webcam/vision demo pages are deferred). Every skip and its
+  also skipped. Every skip and its
   reason is printed by the build and shown in the index.
 - **No weights, ever**: demo pages fetch the `.tflite` from its official
   source URL at runtime (`source_url` as-is when it ends in `.tflite`,
@@ -49,7 +49,7 @@ recomputed with the index's status vocabulary and cross-checked against
   run is labeled as the visitor's own hardware.
 - **Example-provenance data is bannered** on every page that shows it.
 
-## The playground (`check/`, Phase 9)
+## The playground (`check/`)
 
 - **Hard privacy rule: the visitor's model never leaves the
   browser.** The dropped `.tflite` is read, parsed, and run locally; no
@@ -86,22 +86,22 @@ npm run build -- [--out <dir>] [--repo-url <url>] [--cookbook-url <url>]
                  [--matrix-dir <dir>] [--releases <path>] [--lineup <file>]
 ```
 
-CTA links default to omitted: the cookbook has no public remote yet. The "Build this
+CTA links default to omitted. The "Build this
 yourself" prompt text works without them.
 
-`--lineup <file>` (Phase 12.2) builds the curated launch site: a text file of
+`--lineup <file>` builds a curated site: a text file of
 model ids, one per line (`#` comments allowed) — demo pages are generated
 ONLY for the listed ids, while the index table still shows every model,
-passing and failing (the honesty rule is the launch's selling point). Unknown
-ids and ids that fail the demo honesty gate are build errors, never silent
+passing and failing. Unknown
+ids and ids that fail the demo honesty check are build errors, never silent
 skips. The default build is unchanged.
 
-## Branding and reproduce prompts (Phase 12)
+## Branding and reproduce prompts
 
 Every page footer renders the disclosure line and the affiliation
 notice from `src/shared/branding.ts`, which a test holds in exact
-parity with `src/litert_compat/branding.py` — a rename and
-the final disclosure wording are one edit per side. Each page also carries a
+parity with `src/litert_compat/branding.py`; changing the name or
+the disclosure wording is one edit per side. Each page also carries a
 "Reproduce this with an agent" copy-button (index → sweep the example
 catalog; demo page → one-row catalog for that model; playground →
 `edge-lint` locally); prompts name real commands only, and
@@ -129,4 +129,4 @@ come from the data itself.
 
 Repo-stats only for now: no client-side counter, no cookies, no PII. The
 `measure()` no-op in `src/page/demo.ts` marks the three event points (page
-load, backend used, CTA copy) for a future counter.
+load, backend used, CTA copy).

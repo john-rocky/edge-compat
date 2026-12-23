@@ -172,7 +172,7 @@
       "id": "digit_gpu_default",
       "max_output_tokens": 400,
       "raw_head": "",
-      "reason": "not run: measurement window held past quiet_wait --max-wait 3600 s",
+      "reason": "not run: the machine was not free after a 3600 s wait",
       "status": "NA",
       "thinking_config": null,
       "timeout": false
@@ -185,7 +185,7 @@
       "id": "cpu_gpu_match",
       "max_output_tokens": null,
       "raw_head": "cpu PASS: 17 times 23 is 391. (example answer) | gpu NA: ",
-      "reason": "gpu gave no answer (not run: measurement window held past quiet_wait --max-wait 3600 s)",
+      "reason": "gpu gave no answer (not run: the machine was not free after a 3600 s wait)",
       "status": "NA",
       "thinking_config": null,
       "timeout": false

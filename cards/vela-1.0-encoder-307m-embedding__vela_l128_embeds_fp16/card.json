@@ -102,7 +102,7 @@
           "env": {
             "device": "Galaxy S26 (SM-S942Q)",
             "machine_label": "galaxy-s26-vela-gate",
-            "os_build": "Android SDK 36 (Build.VERSION.SDK_INT read by the gate app; Build.MODEL SM-S942Q)",
+            "os_build": "Android SDK 36 (Build.VERSION.SDK_INT; Build.MODEL SM-S942Q)",
             "runtime": "litert",
             "runtime_version": "2.2.0",
             "soc": "Qualcomm SM8850 (Adreno GPU, Hexagon HTP)",
@@ -110,9 +110,9 @@
           },
           "error": null,
           "evidence": [
-            "Harness: the gate app (LiteRT 2.2.0 Kotlin CompiledModel) driven by a benchmark script in generic mode, one cold process per run, the rows pushed as raw tensors (the host fp16 token-table lookup done on the Mac before the push)",
+            "Harness: the test app (LiteRT 2.2.0 Kotlin CompiledModel) driven by a benchmark script in generic mode, one cold process per run, the rows pushed as raw tensors (the host fp16 token-table lookup done on the Mac before the push)",
             "run (2026-10-31): rows file vela_scifact_L128.json, 172 rows, 0 non-finite, compile 912.3 ms, warm median write + run + read 13.65 ms, ready: check run, not waited for clean (thermal 0, cap policy6:4608000/4742400 , kgsl_pwrlevel 0); rested 11s since 04:22:44; \"sha256 vela_L128_embeds_fp16.tflite phone=2713eab61b798e5d… MATCH\"; delegation: Replacing 1690 out of 1690 node(s) with delegate (LITERT_CL) node, yielding 1 partitions for subgraph 0 (main).",
-            "the work line (registered 2026-10-30 22:24 JST before any number): SciFact (mteb/scifact revision d56462d0, CC BY-NC 2.0: 300 test queries over the corpus) embedded on the phone in the four window files together, nDCG@10 and recall@10 each >= the publisher's stack in fp32 (sentence-transformers, the same texts) − 0.005; scored on the Mac: line {\"ndcg_ge_ref_minus_0p005\": true, \"recall_ge_ref_minus_0p005\": true, \"verdict\": \"PASS\"}; the verdict belongs to the four files together, so output_match stays null"
+            "the pass bar, set before any number: SciFact (mteb/scifact revision d56462d0, CC BY-NC 2.0: 300 test queries over the corpus) embedded on the phone in the four window files together, nDCG@10 and recall@10 each >= the publisher's stack in fp32 (sentence-transformers, the same texts) − 0.005; scored on the Mac: {\"ndcg_ge_ref_minus_0p005\": true, \"recall_ge_ref_minus_0p005\": true, \"verdict\": \"PASS\"}; the verdict belongs to the four files together, so output_match stays null"
           ],
           "failure_class": null,
           "full_delegation": true,
@@ -144,7 +144,7 @@
           "prefill_tokens_per_s": null,
           "provenance": "measured",
           "runs": true,
-          "signature": "GpuOptions precision=DEFAULT (fp16); host fp16 token table (inputs_embeds); gate app com.mlboydaisuke.d1omni.gate (generic mode); the SciFact texts of this window, scored as one retrieval run over the four window files",
+          "signature": "GpuOptions precision=DEFAULT (fp16); host fp16 token table (inputs_embeds); the SciFact texts of this window, scored as one retrieval run over the four window files",
           "total_ops": 1690,
           "ttft_ms": null
         },
@@ -161,7 +161,7 @@
           "env": {
             "device": "Galaxy S26 (SM-S942Q)",
             "machine_label": "galaxy-s26-vela-gate",
-            "os_build": "Android SDK 36 (Build.VERSION.SDK_INT read by the gate app; Build.MODEL SM-S942Q)",
+            "os_build": "Android SDK 36 (Build.VERSION.SDK_INT; Build.MODEL SM-S942Q)",
             "runtime": "litert",
             "runtime_version": "2.2.0",
             "soc": "Qualcomm SM8850 (Adreno GPU, Hexagon HTP)",
@@ -169,11 +169,11 @@
           },
           "error": null,
           "evidence": [
-            "gate app com.mlboydaisuke.d1omni.gate in generic mode (Kotlin CompiledModel, LiteRT 2.2.0), one cold process per run, the fixture rows pushed as raw tensors, the host token-table lookup (embeds form) done on the Mac before the push; measured interval = input writes + run + output read-back per row.",
+            "A test app in generic mode (Kotlin CompiledModel, LiteRT 2.2.0), one cold process per run, the fixture rows pushed as raw tensors, the host token-table lookup (embeds form) done on the Mac before the push; measured interval = input writes + run + output read-back per row.",
             "parity vs the publisher's fp32 stack (sentence-transformers 5.1.2 + transformers 4.57.6, CPU, SDPA math) on the 273 device rows of this window (73 long128, 200 pair): cosine min 0.999559 (p01 0.999580, mean 0.999964), top-1 retrieval 135/135 on non-near-tie queries (1 near ties, reference top-2 gap <= 0.01), pair Spearman 0.999886 over 136 pairs, mask liveness moved, finite True; bar (cos >= 0.999 on every row, top-1 100 %, Spearman >= 0.999, live, finite): PASS.",
-            "output_match = the Mac CPU run of the same file on the same rows (ai-edge-litert 2.2.0 XNNPACK, the chain's mac-baseline step): max |out - mac| 6.50e-03, min cos 0.99978575 over 274 rows; rule max_abs <= 1e-4 and cos >= 0.9999 on the unit-norm 768-d vectors -> False. max_rel_diff is not computed by the chain (null).",
-            "latency_p50_ms = this check run's warm median over 269 rows (49.40 ms; min 19.29, max 55.99; write + run + read-back per text, the gate app's own clock) on a working phone (thermal status before the run: Thermal Status: 2) — INFORMATIONAL: no rested timing run was run on this device for this form, and marks these numbers as check-run medians.",
-            "conditions: screen on (the gate activity over the keyguard), USB powered, one process per run; thermal status before the run: Thermal Status: 2; compile 1386 ms.",
+            "output_match = the Mac CPU run of the same file on the same rows (ai-edge-litert 2.2.0 XNNPACK, the script's mac-baseline step): max |out - mac| 6.50e-03, min cos 0.99978575 over 274 rows; rule max_abs <= 1e-4 and cos >= 0.9999 on the unit-norm 768-d vectors -> False. max_rel_diff is not computed by the script (null).",
+            "latency_p50_ms = this check run's warm median over 269 rows (49.40 ms; min 19.29, max 55.99; write + run + read-back per text, the test app's own clock) on a working phone (thermal status before the run: Thermal Status: 2) — INFORMATIONAL: no rested timing run was run on this device for this form, so these numbers are check-run medians.",
+            "conditions: screen on (the test activity over the keyguard), USB powered, one process per run; thermal status before the run: Thermal Status: 2; compile 1386 ms.",
             "10-18 11:01:15.605 29767 29789 I tflite  : Replacing 1690 out of 1690 node(s) with delegate (LITERT_CL) node, yielding 1 partitions for subgraph 0 (main)."
           ],
           "failure_class": null,
@@ -214,7 +214,7 @@
           "prefill_tokens_per_s": null,
           "provenance": "measured",
           "runs": true,
-          "signature": "GpuOptions precision=FP16_WITH_FP32_ACCUM; host fp16 token table (inputs_embeds); gate app com.mlboydaisuke.d1omni.gate (generic mode)",
+          "signature": "GpuOptions precision=FP16_WITH_FP32_ACCUM; host fp16 token table (inputs_embeds)",
           "total_ops": 1690,
           "ttft_ms": null
         },
@@ -231,7 +231,7 @@
           "env": {
             "device": "Galaxy S26 (SM-S942Q)",
             "machine_label": "galaxy-s26-vela-gate",
-            "os_build": "Android SDK 36 (Build.VERSION.SDK_INT read by the gate app; Build.MODEL SM-S942Q)",
+            "os_build": "Android SDK 36 (Build.VERSION.SDK_INT; Build.MODEL SM-S942Q)",
             "runtime": "litert",
             "runtime_version": "2.2.0",
             "soc": "Qualcomm SM8850 (Adreno GPU, Hexagon HTP)",
@@ -239,9 +239,9 @@
           },
           "error": null,
           "evidence": [
-            "Harness: the gate app (LiteRT 2.2.0 Kotlin CompiledModel) driven by a benchmark script in generic mode, one cold process per run, the rows pushed as raw tensors (the host fp16 token-table lookup done on the Mac before the push)",
+            "Harness: the test app (LiteRT 2.2.0 Kotlin CompiledModel) driven by a benchmark script in generic mode, one cold process per run, the rows pushed as raw tensors (the host fp16 token-table lookup done on the Mac before the push)",
             "run (2026-10-31): rows file vela_scifact_L128.json, 172 rows, 0 non-finite, compile 880.8 ms, warm median write + run + read 19.53 ms, ready: check run, not waited for clean (thermal 0, cap policy6:4396800/4742400 , kgsl_pwrlevel 0); rested 10s since 05:21:11; \"sha256 vela_L128_embeds_fp16.tflite phone=2713eab61b798e5d… MATCH\"; delegation: Replacing 1690 out of 1690 node(s) with delegate (LITERT_CL) node, yielding 1 partitions for subgraph 0 (main).",
-            "the work line (registered 2026-10-30 22:24 JST before any number): SciFact (mteb/scifact revision d56462d0, CC BY-NC 2.0: 300 test queries over the corpus) embedded on the phone in the four window files together, nDCG@10 and recall@10 each >= the publisher's stack in fp32 (sentence-transformers, the same texts) − 0.005; scored on the Mac: line {\"ndcg_ge_ref_minus_0p005\": true, \"recall_ge_ref_minus_0p005\": true, \"verdict\": \"PASS\"}; the verdict belongs to the four files together, so output_match stays null"
+            "the pass bar, set before any number: SciFact (mteb/scifact revision d56462d0, CC BY-NC 2.0: 300 test queries over the corpus) embedded on the phone in the four window files together, nDCG@10 and recall@10 each >= the publisher's stack in fp32 (sentence-transformers, the same texts) − 0.005; scored on the Mac: {\"ndcg_ge_ref_minus_0p005\": true, \"recall_ge_ref_minus_0p005\": true, \"verdict\": \"PASS\"}; the verdict belongs to the four files together, so output_match stays null"
           ],
           "failure_class": null,
           "full_delegation": true,
@@ -273,7 +273,7 @@
           "prefill_tokens_per_s": null,
           "provenance": "measured",
           "runs": true,
-          "signature": "GpuOptions precision=FP16_WITH_FP32_ACCUM; host fp16 token table (inputs_embeds); gate app com.mlboydaisuke.d1omni.gate (generic mode); the SciFact texts of this window, scored as one retrieval run over the four window files",
+          "signature": "GpuOptions precision=FP16_WITH_FP32_ACCUM; host fp16 token table (inputs_embeds); the SciFact texts of this window, scored as one retrieval run over the four window files",
           "total_ops": 1690,
           "ttft_ms": null
         },
@@ -290,7 +290,7 @@
           "env": {
             "device": "Galaxy S26 (SM-S942Q)",
             "machine_label": "galaxy-s26-vela-gate",
-            "os_build": "Android SDK 36 (Build.VERSION.SDK_INT read by the gate app; Build.MODEL SM-S942Q)",
+            "os_build": "Android SDK 36 (Build.VERSION.SDK_INT; Build.MODEL SM-S942Q)",
             "runtime": "litert",
             "runtime_version": "2.2.0",
             "soc": "Qualcomm SM8850 (Adreno GPU, Hexagon HTP)",
@@ -298,11 +298,11 @@
           },
           "error": null,
           "evidence": [
-            "gate app com.mlboydaisuke.d1omni.gate in generic mode (Kotlin CompiledModel, LiteRT 2.2.0), one cold process per run, the fixture rows pushed as raw tensors, the host token-table lookup (embeds form) done on the Mac before the push; measured interval = input writes + run + output read-back per row.",
+            "A test app in generic mode (Kotlin CompiledModel, LiteRT 2.2.0), one cold process per run, the fixture rows pushed as raw tensors, the host token-table lookup (embeds form) done on the Mac before the push; measured interval = input writes + run + output read-back per row.",
             "parity vs the publisher's fp32 stack (sentence-transformers 5.1.2 + transformers 4.57.6, CPU, SDPA math) on the 273 device rows of this window (73 long128, 200 pair): cosine min 0.999991 (p01 0.999998, mean 1.000000), top-1 retrieval 135/135 on non-near-tie queries (1 near ties, reference top-2 gap <= 0.01), pair Spearman 0.999981 over 136 pairs, mask liveness moved, finite True; bar (cos >= 0.999 on every row, top-1 100 %, Spearman >= 0.999, live, finite): PASS.",
-            "output_match = the Mac CPU run of the same file on the same rows (ai-edge-litert 2.2.0 XNNPACK, the chain's mac-baseline step): max |out - mac| 1.33e-05, min cos 1.00000000 over 274 rows; rule max_abs <= 1e-4 and cos >= 0.9999 on the unit-norm 768-d vectors -> True. max_rel_diff is not computed by the chain (null).",
+            "output_match = the Mac CPU run of the same file on the same rows (ai-edge-litert 2.2.0 XNNPACK, the script's mac-baseline step): max |out - mac| 1.33e-05, min cos 1.00000000 over 274 rows; rule max_abs <= 1e-4 and cos >= 0.9999 on the unit-norm 768-d vectors -> True. max_rel_diff is not computed by the script (null).",
             "latency_p50_ms = the timing run (ready=timing: thermal status before the run Thermal Status: 0; 5 warm-ups then 20 calls on one row, one text per call, write + run + read-back): the 128-token row 24.10 ms (min 23.29, max 27.80), the 32-token row 23.88 ms — the time is the window's, not the text's; compile 998 ms. The 269-row check run's warm median was 47.06 ms.",
-            "conditions: screen on (the gate activity over the keyguard), USB powered, one process per run; thermal status before the run: Thermal Status: 2; compile 1581 ms.",
+            "conditions: screen on (the test activity over the keyguard), USB powered, one process per run; thermal status before the run: Thermal Status: 2; compile 1581 ms.",
             "10-18 11:00:46.724 28832 28854 I tflite  : Replacing 1690 out of 1690 node(s) with delegate (LITERT_CL) node, yielding 1 partitions for subgraph 0 (main)."
           ],
           "failure_class": null,
@@ -352,7 +352,7 @@
           "prefill_tokens_per_s": null,
           "provenance": "measured",
           "runs": true,
-          "signature": "GpuOptions precision=FP32; host fp16 token table (inputs_embeds); gate app com.mlboydaisuke.d1omni.gate (generic mode)",
+          "signature": "GpuOptions precision=FP32; host fp16 token table (inputs_embeds)",
           "total_ops": 1690,
           "ttft_ms": null
         },
@@ -369,7 +369,7 @@
           "env": {
             "device": "Galaxy S26 (SM-S942Q)",
             "machine_label": "galaxy-s26-vela-npu-runner",
-            "os_build": "Android SDK 36 (Build.VERSION.SDK_INT read by the gate app; Build.MODEL SM-S942Q)",
+            "os_build": "Android SDK 36 (Build.VERSION.SDK_INT; Build.MODEL SM-S942Q)",
             "runtime": "litert",
             "runtime_version": "2.2.0",
             "soc": "Qualcomm SM8850 (Adreno GPU, Hexagon HTP)",
@@ -377,11 +377,11 @@
           },
           "error": null,
           "evidence": [
-            "the LiteRT C-API runner vela_npu_runner (the r17 runner with the Qualcomm QNN HTP libraries pushed to /data/local/tmp/vela_npu), one process per run: the HTP through the Qualcomm compiler plugin (JIT, a fresh cache dir per run).",
+            "the LiteRT C-API runner vela_npu_runner (with the Qualcomm QNN HTP libraries pushed to /data/local/tmp/vela_npu), one process per run: the HTP through the Qualcomm compiler plugin (JIT, a fresh cache dir per run).",
             "parity vs the publisher's fp32 stack (sentence-transformers 5.1.2 + transformers 4.57.6, CPU, SDPA math) on the 273 device rows of this window (73 long128, 200 pair): cosine min 0.999548 (p01 0.999574, mean 0.999989), top-1 retrieval 135/135 on non-near-tie queries (1 near ties, reference top-2 gap <= 0.01), pair Spearman 0.999847 over 136 pairs, mask liveness moved, finite True; bar (cos >= 0.999 on every row, top-1 100 %, Spearman >= 0.999, live, finite): PASS.",
             "output_match null: this harness compares the dumped vectors to the fp32 reference only (no same-graph CPU dump); the per-row cosine metrics carry the comparison.",
             "latency_p50_ms = the runner's latency phase: 5 warm-ups then 20 rounds of one call (fixture 000, host fp16 token table (inputs_embeds)), median 13.062 ms (min 12.823, max 14.917); the 273-row parity run's median call was 13.020 ms; compile 8991 ms (JIT, cold cache).",
-            "conditions: adb shell, screen state as left by the chain, USB powered, one process per run; thermal status before the run: Thermal Status: 0. Command: cd /data/local/tmp/vela_npu && rm -rf /data/local/tmp/vela_npu/out_N1_npu_emb_L128 && LD_LIBRARY_PATH=/data/local/tmp/vela_npu ADSP_LIBRARY_PATH='/data/local/tmp/vela_npu;/vendor/dsp/cdsp;/vendor/lib/rfsa/adsp;/system/lib/rfsa/adsp;/dsp' ./vela_npu_runner --accel npu+cpu  --burst 1 --libdir /data/local/tmp/vela_npu --cache-dir /data/local/tmp/vela_npu/cache_emb128 --fixtures /data/local/tmp/vela_npu/fx_L128_embeds --count 274 --warmup 5 --rounds 20 --ab-fixture 000 --dump full --out /data/local/tmp/vela_npu/out_N1_npu_emb_L128 --model /data/local/tmp/vela_npu/vela_L128_embeds_wfp16_shift_arith.tflite 2>/data/local/tmp/vela_npu/N1_npu_emb_L128.stderr.txt",
+            "conditions: adb shell, screen state as left by the script, USB powered, one process per run; thermal status before the run: Thermal Status: 0. Command: cd /data/local/tmp/vela_npu && rm -rf /data/local/tmp/vela_npu/out_N1_npu_emb_L128 && LD_LIBRARY_PATH=/data/local/tmp/vela_npu ADSP_LIBRARY_PATH='/data/local/tmp/vela_npu;/vendor/dsp/cdsp;/vendor/lib/rfsa/adsp;/system/lib/rfsa/adsp;/dsp' ./vela_npu_runner --accel npu+cpu  --burst 1 --libdir /data/local/tmp/vela_npu --cache-dir /data/local/tmp/vela_npu/cache_emb128 --fixtures /data/local/tmp/vela_npu/fx_L128_embeds --count 274 --warmup 5 --rounds 20 --ab-fixture 000 --dump full --out /data/local/tmp/vela_npu/out_N1_npu_emb_L128 --model /data/local/tmp/vela_npu/vela_L128_embeds_wfp16_shift_arith.tflite 2>/data/local/tmp/vela_npu/N1_npu_emb_L128.stderr.txt",
             "INFO: [compiler_plugin.cc:741] Partitioned subgraph<0>, selected 1690 ops, from a total of 1690 ops. resulted in 1 partitions.",
             "VERBOSE: Replacing 1 out of 1 node(s) with delegate (DispatchDelegate) node, yielding 1 partitions for subgraph 0 (main)."
           ],
@@ -439,7 +439,7 @@
           "env": {
             "device": "Pixel 8a",
             "machine_label": "pixel-8a-vela-gate",
-            "os_build": "Android SDK 36 (Build.VERSION.SDK_INT read by the gate app; Build.MODEL Pixel 8a)",
+            "os_build": "Android SDK 36 (Build.VERSION.SDK_INT; Build.MODEL Pixel 8a)",
             "runtime": "litert",
             "runtime_version": "2.2.0",
             "soc": "Google Tensor G3 (Mali-G715 GPU)",
@@ -447,9 +447,9 @@
           },
           "error": null,
           "evidence": [
-            "Harness: the gate app (LiteRT 2.2.0 Kotlin CompiledModel) driven by a benchmark script in generic mode, one cold process per run, the rows pushed as raw tensors (the host fp16 token-table lookup done on the Mac before the push)",
+            "Harness: the test app (LiteRT 2.2.0 Kotlin CompiledModel) driven by a benchmark script in generic mode, one cold process per run, the rows pushed as raw tensors (the host fp16 token-table lookup done on the Mac before the push)",
             "run (2026-10-31): rows file vela_scifact_L128.json, 172 rows, 0 non-finite, compile 1414.6 ms, warm median write + run + read 72.61 ms, ready: clean; rested 12s since 02:57:47; front com.google.android.apps.weather (a system app: left alone); \"sha256 vela_L128_embeds_fp16.tflite phone=2713eab61b798e5d… MATCH\"; delegation: Replacing 1690 out of 1690 node(s) with delegate (LITERT_CL) node, yielding 1 partitions for subgraph 0 (main).",
-            "the work line (registered 2026-10-30 22:24 JST before any number): SciFact (mteb/scifact revision d56462d0, CC BY-NC 2.0: 300 test queries over the corpus) embedded on the phone in the four window files together, nDCG@10 and recall@10 each >= the publisher's stack in fp32 (sentence-transformers, the same texts) − 0.005; scored on the Mac: line {\"ndcg_ge_ref_minus_0p005\": true, \"recall_ge_ref_minus_0p005\": true, \"verdict\": \"PASS\"}; the verdict belongs to the four files together, so output_match stays null"
+            "the pass bar, set before any number: SciFact (mteb/scifact revision d56462d0, CC BY-NC 2.0: 300 test queries over the corpus) embedded on the phone in the four window files together, nDCG@10 and recall@10 each >= the publisher's stack in fp32 (sentence-transformers, the same texts) − 0.005; scored on the Mac: {\"ndcg_ge_ref_minus_0p005\": true, \"recall_ge_ref_minus_0p005\": true, \"verdict\": \"PASS\"}; the verdict belongs to the four files together, so output_match stays null"
           ],
           "failure_class": null,
           "full_delegation": true,
@@ -481,7 +481,7 @@
           "prefill_tokens_per_s": null,
           "provenance": "measured",
           "runs": true,
-          "signature": "GpuOptions precision=DEFAULT (fp16); host fp16 token table (inputs_embeds); gate app com.mlboydaisuke.d1omni.gate (generic mode); the SciFact texts of this window, scored as one retrieval run over the four window files",
+          "signature": "GpuOptions precision=DEFAULT (fp16); host fp16 token table (inputs_embeds); the SciFact texts of this window, scored as one retrieval run over the four window files",
           "total_ops": 1690,
           "ttft_ms": null
         },
@@ -498,7 +498,7 @@
           "env": {
             "device": "Pixel 8a",
             "machine_label": "pixel-8a-vela-gate",
-            "os_build": "Android SDK 36 (Build.VERSION.SDK_INT read by the gate app; Build.MODEL Pixel 8a)",
+            "os_build": "Android SDK 36 (Build.VERSION.SDK_INT; Build.MODEL Pixel 8a)",
             "runtime": "litert",
             "runtime_version": "2.2.0",
             "soc": "Google Tensor G3 (Mali-G715 GPU)",
@@ -506,11 +506,11 @@
           },
           "error": null,
           "evidence": [
-            "gate app com.mlboydaisuke.d1omni.gate in generic mode (Kotlin CompiledModel, LiteRT 2.2.0), one cold process per run, the fixture rows pushed as raw tensors, the host token-table lookup (embeds form) done on the Mac before the push; measured interval = input writes + run + output read-back per row.",
+            "A test app in generic mode (Kotlin CompiledModel, LiteRT 2.2.0), one cold process per run, the fixture rows pushed as raw tensors, the host token-table lookup (embeds form) done on the Mac before the push; measured interval = input writes + run + output read-back per row.",
             "parity vs the publisher's fp32 stack (sentence-transformers 5.1.2 + transformers 4.57.6, CPU, SDPA math) on the 273 device rows of this window (73 long128, 200 pair): cosine min 0.997503 (p01 0.999446, mean 0.999900), top-1 retrieval 135/135 on non-near-tie queries (1 near ties, reference top-2 gap <= 0.01), pair Spearman 0.999642 over 136 pairs, mask liveness moved, finite True; bar (cos >= 0.999 on every row, top-1 100 %, Spearman >= 0.999, live, finite): FAIL.",
-            "output_match = the Mac CPU run of the same file on the same rows (ai-edge-litert 2.2.0 XNNPACK, the chain's mac-baseline step): max |out - mac| 1.62e-02, min cos 0.99742651 over 274 rows; rule max_abs <= 1e-4 and cos >= 0.9999 on the unit-norm 768-d vectors -> False. max_rel_diff is not computed by the chain (null).",
-            "latency_p50_ms = this check run's warm median over 269 rows (67.64 ms; min 57.51, max 94.91; write + run + read-back per text, the gate app's own clock) on a working phone (thermal status before the run: Thermal Status: 1) — INFORMATIONAL: no rested timing run was run on this device for this form, and marks these numbers as check-run medians; on Mali the GPU work completes inside the read-back, so run_ms alone (23.0 ms) is not the time.",
-            "conditions: screen on (the gate activity over the keyguard), USB powered, one process per run; thermal status before the run: Thermal Status: 1; compile 3501 ms.",
+            "output_match = the Mac CPU run of the same file on the same rows (ai-edge-litert 2.2.0 XNNPACK, the script's mac-baseline step): max |out - mac| 1.62e-02, min cos 0.99742651 over 274 rows; rule max_abs <= 1e-4 and cos >= 0.9999 on the unit-norm 768-d vectors -> False. max_rel_diff is not computed by the script (null).",
+            "latency_p50_ms = this check run's warm median over 269 rows (67.64 ms; min 57.51, max 94.91; write + run + read-back per text, the test app's own clock) on a working phone (thermal status before the run: Thermal Status: 1) — INFORMATIONAL: no rested timing run was run on this device for this form, so these numbers are check-run medians; on Mali the GPU work completes inside the read-back, so run_ms alone (23.0 ms) is not the time.",
+            "conditions: screen on (the test activity over the keyguard), USB powered, one process per run; thermal status before the run: Thermal Status: 1; compile 3501 ms.",
             "10-18 10:45:52.859 28920 28942 I tflite  : Replacing 1690 out of 1690 node(s) with delegate (LITERT_CL) node, yielding 1 partitions for subgraph 0 (main)."
           ],
           "failure_class": null,
@@ -551,7 +551,7 @@
           "prefill_tokens_per_s": null,
           "provenance": "measured",
           "runs": true,
-          "signature": "GpuOptions precision=FP16 (the delegate default); host fp16 token table (inputs_embeds); gate app com.mlboydaisuke.d1omni.gate (generic mode)",
+          "signature": "GpuOptions precision=FP16 (the delegate default); host fp16 token table (inputs_embeds)",
           "total_ops": 1690,
           "ttft_ms": null
         },
@@ -568,7 +568,7 @@
           "env": {
             "device": "Pixel 8a",
             "machine_label": "pixel-8a-vela-gate",
-            "os_build": "Android SDK 36 (Build.VERSION.SDK_INT read by the gate app; Build.MODEL Pixel 8a)",
+            "os_build": "Android SDK 36 (Build.VERSION.SDK_INT; Build.MODEL Pixel 8a)",
             "runtime": "litert",
             "runtime_version": "2.2.0",
             "soc": "Google Tensor G3 (Mali-G715 GPU)",
@@ -576,11 +576,11 @@
           },
           "error": null,
           "evidence": [
-            "gate app com.mlboydaisuke.d1omni.gate in generic mode (Kotlin CompiledModel, LiteRT 2.2.0), one cold process per run, the fixture rows pushed as raw tensors, the host token-table lookup (embeds form) done on the Mac before the push; measured interval = input writes + run + output read-back per row.",
+            "A test app in generic mode (Kotlin CompiledModel, LiteRT 2.2.0), one cold process per run, the fixture rows pushed as raw tensors, the host token-table lookup (embeds form) done on the Mac before the push; measured interval = input writes + run + output read-back per row.",
             "parity vs the publisher's fp32 stack (sentence-transformers 5.1.2 + transformers 4.57.6, CPU, SDPA math) on the 273 device rows of this window (73 long128, 200 pair): cosine min 0.999475 (p01 0.999596, mean 1.000007), top-1 retrieval 135/135 on non-near-tie queries (1 near ties, reference top-2 gap <= 0.01), pair Spearman 0.999900 over 136 pairs, mask liveness moved, finite True; bar (cos >= 0.999 on every row, top-1 100 %, Spearman >= 0.999, live, finite): PASS.",
-            "output_match = the Mac CPU run of the same file on the same rows (ai-edge-litert 2.2.0 XNNPACK, the chain's mac-baseline step): max |out - mac| 4.53e-03, min cos 0.99977482 over 274 rows; rule max_abs <= 1e-4 and cos >= 0.9999 on the unit-norm 768-d vectors -> False. max_rel_diff is not computed by the chain (null).",
-            "latency_p50_ms = this check run's warm median over 269 rows (71.89 ms; min 61.46, max 113.33; write + run + read-back per text, the gate app's own clock) on a working phone (thermal status before the run: Thermal Status: 1) — INFORMATIONAL: no rested timing run was run on this device for this form, and marks these numbers as check-run medians; on Mali the GPU work completes inside the read-back, so run_ms alone (23.3 ms) is not the time.",
-            "conditions: screen on (the gate activity over the keyguard), USB powered, one process per run; thermal status before the run: Thermal Status: 1; compile 3600 ms.",
+            "output_match = the Mac CPU run of the same file on the same rows (ai-edge-litert 2.2.0 XNNPACK, the script's mac-baseline step): max |out - mac| 4.53e-03, min cos 0.99977482 over 274 rows; rule max_abs <= 1e-4 and cos >= 0.9999 on the unit-norm 768-d vectors -> False. max_rel_diff is not computed by the script (null).",
+            "latency_p50_ms = this check run's warm median over 269 rows (71.89 ms; min 61.46, max 113.33; write + run + read-back per text, the test app's own clock) on a working phone (thermal status before the run: Thermal Status: 1) — INFORMATIONAL: no rested timing run was run on this device for this form, so these numbers are check-run medians; on Mali the GPU work completes inside the read-back, so run_ms alone (23.3 ms) is not the time.",
+            "conditions: screen on (the test activity over the keyguard), USB powered, one process per run; thermal status before the run: Thermal Status: 1; compile 3600 ms.",
             "10-18 10:46:35.872 29542 29564 I tflite  : Replacing 1690 out of 1690 node(s) with delegate (LITERT_CL) node, yielding 1 partitions for subgraph 0 (main)."
           ],
           "failure_class": null,
@@ -621,7 +621,7 @@
           "prefill_tokens_per_s": null,
           "provenance": "measured",
           "runs": true,
-          "signature": "GpuOptions precision=FP16_WITH_FP32_ACCUM; host fp16 token table (inputs_embeds); gate app com.mlboydaisuke.d1omni.gate (generic mode)",
+          "signature": "GpuOptions precision=FP16_WITH_FP32_ACCUM; host fp16 token table (inputs_embeds)",
           "total_ops": 1690,
           "ttft_ms": null
         },
@@ -638,7 +638,7 @@
           "env": {
             "device": "Pixel 8a",
             "machine_label": "pixel-8a-vela-gate",
-            "os_build": "Android SDK 36 (Build.VERSION.SDK_INT read by the gate app; Build.MODEL Pixel 8a)",
+            "os_build": "Android SDK 36 (Build.VERSION.SDK_INT; Build.MODEL Pixel 8a)",
             "runtime": "litert",
             "runtime_version": "2.2.0",
             "soc": "Google Tensor G3 (Mali-G715 GPU)",
@@ -646,9 +646,9 @@
           },
           "error": null,
           "evidence": [
-            "Harness: the gate app (LiteRT 2.2.0 Kotlin CompiledModel) driven by a benchmark script in generic mode, one cold process per run, the rows pushed as raw tensors (the host fp16 token-table lookup done on the Mac before the push)",
+            "Harness: the test app (LiteRT 2.2.0 Kotlin CompiledModel) driven by a benchmark script in generic mode, one cold process per run, the rows pushed as raw tensors (the host fp16 token-table lookup done on the Mac before the push)",
             "run (2026-10-31): rows file vela_scifact_L128.json, 172 rows, 0 non-finite, compile 3478.7 ms, warm median write + run + read 72.83 ms, ready: check run, not waited for clean (thermal 1, cap policy0:1328000/1704000 policy4:1065000/2367000 policy8:1164000/2914000 , gpu_cooling 0); rested 12s since 04:10:27; front com.google.android.apps.weather (a system app: left alone); \"sha256 vela_L128_embeds_fp16.tflite phone=2713eab61b798e5d… MATCH\"; delegation: Replacing 1690 out of 1690 node(s) with delegate (LITERT_CL) node, yielding 1 partitions for subgraph 0 (main).",
-            "the work line (registered 2026-10-30 22:24 JST before any number): SciFact (mteb/scifact revision d56462d0, CC BY-NC 2.0: 300 test queries over the corpus) embedded on the phone in the four window files together, nDCG@10 and recall@10 each >= the publisher's stack in fp32 (sentence-transformers, the same texts) − 0.005; scored on the Mac: line {\"ndcg_ge_ref_minus_0p005\": true, \"recall_ge_ref_minus_0p005\": true, \"verdict\": \"PASS\"}; the verdict belongs to the four files together, so output_match stays null"
+            "the pass bar, set before any number: SciFact (mteb/scifact revision d56462d0, CC BY-NC 2.0: 300 test queries over the corpus) embedded on the phone in the four window files together, nDCG@10 and recall@10 each >= the publisher's stack in fp32 (sentence-transformers, the same texts) − 0.005; scored on the Mac: {\"ndcg_ge_ref_minus_0p005\": true, \"recall_ge_ref_minus_0p005\": true, \"verdict\": \"PASS\"}; the verdict belongs to the four files together, so output_match stays null"
           ],
           "failure_class": null,
           "full_delegation": true,
@@ -680,7 +680,7 @@
           "prefill_tokens_per_s": null,
           "provenance": "measured",
           "runs": true,
-          "signature": "GpuOptions precision=FP16_WITH_FP32_ACCUM; host fp16 token table (inputs_embeds); gate app com.mlboydaisuke.d1omni.gate (generic mode); the SciFact texts of this window, scored as one retrieval run over the four window files",
+          "signature": "GpuOptions precision=FP16_WITH_FP32_ACCUM; host fp16 token table (inputs_embeds); the SciFact texts of this window, scored as one retrieval run over the four window files",
           "total_ops": 1690,
           "ttft_ms": null
         },
@@ -697,7 +697,7 @@
           "env": {
             "device": "Pixel 8a",
             "machine_label": "pixel-8a-vela-gate",
-            "os_build": "Android SDK 36 (Build.VERSION.SDK_INT read by the gate app; Build.MODEL Pixel 8a)",
+            "os_build": "Android SDK 36 (Build.VERSION.SDK_INT; Build.MODEL Pixel 8a)",
             "runtime": "litert",
             "runtime_version": "2.2.0",
             "soc": "Google Tensor G3 (Mali-G715 GPU)",
@@ -705,11 +705,11 @@
           },
           "error": null,
           "evidence": [
-            "gate app com.mlboydaisuke.d1omni.gate in generic mode (Kotlin CompiledModel, LiteRT 2.2.0), one cold process per run, the fixture rows pushed as raw tensors, the host token-table lookup (embeds form) done on the Mac before the push; measured interval = input writes + run + output read-back per row.",
+            "A test app in generic mode (Kotlin CompiledModel, LiteRT 2.2.0), one cold process per run, the fixture rows pushed as raw tensors, the host token-table lookup (embeds form) done on the Mac before the push; measured interval = input writes + run + output read-back per row.",
             "parity vs the publisher's fp32 stack (sentence-transformers 5.1.2 + transformers 4.57.6, CPU, SDPA math) on the 273 device rows of this window (73 long128, 200 pair): cosine min 0.999990 (p01 0.999998, mean 1.000000), top-1 retrieval 135/135 on non-near-tie queries (1 near ties, reference top-2 gap <= 0.01), pair Spearman 0.999981 over 136 pairs, mask liveness moved, finite True; bar (cos >= 0.999 on every row, top-1 100 %, Spearman >= 0.999, live, finite): PASS.",
-            "output_match = the Mac CPU run of the same file on the same rows (ai-edge-litert 2.2.0 XNNPACK, the chain's mac-baseline step): max |out - mac| 5.10e-06, min cos 1.00000000 over 274 rows; rule max_abs <= 1e-4 and cos >= 0.9999 on the unit-norm 768-d vectors -> True. max_rel_diff is not computed by the chain (null).",
-            "latency_p50_ms = this check run's warm median over 269 rows (91.46 ms; min 89.78, max 97.25; write + run + read-back per text, the gate app's own clock) on a working phone (thermal status before the run: Thermal Status: 1) — INFORMATIONAL: no rested timing run was run on this device for this form, and marks these numbers as check-run medians; on Mali the GPU work completes inside the read-back, so run_ms alone (22.0 ms) is not the time.",
-            "conditions: screen on (the gate activity over the keyguard), USB powered, one process per run; thermal status before the run: Thermal Status: 1; compile 4038 ms.",
+            "output_match = the Mac CPU run of the same file on the same rows (ai-edge-litert 2.2.0 XNNPACK, the script's mac-baseline step): max |out - mac| 5.10e-06, min cos 1.00000000 over 274 rows; rule max_abs <= 1e-4 and cos >= 0.9999 on the unit-norm 768-d vectors -> True. max_rel_diff is not computed by the script (null).",
+            "latency_p50_ms = this check run's warm median over 269 rows (91.46 ms; min 89.78, max 97.25; write + run + read-back per text, the test app's own clock) on a working phone (thermal status before the run: Thermal Status: 1) — INFORMATIONAL: no rested timing run was run on this device for this form, so these numbers are check-run medians; on Mali the GPU work completes inside the read-back, so run_ms alone (22.0 ms) is not the time.",
+            "conditions: screen on (the test activity over the keyguard), USB powered, one process per run; thermal status before the run: Thermal Status: 1; compile 4038 ms.",
             "10-18 10:47:18.564 30187 30209 I tflite  : Replacing 1690 out of 1690 node(s) with delegate (LITERT_CL) node, yielding 1 partitions for subgraph 0 (main)."
           ],
           "failure_class": null,
@@ -750,7 +750,7 @@
           "prefill_tokens_per_s": null,
           "provenance": "measured",
           "runs": true,
-          "signature": "GpuOptions precision=FP32; host fp16 token table (inputs_embeds); gate app com.mlboydaisuke.d1omni.gate (generic mode)",
+          "signature": "GpuOptions precision=FP32; host fp16 token table (inputs_embeds)",
           "total_ops": 1690,
           "ttft_ms": null
         },

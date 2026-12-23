@@ -3,7 +3,7 @@
   "artifact_sha256": "a44c3cfd0644e9fe9036c0efe3955df48a91990fe6e42855a9de0020c4e76258",
   "device": "mac-studio-m4-max",
   "model_id": "lfm2-2.6b-exp-int8",
-  "notes": "Hub litert-community/LFM2-2.6B-Exp (upload commit fc47ce13, 2026-10-13 16:13 JST; main 96e6b95b; the Hub tree's LFS sha256). The Mac bench of 2026-10-12 (CPU block 21:16:49-21:23:38 JST, rest 300 s before GPU, GPU block 21:28:38-21:29:56 JST; every process started with no other engine or export job running; GPU form 'int8 (wi8fc), GPU fp16 activations (runtime default)') = the Hub card's Mac table: CPU = one process; GPU = one process. litert-lm 0.18.0 CLI benchmark, --cache no, 1024-token prefill / 256 decode / max number of tokens 2048, a warmup then the mean of 3 iterations. The file is LFM2-2.6B-Exp_int8.litertlm itself (the bench logs' model path; = the Hub file). GPU = WebGPU on Metal with the runtime's default fp16 activations; the verbose benchmark run of the same bytes replaced every node of all 12 decoder signatures with LITERT_WEBGPU (prefill_1024 978, prefill_1 877, decode 895 nodes) - not printed in the timed runs, so the delegation cells are null here. Not entered: the export-time conv-int8 arm (wi8) and the fp32-activation arm - bytes that never shipped; the 6-signature files; the 8-question, GSM8K and IFEval-lite checks (correctness checks quoted in the card).",
+  "notes": "Hub litert-community/LFM2-2.6B-Exp (upload commit fc47ce13, 2026-10-13 16:13 JST; main 96e6b95b; the Hub tree's LFS sha256). The Mac bench of 2026-10-12 (CPU block 21:16:49-21:23:38 JST, rest 300 s before GPU, GPU block 21:28:38-21:29:56 JST; GPU form 'int8 (wi8fc), GPU fp16 activations (runtime default)') = the Hub card's Mac table: CPU = one process; GPU = one process. litert-lm 0.18.0 CLI benchmark, --cache no, 1024-token prefill / 256 decode / max number of tokens 2048, a warmup then the mean of 3 iterations. The file is LFM2-2.6B-Exp_int8.litertlm itself (the bench logs' model path; = the Hub file). GPU = WebGPU on Metal with the runtime's default fp16 activations; the verbose benchmark run of the same bytes replaced every node of all 12 decoder signatures with LITERT_WEBGPU (prefill_1024 978, prefill_1 877, decode 895 nodes) - not printed in the timed runs, so the delegation cells are null here.",
   "quantization": "int8 dynamic on linears + int8 embedding, convs float",
   "results": [
     {
@@ -24,7 +24,7 @@
       "error": null,
       "evidence": [
         "Prefill 377.26 / decode 38.27 tok/s, TTFT 2.7405 s, init 31.9277 s",
-        "settle_run: quiet after 12 s; run: litert-lm benchmark LFM2-2.6B-Exp_int8.litertlm --backend cpu -p 1024 -d 256 --max-num-tokens 2048 --runs 3 --cache no",
+        "run: litert-lm benchmark LFM2-2.6B-Exp_int8.litertlm --backend cpu -p 1024 -d 256 --max-num-tokens 2048 --runs 3 --cache no",
         "2026-10-12 21:18:43 JST cpu int8 exit 0"
       ],
       "failure_class": null,
@@ -68,7 +68,7 @@
       "error": null,
       "evidence": [
         "Prefill 2441.36 / decode 123.39 tok/s, TTFT 0.4275 s, init 2.8241 s",
-        "settle_run: quiet after 3 s; run: litert-lm benchmark LFM2-2.6B-Exp_int8.litertlm --backend gpu -p 1024 -d 256 --max-num-tokens 2048 --runs 3 --cache no",
+        "run: litert-lm benchmark LFM2-2.6B-Exp_int8.litertlm --backend gpu -p 1024 -d 256 --max-num-tokens 2048 --runs 3 --cache no",
         "2026-10-12 21:30:04 JST gpu int8 verbose exit 0 validation_error=0 shape_mismatch=0 replacing=24",
         "2026-10-12 21:28:57 JST gpu int8 exit 0"
       ],

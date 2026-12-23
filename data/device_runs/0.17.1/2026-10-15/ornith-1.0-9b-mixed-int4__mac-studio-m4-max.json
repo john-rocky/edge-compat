@@ -25,7 +25,6 @@
       "evidence": [
         "command (step v0171, \"$(F $n)\" = Ornith-1.0-9B_mixed_int4.litertlm): uvx --from litert-lm==0.17.1 litert-lm run \"$(F $n)\" --backend cpu --prompt \"What is the capital of France? Answer in one word.\" --cache no",
         "bundle: Ornith-1.0-9B_mixed_int4.litertlm sha256 bf01eff637705a82c1a7dab65c922b9bab5a8fdb445ffeb6ac6aa67c860ee80c = the Hugging Face LFS oid of litert-community/Ornith-1.0-9B at main (upload commit f0360451), tree API read 2026-10-17 17:48 JST; run as Ornith-1.0-9B_mixed_int4.litertlm, an APFS clone with the same sha256",
-        "RAM check: held 3 samples after 120 s (reclaimable 98.5 GB (need 70))",
         "stdout: Paris",
         "EXIT=0",
         "2026-10-15 07:12:42 JST 0.17.1 run int4 exit 0: Paris EXIT=0"

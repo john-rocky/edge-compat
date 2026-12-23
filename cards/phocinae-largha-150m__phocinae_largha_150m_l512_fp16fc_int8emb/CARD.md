@@ -62,8 +62,8 @@ Model-level on-device results — measured behavior of this exact artifact on th
 
 | Device | Accelerator | Status | Full delegation | Output match | Prompt (tokens) | Latency p50 (ms) | Prefill tok/s | Decode tok/s | TTFT (ms) | Peak mem (MB) | Environment | Date | Provenance |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| galaxy-s26 | cpu_xnnpack | output_mismatch | no | MISMATCH | sig:CPU XNNPACK 4 threads; int8 EMBEDDING_LOOKUP table in the graph (input_ids); debug gate app com.phocinae.gate | 96.553698 | - | - | - | - | Galaxy S26 (SM-S942Q) · Qualcomm SM8850 · litert 2.2.0 · Android 36 build BP4A.251205.006.S942QOPS1AZH9 | 2026-10-10 | measured |
-| galaxy-s26 | gpu_mldrift | output_mismatch | yes | MISMATCH | sig:GpuOptions precision=FP32; int8 EMBEDDING_LOOKUP table in the graph (input_ids); debug gate app com.phocinae.gate | 62.727917 | - | - | - | - | Galaxy S26 (SM-S942Q) · Qualcomm SM8850 · litert 2.2.0 · Android 36 build BP4A.251205.006.S942QOPS1AZH9 | 2026-10-10 | measured |
+| galaxy-s26 | cpu_xnnpack | output_mismatch | no | MISMATCH | sig:CPU XNNPACK 4 threads; int8 EMBEDDING_LOOKUP table in the graph (input_ids); a debug test app | 96.553698 | - | - | - | - | Galaxy S26 (SM-S942Q) · Qualcomm SM8850 · litert 2.2.0 · Android 36 build BP4A.251205.006.S942QOPS1AZH9 | 2026-10-10 | measured |
+| galaxy-s26 | gpu_mldrift | output_mismatch | yes | MISMATCH | sig:GpuOptions precision=FP32; int8 EMBEDDING_LOOKUP table in the graph (input_ids); a debug test app | 62.727917 | - | - | - | - | Galaxy S26 (SM-S942Q) · Qualcomm SM8850 · litert 2.2.0 · Android 36 build BP4A.251205.006.S942QOPS1AZH9 | 2026-10-10 | measured |
 
 ## Pitfalls
 

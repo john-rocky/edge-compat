@@ -78,7 +78,7 @@
           "prefill_tokens_per_s": null,
           "provenance": "measured",
           "runs": true,
-          "signature": "the line: 124 questions of the L768 set against the source model's reference; the C-API runner build 4946d828 (LiteRT 2.3.0), CPU XNNPACK, 4 threads (--cpu-threads 4)",
+          "signature": "check: 124 questions of the L768 set against the source model's reference; the C-API runner (LiteRT 2.3.0), CPU XNNPACK, 4 threads (--cpu-threads 4)",
           "total_ops": 2432,
           "ttft_ms": null
         },
@@ -142,7 +142,7 @@
           "prefill_tokens_per_s": null,
           "provenance": "measured",
           "runs": true,
-          "signature": "timing: the typed-decisions test row `customer_service_000006` (586 tokens, 5 questions), the median of 8 calls after 2 warm-up calls in one process, a call = write the four inputs, run, read `hidden` back; the C-API runner build 4946d828 (LiteRT 2.3.0), CPU XNNPACK, 4 threads (--cpu-threads 4)",
+          "signature": "timing: the typed-decisions test row `customer_service_000006` (586 tokens, 5 questions), the median of 8 calls after 2 warm-up calls in one process, a call = write the four inputs, run, read `hidden` back; the C-API runner (LiteRT 2.3.0), CPU XNNPACK, 4 threads (--cpu-threads 4)",
           "total_ops": 2432,
           "ttft_ms": null
         },
@@ -207,7 +207,7 @@
           "prefill_tokens_per_s": null,
           "provenance": "measured",
           "runs": true,
-          "signature": "the line: 124 questions of the L768 set against the source model's reference; the C-API runner build 4946d828 (LiteRT 2.3.0), GPU OpenCL, GpuOptions precision FP16_WITH_FP32_ACCUM",
+          "signature": "check: 124 questions of the L768 set against the source model's reference; the C-API runner (LiteRT 2.3.0), GPU OpenCL, GpuOptions precision FP16_WITH_FP32_ACCUM",
           "total_ops": 2432,
           "ttft_ms": null
         },
@@ -272,7 +272,7 @@
           "prefill_tokens_per_s": null,
           "provenance": "measured",
           "runs": true,
-          "signature": "the line: 124 questions of the L768 set against the source model's reference; the C-API runner build 4946d828 (LiteRT 2.3.0), GPU OpenCL, GpuOptions precision FP32",
+          "signature": "check: 124 questions of the L768 set against the source model's reference; the C-API runner (LiteRT 2.3.0), GPU OpenCL, GpuOptions precision FP32",
           "total_ops": 2432,
           "ttft_ms": null
         },
@@ -335,7 +335,7 @@
           "prefill_tokens_per_s": null,
           "provenance": "measured",
           "runs": true,
-          "signature": "timing: the typed-decisions test row `customer_service_000006` (586 tokens, 5 questions), the median of 8 calls after 2 warm-up calls in one process, a call = write the four inputs, run, read `hidden` back; the C-API runner build 4946d828 (LiteRT 2.3.0), GPU OpenCL, GpuOptions precision FP16_WITH_FP32_ACCUM",
+          "signature": "timing: the typed-decisions test row `customer_service_000006` (586 tokens, 5 questions), the median of 8 calls after 2 warm-up calls in one process, a call = write the four inputs, run, read `hidden` back; the C-API runner (LiteRT 2.3.0), GPU OpenCL, GpuOptions precision FP16_WITH_FP32_ACCUM",
           "total_ops": 2432,
           "ttft_ms": null
         },
@@ -398,7 +398,7 @@
           "prefill_tokens_per_s": null,
           "provenance": "measured",
           "runs": true,
-          "signature": "timing: the typed-decisions test row `customer_service_000006` (586 tokens, 5 questions), the median of 8 calls after 2 warm-up calls in one process, a call = write the four inputs, run, read `hidden` back; the C-API runner build 4946d828 (LiteRT 2.3.0), GPU OpenCL, GpuOptions precision FP32",
+          "signature": "timing: the typed-decisions test row `customer_service_000006` (586 tokens, 5 questions), the median of 8 calls after 2 warm-up calls in one process, a call = write the four inputs, run, read `hidden` back; the C-API runner (LiteRT 2.3.0), GPU OpenCL, GpuOptions precision FP32",
           "total_ops": 2432,
           "ttft_ms": null
         },
@@ -459,7 +459,7 @@
           "prefill_tokens_per_s": null,
           "provenance": "measured",
           "runs": true,
-          "signature": "the line: 2362 questions (the requests that fit L768) against the source model's reference; Python CompiledModel (ai-edge-litert 2.3.0), CPU XNNPACK, 4 threads",
+          "signature": "check: 2362 questions (the requests that fit L768) against the source model's reference; Python CompiledModel (ai-edge-litert 2.3.0), CPU XNNPACK, 4 threads",
           "total_ops": null,
           "ttft_ms": null
         },
@@ -579,7 +579,7 @@
           "prefill_tokens_per_s": null,
           "provenance": "measured",
           "runs": true,
-          "signature": "the line: 2362 questions (the requests that fit L768) against the source model's reference; Python CompiledModel (ai-edge-litert 2.3.0), GPU Metal, GpuOptions(enforce_f32=True)",
+          "signature": "check: 2362 questions (the requests that fit L768) against the source model's reference; Python CompiledModel (ai-edge-litert 2.3.0), GPU Metal, GpuOptions(enforce_f32=True)",
           "total_ops": null,
           "ttft_ms": null
         },
@@ -701,7 +701,7 @@
           "prefill_tokens_per_s": null,
           "provenance": "measured",
           "runs": true,
-          "signature": "the line: 124 questions of the L768 set against the source model's reference; the C-API runner build 4946d828 (LiteRT 2.3.0), CPU XNNPACK, 5 threads (--cpu-threads 5)",
+          "signature": "check: 124 questions of the L768 set against the source model's reference; the C-API runner (LiteRT 2.3.0), CPU XNNPACK, 5 threads (--cpu-threads 5)",
           "total_ops": 2432,
           "ttft_ms": null
         },
@@ -765,7 +765,7 @@
           "prefill_tokens_per_s": null,
           "provenance": "measured",
           "runs": true,
-          "signature": "timing: the typed-decisions test row `customer_service_000006` (586 tokens, 5 questions), the median of 8 calls after 2 warm-up calls in one process, a call = write the four inputs, run, read `hidden` back; the C-API runner build 4946d828 (LiteRT 2.3.0), CPU XNNPACK, 5 threads (--cpu-threads 5)",
+          "signature": "timing: the typed-decisions test row `customer_service_000006` (586 tokens, 5 questions), the median of 8 calls after 2 warm-up calls in one process, a call = write the four inputs, run, read `hidden` back; the C-API runner (LiteRT 2.3.0), CPU XNNPACK, 5 threads (--cpu-threads 5)",
           "total_ops": 2432,
           "ttft_ms": null
         },
@@ -830,7 +830,7 @@
           "prefill_tokens_per_s": null,
           "provenance": "measured",
           "runs": true,
-          "signature": "the line: 124 questions of the L768 set against the source model's reference; the C-API runner build 4946d828 (LiteRT 2.3.0), GPU OpenCL, GpuOptions precision FP32",
+          "signature": "check: 124 questions of the L768 set against the source model's reference; the C-API runner (LiteRT 2.3.0), GPU OpenCL, GpuOptions precision FP32",
           "total_ops": 2432,
           "ttft_ms": null
         },
@@ -898,7 +898,7 @@
           "prefill_tokens_per_s": null,
           "provenance": "measured",
           "runs": true,
-          "signature": "timing: the typed-decisions test row `customer_service_000006` (586 tokens, 5 questions), the median of 8 calls after 2 warm-up calls in one process, a call = write the four inputs, run, read `hidden` back; the C-API runner build 4946d828 (LiteRT 2.3.0), GPU OpenCL, GpuOptions precision FP32",
+          "signature": "timing: the typed-decisions test row `customer_service_000006` (586 tokens, 5 questions), the median of 8 calls after 2 warm-up calls in one process, a call = write the four inputs, run, read `hidden` back; the C-API runner (LiteRT 2.3.0), GPU OpenCL, GpuOptions precision FP32",
           "total_ops": 2432,
           "ttft_ms": null
         },

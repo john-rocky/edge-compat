@@ -8,10 +8,10 @@
   ],
   "benchmarks": [],
   "conversion": {
-    "command": "TODO (the HF card states the recipe, not the invocation)",
+    "command": "not recorded",
     "quantization": "int4 blockwise (block 32) + OCTAV on linears, INT8 embedding externalized into its own bundle section; KV cache 4096 (HF card Conversion)",
-    "tool": "litert-torch export_hf — the official upstream converter run from a clean git worktree at upstream/main, dev-fork patches excluded; Qwen2ForCausalLM rides the stock converter with no custom code (HF card Conversion)",
-    "tool_version": "TODO (the HF card names the converter but not its version; no export log in the sources)"
+    "tool": "litert-torch export_hf — the official upstream converter run from a clean git worktree at upstream/main; Qwen2ForCausalLM rides the stock converter with no custom code (HF card Conversion)",
+    "tool_version": "not recorded"
   },
   "cross_runtime": [],
   "delegation": null,
@@ -357,7 +357,7 @@
             "415 composite decomposition subgraphs (odml.*) delegated to TfLiteXNNPackDelegate one by one (lines not repeated here); the larger line per signature is the graph after the composite inline that runs the prompt",
             "process 2026-10-05T21:12:53+09:00: Prefill speed:        59.28 tokens/s; Decode speed:         12.19 tokens/s; Init time:            6.0521 s; Time to first token:  1.1952 s (load averages before: 5.21 4.06 3.76)",
             "process 2026-10-05T21:13:26+09:00: Prefill speed:        59.57 tokens/s; Decode speed:         12.31 tokens/s; Init time:            6.0014 s; Time to first token:  1.1884 s (load averages before: 5.16 4.17 3.80)",
-            "command: litert-lm benchmark DeepSeek-R1-Distill-Qwen-7B_q4_block32_ekv4096.litertlm --backend cpu -p 16 -d 32 --cache no --verbose (one process per run, 2 runs, median taken; harness sup_cardbench_mac.sh, GPU runs inside the shared _GPU_LOCK window)",
+            "command: litert-lm benchmark DeepSeek-R1-Distill-Qwen-7B_q4_block32_ekv4096.litertlm --backend cpu -p 16 -d 32 --cache no --verbose (one process per run, 2 runs, median taken)",
             "litert-lm benchmark runs the prefill twice: 'Time to first token' is the first prefill plus one decode step, 'Prefill speed' is the second (v0.17.1 runtime/core/session_advanced.cc)"
           ],
           "failure_class": null,
@@ -416,7 +416,7 @@
             "415 composite decomposition subgraphs (odml.*) delegated to TfLiteXNNPackDelegate one by one (lines not repeated here); the larger line per signature is the graph after the composite inline that runs the prompt",
             "process 2026-10-05T21:10:00+09:00: Prefill speed:        65.06 tokens/s; Decode speed:         18.26 tokens/s; Init time:            6.0359 s; Time to first token:  4.8393 s (load averages before: 3.69 3.36 3.51)",
             "process 2026-10-05T21:11:42+09:00: Prefill speed:        64.98 tokens/s; Decode speed:         18.22 tokens/s; Init time:            6.0363 s; Time to first token:  4.8499 s (load averages before: 3.91 3.52 3.55)",
-            "command: litert-lm benchmark DeepSeek-R1-Distill-Qwen-7B_q4_block32_ekv4096.litertlm --backend cpu -p 256 -d 256 --cache no --verbose (one process per run, 2 runs, median taken; harness sup_cardbench_mac.sh, GPU runs inside the shared _GPU_LOCK window)",
+            "command: litert-lm benchmark DeepSeek-R1-Distill-Qwen-7B_q4_block32_ekv4096.litertlm --backend cpu -p 256 -d 256 --cache no --verbose (one process per run, 2 runs, median taken)",
             "litert-lm benchmark runs the prefill twice: 'Time to first token' is the first prefill plus one decode step, 'Prefill speed' is the second (v0.17.1 runtime/core/session_advanced.cc)"
           ],
           "failure_class": null,
@@ -475,7 +475,7 @@
             "process 2026-10-05T21:08:37+09:00: Prefill speed:        551.20 tokens/s; Decode speed:         76.88 tokens/s; Init time:            5.0301 s; Time to first token:  0.0462 s (load averages before: 2.45 3.20 3.48)",
             "process 2026-10-05T21:08:50+09:00: Prefill speed:        547.63 tokens/s; Decode speed:         76.91 tokens/s; Init time:            5.0701 s; Time to first token:  0.0460 s (load averages before: 2.29 3.14 3.46)",
             "process 2026-10-05T21:09:03+09:00: Prefill speed:        552.12 tokens/s; Decode speed:         76.93 tokens/s; Init time:            5.0275 s; Time to first token:  0.0462 s (load averages before: 2.59 3.17 3.46)",
-            "command: litert-lm benchmark DeepSeek-R1-Distill-Qwen-7B_q4_block32_ekv4096.litertlm --backend gpu -p 16 -d 32 --cache no --verbose --activation-data-type fp16 (one process per run, 3 runs, median taken; harness sup_cardbench_mac.sh, GPU runs inside the shared _GPU_LOCK window)",
+            "command: litert-lm benchmark DeepSeek-R1-Distill-Qwen-7B_q4_block32_ekv4096.litertlm --backend gpu -p 16 -d 32 --cache no --verbose --activation-data-type fp16 (one process per run, 3 runs, median taken)",
             "litert-lm benchmark runs the prefill twice: 'Time to first token' is the first prefill plus one decode step, 'Prefill speed' is the second (v0.17.1 runtime/core/session_advanced.cc)"
           ],
           "failure_class": null,
@@ -534,7 +534,7 @@
             "process 2026-10-05T21:07:22+09:00: Prefill speed:        675.25 tokens/s; Decode speed:         79.08 tokens/s; Init time:            5.0189 s; Time to first token:  0.3932 s (load averages before: 3.35 3.55 3.63)",
             "process 2026-10-05T21:07:49+09:00: Prefill speed:        676.80 tokens/s; Decode speed:         79.43 tokens/s; Init time:            4.9992 s; Time to first token:  0.3929 s (load averages before: 2.61 3.36 3.56)",
             "process 2026-10-05T21:08:17+09:00: Prefill speed:        675.41 tokens/s; Decode speed:         79.12 tokens/s; Init time:            5.0211 s; Time to first token:  0.3937 s (load averages before: 2.42 3.25 3.51)",
-            "command: litert-lm benchmark DeepSeek-R1-Distill-Qwen-7B_q4_block32_ekv4096.litertlm --backend gpu -p 256 -d 256 --cache no --verbose --activation-data-type fp16 (one process per run, 3 runs, median taken; harness sup_cardbench_mac.sh, GPU runs inside the shared _GPU_LOCK window)",
+            "command: litert-lm benchmark DeepSeek-R1-Distill-Qwen-7B_q4_block32_ekv4096.litertlm --backend gpu -p 256 -d 256 --cache no --verbose --activation-data-type fp16 (one process per run, 3 runs, median taken)",
             "litert-lm benchmark runs the prefill twice: 'Time to first token' is the first prefill plus one decode step, 'Prefill speed' is the second (v0.17.1 runtime/core/session_advanced.cc)"
           ],
           "failure_class": null,
@@ -585,10 +585,10 @@
           },
           "error": null,
           "evidence": [
-            "pi5 LLM sweep row: `litert-lm benchmark --backend cpu --cpu-thread-count 4 -p 256 -d 256 --runs 1 --cache memory` (wave-2 driver pi5_llm_bench.py; --cache memory rather than the house --cache no, which OOM-kills every >=1.2B file on the 8 GB Pi — equivalence measured on granite-350m int8, +2-3%), 3 invocations per file with cool-down to <=52 C between them, vcgencmd measure_temp + get_throttled logged per invocation, peak RSS polled from /proc; throughput = median of the three invocations (spread in metrics); a row counts as measured only when the real-generation check (`litert-lm run`, degenerate-output check) passed and every invocation exited 0 with get_throttled 0x0",
+            "pi5 LLM sweep row: `litert-lm benchmark --backend cpu --cpu-thread-count 4 -p 256 -d 256 --runs 1 --cache memory` (driver pi5_llm_bench.py; --cache memory rather than --cache no, which OOM-kills every >=1.2B file on the 8 GB Pi — equivalence measured on granite-350m int8, +2-3%), 3 invocations per file with cool-down to <=52 C between them, vcgencmd measure_temp + get_throttled logged per invocation, peak RSS polled from /proc; throughput = median of the three invocations (spread in metrics); a row counts as measured only when the real-generation check (`litert-lm run`, degenerate-output check) passed and every invocation exited 0 with get_throttled 0x0",
             "versions: cpu=Raspberry Pi 5 Model B Rev 1.1, litert-lm=0.16.1, litert-lm-api=0.16.1, platform=Linux-6.18.34+rpt-rpi-2712-aarch64-with-glibc2.41, python=3.13.5",
             "cache mode 'memory'; -p 256 -d 256 --runs 1 --cpu-thread-count 4",
-            "gate ('What is 17 plus 26? Answer with the number only.'): status pass, exit 0, wall 306.0 s, output head \"[thought] I need to add 17 and 26 together. \\n\\nFirst, I'll add the units digits: \"",
+            "check ('What is 17 plus 26? Answer with the number only.'): status pass, exit 0, wall 306.0 s, output head \"[thought] I need to add 17 and 26 together. \\n\\nFirst, I'll add the units digits: \"",
             "invocation 0: exit=0 wall_s=522.3 temp 48.3->53.8C throttled=0x0 prefill_tps=10.41 decode_tps=1.73 ttft_s=29.8071 init_s=111.3886 peak_rss_mb=5509",
             "invocation 1: exit=0 wall_s=506.3 temp 49.9->53.8C throttled=0x0 prefill_tps=10.99 decode_tps=1.76 ttft_s=28.2533 init_s=111.3452 peak_rss_mb=5511",
             "invocation 2: exit=0 wall_s=506.3 temp 49.9->54.3C throttled=0x0 prefill_tps=11.01 decode_tps=1.77 ttft_s=28.1467 init_s=111.5353 peak_rss_mb=5497"

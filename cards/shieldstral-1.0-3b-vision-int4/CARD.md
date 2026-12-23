@@ -20,7 +20,7 @@ task: image-text-to-text
 | | |
 |---|---|
 | **Tool** | litert-torch via hf-to-litertlm (reproduction script there); the bundle embeds no Jinja — plain prefix/suffix turn markers only; minimum runtime litert-lm 0.15.0 (HF card Conversion) litert-torch 0.9.2 · litert-converter 0.3.0 · ai-edge-quantizer 0.8.0 · litert-lm-builder 0.15.0 · transformers 5.14.1 (HF card Conversion) |
-| **Command** | `TODO (reproduction script in hf-to-litertlm; invocation not stated on the card)` |
+| **Command** | `not recorded` |
 | **Quantization** | int4 blockwise-32 (OCTAV) decoder + int8 embedding (externalised) + int8 pixtral vision tower, static 560x560 (HF card Variants) |
 
 ## Artifacts

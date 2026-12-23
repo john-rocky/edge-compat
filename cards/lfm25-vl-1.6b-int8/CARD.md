@@ -19,7 +19,7 @@ task: image-text-to-text
 
 | | |
 |---|---|
-| **Tool** | litert-torch export_hf --task image_text_to_text (public mirror hf-to-litertlm lfm_work/convert_lfm25_vl.py + quantize_lfm25_vl.py) 0.9.3 (.venv-vl093: transformers 5.14.1, torch 2.12.1, torchvision 0.27.1) |
+| **Tool** | litert-torch export_hf --task image_text_to_text (hf-to-litertlm lfm_work/convert_lfm25_vl.py + quantize_lfm25_vl.py) 0.9.3 (transformers 5.14.1, torch 2.12.1, torchvision 0.27.1) |
 | **Command** | `python convert_lfm25_vl3b.py ../src_models/lfm25-vl-1.6b out_vl16b_int8 && python quantize_vl.py out_vl16b_int8/model.litertlm LFM2.5-VL-1.6B_int8.litertlm --recipe none  # export-time dynamic int8 is the convert default (no --fp); the quantize_vl pass adds ExecutorMetadata + the externalized-embedder int8 recipe` |
 | **Quantization** | int8 dynamic (text linears + convs + embedding, vision tower) — export-time dynamic_wi8_afp32; externalized embedder int8 via quantize_vl |
 

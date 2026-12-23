@@ -3,7 +3,7 @@
   "artifact_sha256": "ab3aa3aa48a27f2170caf025deb59dc5f2e6c392ff6968d73100f3a02c178138",
   "device": "galaxy-s26",
   "model_id": "mnn-pocket-0.3b-qualcomm-sm8850-ekv2048",
-  "notes": "MNN-Pocket-0.3B_qualcomm_sm8850_ekv2048.litertlm of litert-community/MNN-Pocket-0.3B: the NPU file compiled ahead of time for the Snapdragon SM8850 (Galaxy S26) with QAIRT 2.47.0.260601, so the phone loads compiled code instead of compiling at engine creation. Added 2026-11-07 (Hub commit 6ea52447 = main at the read), 380374152 B, sha256 ab3aa3aa48a27f2170caf025deb59dc5f2e6c392ff6968d73100f3a02c178138. Measured 2026-11-07 on a Galaxy S26 in the run r13 (the v0.19.1 tag build without the compiler plugin; the NPU file's processes in the same hold as the control).",
+  "notes": "MNN-Pocket-0.3B_qualcomm_sm8850_ekv2048.litertlm of litert-community/MNN-Pocket-0.3B: the NPU file compiled ahead of time for the Snapdragon SM8850 (Galaxy S26) with QAIRT 2.47.0.260601, so the phone loads compiled code instead of compiling at engine creation. Added 2026-11-07 (Hub commit 6ea52447 = main at the read), 380374152 B, sha256 ab3aa3aa48a27f2170caf025deb59dc5f2e6c392ff6968d73100f3a02c178138. Measured 2026-11-07 on a Galaxy S26 (the v0.19.1 tag build without the compiler plugin; the NPU file's processes in the same run as the control).",
   "quantization": "the NPU file (mnn-pocket-0.3b-qualcomm-npu-ekv2048) compiled ahead of time for the Snapdragon SM8850 with QAIRT 2.47.0.260601 (litert-torch 6d4c622 compile_litertlm, O3, one QNN context with shared weights for both signatures; the aux graphs left uncompiled); every other section byte-identical to the NPU file's",
   "results": [
     {
@@ -24,7 +24,7 @@
       "error": null,
       "evidence": [
         "artifact: litert-community/MNN-Pocket-0.3B `MNN-Pocket-0.3B_qualcomm_sm8850_ekv2048.litertlm` at main 6ea52447: LFS sha256 ab3aa3aa48a27f2170caf025deb59dc5f2e6c392ff6968d73100f3a02c178138, 380374152 B (anonymous Hub API tree read 2026-11-07 13:13:06 JST)",
-        "(hold b1) ITEMJSON full texts: units 50, equal 50, different 0, missing none"
+        "(run b1) full texts compared item by item: units 50, equal 50, different 0, missing none"
       ],
       "failure_class": null,
       "full_delegation": false,

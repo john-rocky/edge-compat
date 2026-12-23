@@ -37,13 +37,12 @@
           "error": null,
           "evidence": [
             "command (\"$(F $n)\" = Ornith-1.5-9B_int8.litertlm): uvx --from litert-lm==0.17.1 litert-lm run \"$(F $n)\" --backend cpu --prompt \"What is the capital of France? Answer in one word.\" --cache no",
-            "bundle: Ornith-1.5-9B_int8.litertlm sha256 f21058268a2b66a351007a1c3268dba79387943ea27cb595e6203c3b36d05586 (now a hard link of Ornith-1.5-9B_int8.litertlm) = the Hugging Face LFS oid of litert-community/Ornith-1.5-9B at main (upload commit 75418dc3), tree API read 2026-10-17 17:48 JST",
-            "RAM check: held 3 samples after 120 s (reclaimable 110.2 GB (need 70))",
+            "bundle: Ornith-1.5-9B_int8.litertlm sha256 f21058268a2b66a351007a1c3268dba79387943ea27cb595e6203c3b36d05586 = the Hugging Face LFS oid of litert-community/Ornith-1.5-9B at main (upload commit 75418dc3), tree API read 2026-10-17 17:48 JST",
             "stdout: Paris",
             "EXIT=0",
-            "process footprint (swap guard, 15 s samples): max 39 GB; no guard kill",
+            "process footprint (15 s samples): max 39 GB",
             "2026-10-15 10:42:18 JST 0.17.1 run int8 exit 0: Paris EXIT=0",
-            "Engine.tokenize on the litert-lm 0.17.1 wheel (CPU engine, cache_dir ':nocache', 2026-10-15T11:14:23+0900 .. 2026-10-15T11:15:32+0900): ids equal to the tokenizers library on the repo's tokenizer.json for 174 of 174 probes (21 corpus texts + every gate / eval prompt + the 8 rendered 8-question prompts); detokenize round trip 171 of 174 (the 3 others are NFD inputs that tokenizers itself does not return)"
+            "Engine.tokenize on the litert-lm 0.17.1 wheel (CPU engine, cache_dir ':nocache', 2026-10-15T11:14:23+0900 .. 2026-10-15T11:15:32+0900): ids equal to the tokenizers library on the repo's tokenizer.json for 174 of 174 inputs (21 corpus texts + every check / eval prompt + the 8 rendered 8-question prompts); detokenize round trip 171 of 174 (the 3 others are NFD inputs that tokenizers itself does not return)"
           ],
           "failure_class": null,
           "full_delegation": null,
@@ -90,10 +89,10 @@
           "error": null,
           "evidence": [
             "command (both passes): litert-lm benchmark Ornith-1.5-9B_int8.litertlm --backend cpu -p 1024 -d 256 --max-num-tokens 2048 --runs 3 --cache no",
-            "bundle: Ornith-1.5-9B_int8.litertlm sha256 f21058268a2b66a351007a1c3268dba79387943ea27cb595e6203c3b36d05586 (now a hard link of Ornith-1.5-9B_int8.litertlm) = the Hugging Face LFS oid of litert-community/Ornith-1.5-9B at main (upload commit 75418dc3), tree API read 2026-10-17 17:48 JST",
+            "bundle: Ornith-1.5-9B_int8.litertlm sha256 f21058268a2b66a351007a1c3268dba79387943ea27cb595e6203c3b36d05586 = the Hugging Face LFS oid of litert-community/Ornith-1.5-9B at main (upload commit 75418dc3), tree API read 2026-10-17 17:48 JST",
             "pass 1: prefill 229.74 / decode 14.75 tok/s, TTFT 4.5265 s, init 93.7596 s",
             "pass 2: prefill 238.53 / decode 15.2 tok/s, TTFT 4.359 s, init 89.6482 s",
-            "process footprint (swap guard, 15 s samples): max 47 GB as the guard prints it = 50.47 GB in bytes / 1e9 (50.47 / 50.47); no guard kill"
+            "process footprint (15 s samples): max 47 GB as printed = 50.47 GB in bytes / 1e9 (50.47 / 50.47)"
           ],
           "failure_class": null,
           "full_delegation": null,
@@ -149,11 +148,11 @@
           "error": null,
           "evidence": [
             "command (both passes): litert-lm benchmark Ornith-1.5-9B_int8.litertlm --backend gpu -p 1024 -d 256 --max-num-tokens 2048 --runs 3 --cache no",
-            "bundle: Ornith-1.5-9B_int8.litertlm sha256 f21058268a2b66a351007a1c3268dba79387943ea27cb595e6203c3b36d05586 (now a hard link of Ornith-1.5-9B_int8.litertlm) = the Hugging Face LFS oid of litert-community/Ornith-1.5-9B at main (upload commit 75418dc3), tree API read 2026-10-17 17:48 JST",
+            "bundle: Ornith-1.5-9B_int8.litertlm sha256 f21058268a2b66a351007a1c3268dba79387943ea27cb595e6203c3b36d05586 = the Hugging Face LFS oid of litert-community/Ornith-1.5-9B at main (upload commit 75418dc3), tree API read 2026-10-17 17:48 JST",
             "pass 1: prefill 610.19 / decode 40.8 tok/s, TTFT 1.7028 s, init 86.7405 s",
             "pass 2: prefill 607.75 / decode 38.33 tok/s, TTFT 1.7111 s, init 92.7405 s",
             "delegation from the verbose `run` of the same bytes (2026-10-15, --backend gpu --cache no --verbose): Replacing 34373 out of 34373 node(s) with delegate (LITERT_WEBGPU) node, yielding 1 partitions for subgraph 0 (prefill_1024). .. Replacing 2920 out of 2920 node(s) with delegate (LITERT_WEBGPU) node, yielding 1 partitions for subgraph 6 (decode). (7 decoder signatures, 132963 / 132963 nodes, one partition each, no 'Validation error' / 'Shape mismatch' line); 2026-10-15 04:33:32 JST gpu run verbose int8 exit 0 replacing=7 validation_error=0 shape_mismatch=0 | reply \"Paris.\"",
-            "GPU engine footprint of that verbose run (swap guard): 9.71 GB in bytes / 1e9; the benchmark passes ran without a guard"
+            "GPU engine footprint of that verbose run: 9.71 GB in bytes / 1e9"
           ],
           "failure_class": null,
           "full_delegation": null,
@@ -207,7 +206,7 @@
     "fp32 GPU activations are declared: with the runtime's fp16 default this file answered 0 of 8 check questions (every reply a run of `!`) for 4.5 % less time (card L47, L63).",
     "Tool calling: a tool passed through the API is not rendered (no tool list in the template); with Ornith's own tool block the model writes the call in Qwen3.5's XML form as text, which the runtime does not parse or run (LiteRT-LM issue 3927); a tool result sent back as a `tool` message was not used (card L79).",
     "One Engine per conversation: the runtime starts a new Conversation from the earlier one's recurrent state (LiteRT-LM issue 3165); the probe on these files gave the same answers on a shared and a fresh Engine, but the state is carried all the same (card L81).",
-    "Galaxy S26: the int8 file was not started on the phone's GPU (a sibling 8B-class int8 file restarted the phone during its GPU warm-up) and the CPU was not run (13.8 GB by the earlier CPU peak factor against 11.66 GB); Pixel 8a not run; not run on an NPU (card L98-L100).",
+    "Galaxy S26: the int8 file was not started on the phone's GPU (an 8B-class int8 file restarted the phone during its GPU warm-up) and the CPU was not run (an estimated 13.8 GB against 11.66 GB); Pixel 8a not run; not run on an NPU (card L98-L100).",
     "iOS not measured: one 8.57 GiB TFLite section, over the ~2 GiB single-section limit (card L43).",
     "Accuracy: GSM8K n=100 (thinking off, greedy, at most 2,048 output tokens, Mac GPU): bf16 94 / int8 95, agreeing on 93 of 100 questions (card L57-L63).",
     "Mac: the faster file on the CPU (21.47 vs 32.37 s; prefill 234 vs 68 tok/s) and the slower on the GPU (8.16 vs 7.28 s); without --cache, the first CPU `run` writes a 7.99 GB compiled-weights cache next to the model; the CLI's printed init sums overlapping init phases (card L38-L43, L75, L85)."

@@ -3,7 +3,7 @@
   "artifact_sha256": "21948cd632b1b9f25694d8c26bd9190126a630c096746d359fcdcdda590b1b13",
   "device": "galaxy-s26",
   "model_id": "d1-omni-2b__d1-omni-2b_decide_b8_l128_fp16fc",
-  "notes": "d1-Omni-2B (litert-community/d1-Omni-2B-LiteRT main bbbff8de, created 2026-11-02; card license other (lfm1.0), base model LiquidAI/d1-Omni-2B; anonymous Hub API read 2026-11-03T02:46:35+0900): the `decide` graph, bucket `b8_L128`, form `fp16fc` (the fp16-FC). Hub file `d1-omni-2b_decide_b8_L128_fp16fc.tflite` 2,934,942,096 B; artifact_sha256 = its LFS oid = the phone's read-back in each run's hold. Signature `decide_b8_L128`; its I/O as the app read it: inputs embeds float32 [8,128,2048], sees_q float32 [8,128,66], sees_k float32 [8,128,66] -> outputs hidden float32 [8,128,2048]. Measured on the Galaxy S26 (SM-S942Q) (device holds of runs r8): one result per run, and per timing set in a timing run. output_match is null on every result: the work compares each row with its own Mac Metal fp32 run of the same rows (metrics.vs_mac_metal_fp32_*: max |d| and the smallest cosine over the rows with the same input bytes), not with a CPU reference of the same bytes under the element rule.",
+  "notes": "d1-Omni-2B (litert-community/d1-Omni-2B-LiteRT main bbbff8de, created 2026-11-02; card license other (lfm1.0), base model LiquidAI/d1-Omni-2B; anonymous Hub API read 2026-11-03T02:46:35+0900): the `decide` graph, bucket `b8_L128`, form `fp16fc`. Hub file `d1-omni-2b_decide_b8_L128_fp16fc.tflite` 2,934,942,096 B; artifact_sha256 = its LFS oid = the phone's read-back in each run. Signature `decide_b8_L128`; its I/O as the app read it: inputs embeds float32 [8,128,2048], sees_q float32 [8,128,66], sees_k float32 [8,128,66] -> outputs hidden float32 [8,128,2048]. Measured on the Galaxy S26 (SM-S942Q): one result per run, and per timing set in a timing run. output_match is null on every result: each row is compared with its own Mac Metal fp32 run of the same rows (metrics.vs_mac_metal_fp32_*: max |d| and the smallest cosine over the rows with the same input bytes), not with a CPU reference of the same bytes under the element rule.",
   "quantization": null,
   "results": [
     {
@@ -23,7 +23,7 @@
       },
       "error": null,
       "evidence": [
-        "the gate app r10 (com.mlboydaisuke.d1omni.gate, Kotlin CompiledModel on LiteRT 2.2.0 from Maven; APK sha256 0b6d6f70ac0cf4c7…, the APK its run config installs), one app process per run; per call = write every input + CompiledModel.run() + read every output (the app's write_run_read_ms; the GPU's run() returns before the compute ends and the read waits for it)",
+        "the test app (com.mlboydaisuke.d1omni.gate, Kotlin CompiledModel on LiteRT 2.2.0 from Maven; APK sha256 0b6d6f70ac0cf4c7…, the APK its run config installs), one app process per run; per call = write every input + CompiledModel.run() + read every output (the app's write_run_read_ms; the GPU's run() returns before the compute ends and the read waits for it)",
         "file measured: d1-omni-2b_decide_b8_L128_fp16fc.tflite = litert-community/d1-Omni-2B-LiteRT `d1-omni-2b_decide_b8_L128_fp16fc.tflite` (2,934,942,096 B), LFS oid 21948cd632b1b9f25694d8c26bd9190126a630c096746d359fcdcdda590b1b13 (Hub tree read 2026-11-03T02:46:35+0900); the phone's copy read back equal (MATCH)",
         "(app pid 21842): `11-02 10:03:05.826 21842 21891 I tflite  : Replacing 2104 out of 2104 node(s) with delegate (LITERT_CL) node, yielding 1 partitions for subgraph 0 (main).`",
         "Run s8_b8s64 started 2026-11-02 10:03:04 JST, ready check `check run, not waited for clean (thermal 1, cap none, kgsl_pwrlevel 0); rested 119s since 10:01:05`; build Android 16 BP4A.251205.006.S942QOPS1AZH9",
@@ -68,7 +68,7 @@
       "prefill_tokens_per_s": null,
       "provenance": "measured",
       "runs": true,
-      "signature": "GPU (ML Drift OpenCL) precision FP32, constant tensor sharing on; gate app r10; gate mode, 8 row(s) of b8s64.json on signature decide_b8_L128; run r8 hold s8 run s8_b8s64",
+      "signature": "GPU (ML Drift OpenCL) precision FP32, constant tensor sharing on; test app; gate mode, 8 row(s) of b8s64.json on signature decide_b8_L128; run s8_b8s64",
       "total_ops": 2104,
       "ttft_ms": null
     },
@@ -89,7 +89,7 @@
       },
       "error": null,
       "evidence": [
-        "the gate app r10 (com.mlboydaisuke.d1omni.gate, Kotlin CompiledModel on LiteRT 2.2.0 from Maven; APK sha256 0b6d6f70ac0cf4c7…, the APK its run config installs), one app process per run; per call = write every input + CompiledModel.run() + read every output (the app's write_run_read_ms; the GPU's run() returns before the compute ends and the read waits for it)",
+        "the test app (com.mlboydaisuke.d1omni.gate, Kotlin CompiledModel on LiteRT 2.2.0 from Maven; APK sha256 0b6d6f70ac0cf4c7…, the APK its run config installs), one app process per run; per call = write every input + CompiledModel.run() + read every output (the app's write_run_read_ms; the GPU's run() returns before the compute ends and the read waits for it)",
         "file measured: d1-omni-2b_decide_b8_L128_fp16fc.tflite = litert-community/d1-Omni-2B-LiteRT `d1-omni-2b_decide_b8_L128_fp16fc.tflite` (2,934,942,096 B), LFS oid 21948cd632b1b9f25694d8c26bd9190126a630c096746d359fcdcdda590b1b13 (Hub tree read 2026-11-03T02:46:35+0900); the phone's copy read back equal (MATCH)",
         "(app pid 23426): `11-02 10:07:11.740 23426 23467 I tflite  : Replacing 2104 out of 2104 node(s) with delegate (LITERT_CL) node, yielding 1 partitions for subgraph 0 (main).`",
         "Run s8t_tm64s started 2026-11-02 10:07:10 JST, ready check `clean; rested 185s since 10:04:05`; build Android 16 BP4A.251205.006.S942QOPS1AZH9",
@@ -129,7 +129,7 @@
       "prefill_tokens_per_s": null,
       "provenance": "measured",
       "runs": true,
-      "signature": "GPU (ML Drift OpenCL) precision FP32, constant tensor sharing on; gate app r10; timing mode, set 64_states (request, 8 row(s) per request) on signature decide_b8_L128; run r8 hold s8 run s8t_tm64s",
+      "signature": "GPU (ML Drift OpenCL) precision FP32, constant tensor sharing on; test app; timing mode, set 64_states (request, 8 row(s) per request) on signature decide_b8_L128; run s8t_tm64s",
       "total_ops": 2104,
       "ttft_ms": null
     }

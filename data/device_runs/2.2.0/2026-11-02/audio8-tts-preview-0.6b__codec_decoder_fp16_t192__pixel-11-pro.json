@@ -23,12 +23,12 @@
       },
       "error": null,
       "evidence": [
-        "the LiteRT C API runner a8c_runner (private; binary sha256 8356e891610fd34d…, the same bytes built against the LiteRT v2.2.0 and v2.3.2 headers) driven by a benchmark script, one runner process per run; per call = input write + run + read back of output 0; --cpu-threads 4 on every run and --cpu-fallback 1 on the GPU runs (the Preview Android app's Options(GPU, CPU)); the runner and the LiteRT 2.2.0 Maven libLiteRt.so / GPU accelerator read back MATCH",
-        "file measured: the codec_decoder_fp16_T192_pmr.tflite = the Hub's codec_decoder_fp16_T192.tflite (261829760 B, sha256 21c04bd04ed27c42ec6fc92cf26a854850fc7c8d746fb766cca04bc3640d1b68 = the Hub LFS oid of litert-community/Audio8-TTS-Preview-0.6b main 3d59a74c (tree read 2026-11-03 12:51:35 JST)), the bytes that replaced the first-published decoder on 2026-11-02 (the same bytes as litert-community/Audio8-TTS-Realistic-0.6b's file of that name); the phone's copy read back MATCH",
+        "the LiteRT C API runner a8c_runner (binary sha256 8356e891610fd34d…, the same bytes built against the LiteRT v2.2.0 and v2.3.2 headers) driven by a benchmark script, one runner process per run; per call = input write + run + read back of output 0; --cpu-threads 4 on every run and --cpu-fallback 1 on the GPU runs (Options(GPU, CPU)); the runner and the LiteRT 2.2.0 Maven libLiteRt.so / GPU accelerator matched when read back",
+        "file measured: the Hub's codec_decoder_fp16_T192.tflite (261829760 B, sha256 21c04bd04ed27c42ec6fc92cf26a854850fc7c8d746fb766cca04bc3640d1b68 = the Hub LFS oid of litert-community/Audio8-TTS-Preview-0.6b main 3d59a74c (tree read 2026-11-03 12:51:35 JST)), the same bytes as litert-community/Audio8-TTS-Realistic-0.6b's file of that name; the phone's copy matched when read back",
         "`Replacing 972 out of 1105 node(s) with delegate (LITERT_CL) node, yielding 2 partitions for subgraph 0 (main).` / `Replacing 88 out of 134 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 2 partitions for subgraph 0 (main).`",
-        "Run f1-p-g-pmr192: verdict PASS; (a) PASS, (b) PASS, (c) PASS; speech checks of run r2a, scored on the Mac against the same file's Mac CPU output (ai-edge-litert 2.2.0, XNNPACK 4 threads, the same codes): (a) whisper large-v3-turbo errors per utterance <= Mac + 1 word (en) / + 2 characters (ja); (b) mean UTMOS22 >= Mac - 0.10 and not lower on every utterance; (c) the correlation of each real output with the same run's all-zero-codes output < 0.5; metrics.bar_pass = all three",
+        "Verdict PASS; (a) PASS, (b) PASS, (c) PASS; speech checks, scored on the Mac against the same file's Mac CPU output (ai-edge-litert 2.2.0, XNNPACK 4 threads, the same codes): (a) whisper large-v3-turbo errors per utterance <= Mac + 1 word (en) / + 2 characters (ja); (b) mean UTMOS22 >= Mac - 0.10 and not lower on every utterance; (c) the correlation of each real output with the same run's all-zero-codes output < 0.5; metrics.bar_pass = all three",
         "output_match recomputed from the raw outputs against the same graph's Mac CPU outputs under |out - ref| <= max(1e-5, 1e-3 * |ref|): 6456460 of 6684672 elements outside, max |d| 0.09821563959121704; false is the float16 arithmetic of the GPU against the CPU's float32 under this element rule, while the output follows the codes (check (c)) and the speech checks pass (metrics.bar_pass)",
-        "Run f1-p-g-pmr192 2026-11-02 20:08:54 – 2026-11-02 20:10:00, ready check `uncapped (thermal 1, no CPU cap, gpu_cooling 0); rested 43s since 20:08:09`",
+        "Run 2026-11-02 20:08:54 – 2026-11-02 20:10:00, ready check `uncapped (thermal 1, no CPU cap, gpu_cooling 0); rested 43s since 20:08:09`",
         "`2166.5 ms (8; 1949.4–2189.0; compile 7552.0 ms; ready = uncapped at thermal status 1, right after f1-6)`",
         "thread count corrected 2026-11-08: this runner build passed --cpu-threads under the CPU option name \"cpu_options\"; LiteRT 2.2.0 and 2.3.2 read the name \"xnnpack\" and drop an option under another name without an error, so the CPU work of this run ran on one thread. Read on 2026-11-08: the same runner binaries with the same library (libLiteRt.so 97355a36…) ran one thread on the same two phones (/proc/<pid>/task, CPU time over wall time 0.99), and the fixed runner on four threads gave the same outputs."
       ],
@@ -71,7 +71,7 @@
       "prefill_tokens_per_s": null,
       "provenance": "measured",
       "runs": true,
-      "signature": "GPU with CPU fallback, default precision (no precision key: the Preview app's setting)",
+      "signature": "GPU with CPU fallback, default precision (no precision key)",
       "total_ops": 1105,
       "ttft_ms": null
     }

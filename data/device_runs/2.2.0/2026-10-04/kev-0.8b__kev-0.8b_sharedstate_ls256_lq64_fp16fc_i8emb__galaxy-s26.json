@@ -25,7 +25,7 @@
    "ttft_ms": null,
    "peak_mem_mb": null,
    "context_length": null,
-   "signature": "GpuOptions precision=FP16_WITH_FP32_ACCUM, constant tensor sharing off; gate app (per-call build), request block v2 pair path",
+   "signature": "GpuOptions precision=FP16_WITH_FP32_ACCUM, constant tensor sharing off; test app (per-call build), pair path",
    "metrics": {
     "load_compile_ms": 14040.250359,
     "warmup_requests": 2.0,
@@ -68,8 +68,8 @@
     "sampler_samples": 27.0
    },
    "evidence": [
-    "Debug gate app com.mlboydaisuke.kev.gate (published copy android/measure/GateActivity.kt in the staged repo), Kotlin CompiledModel, com.google.ai.edge.litert:litert 2.2.0, one process per run after force-stop = cold compile without a program cache; build (environment): run 14 holds 1-7 the run-10 build (sha256 6071dea8...), from hold 9 the per-call builds, the last one _cool (sha256 e22ae9ea...: every call's device time and ms, warm-up count, repetitions, cool_ms; timing reports of holds 10-13 record cool_ms 20000); the app writes ids int32 [1,L] and valid float32 [1,L], runs state_prefill_<Ls> then one question_step_<Ls>_64 call per question, keeping the read-out rows ([decide, *option ends]) for the host pointer head.",
-    "request block v2, pair path, run kev_s26_r14_V2N_C_gpu_fp16acc32_Ls256_timing, constant tensor sharing off: per request id 2 warm-up + 6 timed requests in each handover mode (direct = the state tensors handed from state_prefill to question_step inside LiteRT, host = read back and written again); card rule = median of the requests whose start sample shows the GPU uncapped (CPU cap stated, not excluded). 2 question(s) own_order_06: pair 345.3 ms (n 6 GPU-uncapped, strict burst n 6) vs the row path 399.0 ms (L256 399.0); 3 question(s) own_email_03: pair 407.0 ms (n 6 GPU-uncapped, strict burst n 0) vs the row path 593.5 ms (L256 593.5).",
+    "Debug test app com.mlboydaisuke.kev.gate (published copy android/measure/GateActivity.kt in the repo), Kotlin CompiledModel, com.google.ai.edge.litert:litert 2.2.0, one process per run after force-stop = cold compile without a program cache; build (environment): first the build with sha256 6071dea8..., then the per-call builds, the last one (sha256 e22ae9ea...: every call's device time and ms, warm-up count, repetitions, cool_ms; some timing reports record cool_ms 20000); the app writes ids int32 [1,L] and valid float32 [1,L], runs state_prefill_<Ls> then one question_step_<Ls>_64 call per question, keeping the read-out rows ([decide, *option ends]) for the host pointer head.",
+    "pair path, run kev_s26_r14_V2N_C_gpu_fp16acc32_Ls256_timing, constant tensor sharing off: per request id 2 warm-up + 6 timed requests in each handover mode (direct = the state tensors handed from state_prefill to question_step inside LiteRT, host = read back and written again); card rule = median of the requests whose start sample shows the GPU uncapped (CPU cap stated, not excluded). 2 question(s) own_order_06: pair 345.3 ms (n 6 GPU-uncapped) vs the row path 399.0 ms (L256 399.0); 3 question(s) own_email_03: pair 407.0 ms (n 6 GPU-uncapped) vs the row path 593.5 ms (L256 593.5).",
     "latency_p50_ms null: the unit is a request (state_prefill + n question_step calls); the per-request medians and the per-call medians of the question_step signature are in metrics.",
     "ready check before the run: clean; rested 152s since 21:56:39.",
     "conditions: before 2026-10-04 21:59:11 thermal status 0, battery temperature:375 (tenths of a degree C), kgsl max_clock_mhz 1300 thermal_pwrlevel 0, freq_capped: none; after 2026-10-04 22:00:07 thermal status 1, temperature:393, kgsl max_clock_mhz 1300 thermal_pwrlevel 0, freq_capped: policy0:3187200/3628800 policy6:3398400/4742400.",
@@ -109,7 +109,7 @@
    "ttft_ms": null,
    "peak_mem_mb": null,
    "context_length": null,
-   "signature": "GpuOptions precision=FP16_WITH_FP32_ACCUM, constant tensor sharing on; gate app (per-call build), request block v2 pair path",
+   "signature": "GpuOptions precision=FP16_WITH_FP32_ACCUM, constant tensor sharing on; test app (per-call build), pair path",
    "metrics": {
     "load_compile_ms": 10684.231454,
     "warmup_requests": 2.0,
@@ -152,8 +152,8 @@
     "sampler_samples": 26.0
    },
    "evidence": [
-    "Debug gate app com.mlboydaisuke.kev.gate (published copy android/measure/GateActivity.kt in the staged repo), Kotlin CompiledModel, com.google.ai.edge.litert:litert 2.2.0, one process per run after force-stop = cold compile without a program cache; build (environment): run 14 holds 1-7 the run-10 build (sha256 6071dea8...), from hold 9 the per-call builds, the last one _cool (sha256 e22ae9ea...: every call's device time and ms, warm-up count, repetitions, cool_ms; timing reports of holds 10-13 record cool_ms 20000); the app writes ids int32 [1,L] and valid float32 [1,L], runs state_prefill_<Ls> then one question_step_<Ls>_64 call per question, keeping the read-out rows ([decide, *option ends]) for the host pointer head.",
-    "request block v2, pair path, run kev_s26_r14_V2S_C_gpu_fp16acc32_Ls256_timing, constant tensor sharing on: per request id 2 warm-up + 6 timed requests in each handover mode (direct = the state tensors handed from state_prefill to question_step inside LiteRT, host = read back and written again); card rule = median of the requests whose start sample shows the GPU uncapped (CPU cap stated, not excluded). 2 question(s) own_order_06: pair 445.2 ms (n 5 GPU-uncapped, strict burst n 5) vs the row path 399.0 ms (L256 399.0); 3 question(s) own_email_03: pair 538.4 ms (n 2 GPU-uncapped, strict burst n 2) vs the row path 593.5 ms (L256 593.5).",
+    "Debug test app com.mlboydaisuke.kev.gate (published copy android/measure/GateActivity.kt in the repo), Kotlin CompiledModel, com.google.ai.edge.litert:litert 2.2.0, one process per run after force-stop = cold compile without a program cache; build (environment): first the build with sha256 6071dea8..., then the per-call builds, the last one (sha256 e22ae9ea...: every call's device time and ms, warm-up count, repetitions, cool_ms; some timing reports record cool_ms 20000); the app writes ids int32 [1,L] and valid float32 [1,L], runs state_prefill_<Ls> then one question_step_<Ls>_64 call per question, keeping the read-out rows ([decide, *option ends]) for the host pointer head.",
+    "pair path, run kev_s26_r14_V2S_C_gpu_fp16acc32_Ls256_timing, constant tensor sharing on: per request id 2 warm-up + 6 timed requests in each handover mode (direct = the state tensors handed from state_prefill to question_step inside LiteRT, host = read back and written again); card rule = median of the requests whose start sample shows the GPU uncapped (CPU cap stated, not excluded). 2 question(s) own_order_06: pair 445.2 ms (n 5 GPU-uncapped) vs the row path 399.0 ms (L256 399.0); 3 question(s) own_email_03: pair 538.4 ms (n 2 GPU-uncapped) vs the row path 593.5 ms (L256 593.5).",
     "latency_p50_ms null: the unit is a request (state_prefill + n question_step calls); the per-request medians and the per-call medians of the question_step signature are in metrics.",
     "ready check before the run: clean; rested 186s since 21:49:23.",
     "conditions: before 2026-10-04 21:52:29 thermal status 0, battery temperature:377 (tenths of a degree C), kgsl max_clock_mhz 1300 thermal_pwrlevel 0, freq_capped: none; after 2026-10-04 21:53:23 thermal status 1, temperature:401, kgsl max_clock_mhz 1100 thermal_pwrlevel 2, freq_capped: none.",
@@ -193,7 +193,7 @@
    "ttft_ms": null,
    "peak_mem_mb": null,
    "context_length": null,
-   "signature": "GpuOptions precision=FP16_WITH_FP32_ACCUM, constant tensor sharing on; gate app, shared-state gate mode 341 rows",
+   "signature": "GpuOptions precision=FP16_WITH_FP32_ACCUM, constant tensor sharing on; test app, shared-state gate mode 341 rows",
    "metrics": {
     "rows": 341.0,
     "finite_rows": 341.0,
@@ -232,8 +232,8 @@
     "sampler_samples": 173.0
    },
    "evidence": [
-    "Debug gate app com.mlboydaisuke.kev.gate (published copy android/measure/GateActivity.kt in the staged repo), Kotlin CompiledModel, com.google.ai.edge.litert:litert 2.2.0, one process per run after force-stop = cold compile without a program cache; build (environment): run 14 holds 1-7 the run-10 build (sha256 6071dea8...), from hold 9 the per-call builds, the last one _cool (sha256 e22ae9ea...: every call's device time and ms, warm-up count, repetitions, cool_ms; timing reports of holds 10-13 record cool_ms 20000); the app writes ids int32 [1,L] and valid float32 [1,L], runs state_prefill_<Ls> (ids + valid of the shared state) and then one question_step_<Ls>_64 call per question (64-token question rows, the state handed over either directly between the two signatures or through the host), keeping the read-out rows ([decide, *option ends]) for the host pointer head.",
-    "shared-state gate mode, run kev_s26_r14_P256_C_gpu_fp16acc32_share_gate, constant tensor sharing on: 323 requests, 341 rows; _host.f32; direct and host read-out dumps bit-identical: True.",
+    "Debug test app com.mlboydaisuke.kev.gate (published copy android/measure/GateActivity.kt in the repo), Kotlin CompiledModel, com.google.ai.edge.litert:litert 2.2.0, one process per run after force-stop = cold compile without a program cache; build (environment): first the build with sha256 6071dea8..., then the per-call builds, the last one (sha256 e22ae9ea...: every call's device time and ms, warm-up count, repetitions, cool_ms; some timing reports record cool_ms 20000); the app writes ids int32 [1,L] and valid float32 [1,L], runs state_prefill_<Ls> (ids + valid of the shared state) and then one question_step_<Ls>_64 call per question (64-token question rows, the state handed over either directly between the two signatures or through the host), keeping the read-out rows ([decide, *option ends]) for the host pointer head.",
+    "shared-state gate mode, run kev_s26_r14_P256_C_gpu_fp16acc32_share_gate, constant tensor sharing on: 323 requests, 341 rows; direct and host read-out dumps bit-identical: True.",
     "parity vs the author's torch fp32 oracle (tag kev-1.0; unrounded probs = Kev-0.8B-LiteRT/fixtures/oracle_probs.json); 'near-tie' = oracle top-2 gap <= 0.02; counts in metrics include the red-arm row: argmax 339/341, non-near-tie 330/330, near-tie 9/11 (flips tv4_023/answer, own_sensor_08/alert), max |dp| 0.01099, mean |dp| 0.00108, red arm (red_arm_000 vs oracle tv4_000, one word changed) 0.04673 > 0.02.",
     "output_match null: no Mac run of this pair file kept its read-out rows, so the shared element rule against the same bytes cannot be computed (the device_parity same_file block compares against the Mac CPU rows of the L128 / L256 ROW graph, a different file).",
     "latency_p50_ms null: the unit is a request (one state_prefill call + one question_step call per question); request medians of this check run are in metrics and the timing-mode records carry the request medians.",

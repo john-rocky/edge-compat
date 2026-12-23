@@ -62,9 +62,9 @@ Model-level on-device results — measured behavior of this exact artifact on th
 
 | Device | Accelerator | Status | Full delegation | Output match | Prompt (tokens) | Latency p50 (ms) | Prefill tok/s | Decode tok/s | TTFT (ms) | Peak mem (MB) | Environment | Date | Provenance |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| galaxy-s26 | gpu_mldrift | output_mismatch | yes | MISMATCH | sig:GpuOptions precision=FP16; host fp16 token table (inputs_embeds); debug gate app com.phocinae.gate | 30.739948 | - | - | - | - | Galaxy S26 (SM-S942Q) · Qualcomm SM8850 · litert 2.2.0 · Android 36 build BP4A.251205.006.S942QOPS1AZH9 | 2026-10-10 | measured |
-| galaxy-s26 | gpu_mldrift | output_mismatch | yes | MISMATCH | sig:GpuOptions precision=FP16_WITH_FP32_ACCUM; host fp16 token table (inputs_embeds); debug gate app com.phocinae.gate | 40.445521 | - | - | - | - | Galaxy S26 (SM-S942Q) · Qualcomm SM8850 · litert 2.2.0 · Android 36 build BP4A.251205.006.S942QOPS1AZH9 | 2026-10-10 | measured |
-| galaxy-s26 | npu_qnn | output_mismatch | yes | MISMATCH | sig:QualcommOptions JIT (HTP, BURST); host fp16 token table (inputs_embeds); debug gate app com.phocinae.gate | 26.921459 | - | - | - | - | Galaxy S26 (SM-S942Q) · Qualcomm SM8850 · litert 2.2.0 · Android 36 build BP4A.251205.006.S942QOPS1AZH9 | 2026-10-10 | measured |
+| galaxy-s26 | gpu_mldrift | output_mismatch | yes | MISMATCH | sig:GpuOptions precision=FP16; host fp16 token table (inputs_embeds); a debug test app | 30.739948 | - | - | - | - | Galaxy S26 (SM-S942Q) · Qualcomm SM8850 · litert 2.2.0 · Android 36 build BP4A.251205.006.S942QOPS1AZH9 | 2026-10-10 | measured |
+| galaxy-s26 | gpu_mldrift | output_mismatch | yes | MISMATCH | sig:GpuOptions precision=FP16_WITH_FP32_ACCUM; host fp16 token table (inputs_embeds); a debug test app | 40.445521 | - | - | - | - | Galaxy S26 (SM-S942Q) · Qualcomm SM8850 · litert 2.2.0 · Android 36 build BP4A.251205.006.S942QOPS1AZH9 | 2026-10-10 | measured |
+| galaxy-s26 | npu_qnn | output_mismatch | yes | MISMATCH | sig:QualcommOptions JIT (HTP, BURST); host fp16 token table (inputs_embeds); a debug test app | 26.921459 | - | - | - | - | Galaxy S26 (SM-S942Q) · Qualcomm SM8850 · litert 2.2.0 · Android 36 build BP4A.251205.006.S942QOPS1AZH9 | 2026-10-10 | measured |
 
 ## Pitfalls
 

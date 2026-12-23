@@ -19,7 +19,7 @@ task: text-generation
 
 | | |
 |---|---|
-| **Tool** | hf-to-litertlm, family recipe (2026-08-25) (card L49-L50) TODO (the card names the converter but not its version) |
+| **Tool** | hf-to-litertlm, family recipe (2026-08-25) (card L49-L50) not recorded |
 | **Command** | `convert_granite4h.py (hf-to-litertlm, 2026-08-25; invocation not stated in the card) (card L50)` |
 | **Quantization** | fp16 weights (convs/SSM fp32) (card L37) |
 

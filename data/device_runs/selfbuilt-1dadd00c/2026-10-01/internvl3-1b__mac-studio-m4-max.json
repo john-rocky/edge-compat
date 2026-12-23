@@ -25,7 +25,7 @@
       "evidence": [
         "https://github.com/john-rocky/edge-llm-bench/blob/main/results/raw/2026-10-01-vl-response-v1-m4max-mac/NOTES.md — the table row for InternVL3-1B litert-lm-cpu (median of 3 launches, range in brackets)",
         "https://github.com/john-rocky/edge-llm-bench/blob/main/results/raw/2026-10-01-vl-response-v1-m4max-mac/litert-lm_litert-community_InternVL3-1B_vl-describe-catcouch-gen64_cpu.jsonl — 3 launch records; medians here are computed over the 3 passing launches",
-        "session anchor first in the measurement run: mlx-swift Qwen3-0.6B-4bit short-chat cold 558.7, warm 544.4 / 560.9 tok/s (warm median 552.6, 0.988 of the 2026-09-24 VL run's anchor; not throttled); thermal nominal and no CPU speed limit at every launch",
+        "reference run first in the measurement run: mlx-swift Qwen3-0.6B-4bit short-chat cold 558.7, warm 544.4 / 560.9 tok/s (warm median 552.6, 0.988 of the 2026-09-24 VL run's reference; not throttled); thermal nominal and no CPU speed limit at every launch",
         "peak_mem_mb = VmHWM (Android) / ps rss (Mac) of the CLI process, host memory only — a GPU arm's device heap is outside it",
         "reply (identical across the 3 launches, text check pass): 'The image shows a close-up of a tabby cat lying on a dark fabric surface.'"
       ],
@@ -74,7 +74,7 @@
       "evidence": [
         "https://github.com/john-rocky/edge-llm-bench/blob/main/results/raw/2026-10-01-vl-response-v1-m4max-mac/NOTES.md — the table row for InternVL3-1B litert-lm-gpu (median of 3 launches, range in brackets)",
         "https://github.com/john-rocky/edge-llm-bench/blob/main/results/raw/2026-10-01-vl-response-v1-m4max-mac/litert-lm_litert-community_InternVL3-1B_vl-describe-catcouch-gen64_gpu.jsonl — 3 launch records; no passing launch",
-        "session anchor first in the measurement run: mlx-swift Qwen3-0.6B-4bit short-chat cold 558.7, warm 544.4 / 560.9 tok/s (warm median 552.6, 0.988 of the 2026-09-24 VL run's anchor; not throttled); thermal nominal and no CPU speed limit at every launch",
+        "reference run first in the measurement run: mlx-swift Qwen3-0.6B-4bit short-chat cold 558.7, warm 544.4 / 560.9 tok/s (warm median 552.6, 0.988 of the 2026-09-24 VL run's reference; not throttled); thermal nominal and no CPU speed limit at every launch",
         "litert-lm_litert-community_InternVL3-1B_vl-describe-catcouch-gen64_gpu_run1.stderr.log: Dynamically loaded GPU accelerator(libLiteRtWebGpuAccelerator.dylib) registered. — accelerator that computed: GPU WebGPU (libLiteRtWebGpuAccelerator.dylib, Dawn with the Metal backend; GPU Metal registered in none of the launch logs)",
         "ERROR: Following operations are not supported by GPU delegate:",
         "BROADCAST_TO: Operation is not supported.",

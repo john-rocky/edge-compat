@@ -26,7 +26,7 @@
         "command (tools/v0171_run.sh, \"$B\" = Olmo-3-7B-Think_int4.litertlm): uvx --from litert-lm==0.17.1 litert-lm run \"$B\" --backend cpu --prompt \"What is the capital of France? Answer in one word.\" --cache no",
         "stdout: [thought] ... [/thought] then Paris",
         "EXIT=0",
-        "process footprint (swap guard, 15 s samples, binary GB): max 28 GB; no guard kill",
+        "process footprint (15 s samples, binary GB): max 28 GB",
         "2026-10-16 12:17:44 JST batch: 0.17.1 runs exit 0 (int8: EXIT=0 int4: EXIT=0 )"
       ],
       "failure_class": null,

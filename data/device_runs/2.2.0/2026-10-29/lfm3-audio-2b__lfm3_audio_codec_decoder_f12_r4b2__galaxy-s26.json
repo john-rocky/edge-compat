@@ -3,7 +3,7 @@
   "artifact_sha256": "9dbbbcf870c1be4e166b77c1948ca4e34e8e069780236c15066f1d3c8ed52cbd",
   "device": "galaxy-s26",
   "model_id": "lfm3-audio-2b__lfm3_audio_codec_decoder_f12_r4b2",
-  "notes": "lfm3_audio_codec_decoder_f12_r4b2.tflite of litert-community/LFM3-Audio-2B-LiteRT (LiquidAI/LFM3-Audio-2B at revision 9d49701c, LFM Open License v1.0): speech output: the audio codec decoder, 12 frames (0.96 s) of codes to 24 kHz audio frames per call, its state carried between calls. Published as litert-community/LFM3-Audio-2B-LiteRT (upload commit 976325ac, main 32c07192; anonymous Hub read 2026-10-30T21:51:09+09:00, each LFS oid and size = artifact_sha256). Runner rows (Galaxy S26 <serial>): the C-API runner, one process per run, the graph alone with the fixtures (runs r5b n5, r6b h1 / h2, r7 h7). The repo's speech path runs these graphs in the app's loop (the app rows on 2.3.0 / 2026-10-29). The Mac timing rows and the Pixel 8a text decode on the card ran earlier builds with the same decoder bytes that were not published, so they have no record.",
+  "notes": "lfm3_audio_codec_decoder_f12_r4b2.tflite of litert-community/LFM3-Audio-2B-LiteRT (LiquidAI/LFM3-Audio-2B at revision 9d49701c, LFM Open License v1.0): speech output: the audio codec decoder, 12 frames (0.96 s) of codes to 24 kHz audio frames per call, its state carried between calls. Published as litert-community/LFM3-Audio-2B-LiteRT (upload commit 976325ac, main 32c07192; anonymous Hub read 2026-10-30T21:51:09+09:00, each LFS oid and size = artifact_sha256). Runner rows (Galaxy S26 <serial>): the C-API runner, one process per run, the graph alone with the fixtures. The repo's speech path runs these graphs in the app's loop (the app rows on 2.3.0 / 2026-10-29).",
   "quantization": "float32",
   "results": [
     {
@@ -25,7 +25,7 @@
       "evidence": [
         "harness: runner 2cf45694ed3c3a6a… 3254040 B and libs: 12/12 OK; one process per run; one call = write the inputs + run + read the outputs back (latency_p50_ms = that median; run_ms = the run alone)",
         "Replacing [916, 916, 'LITERT_CL', 1], ready 'check run, not waited for clean (thermal 0, cap policy0:3513600/3628800 policy6:3974400/4742400 , kgsl_pwrlevel 0); rested 12s since 12:09:26', memory 'VmHWM_max_kB 39124 VmSwap_max_kB 0 MemAvailable_min_kB 6926776 kgsl_page_alloc_max_B 188526592'",
-        "output_match = the part line R7: frames SNR min 108.8 dB >= 50 dB against the same graph on the Mac CPU"
+        "output_match = frames SNR min 108.8 dB >= 50 dB against the same graph on the Mac CPU"
       ],
       "failure_class": null,
       "full_delegation": true,
@@ -51,7 +51,7 @@
       "prefill_tokens_per_s": null,
       "provenance": "measured",
       "runs": true,
-      "signature": "C-API runner, GPU accelerator at fp32 precision, 15 timed calls after the parity pass (run r6b hold h1, run H1_g32_c12)",
+      "signature": "C-API runner, GPU accelerator at fp32 precision, 15 timed calls after the parity pass (run H1_g32_c12)",
       "total_ops": 916,
       "ttft_ms": null
     }

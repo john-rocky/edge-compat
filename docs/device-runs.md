@@ -1,10 +1,9 @@
 # Device runs
 
-## Device-run results (Phase 13): the NPU list and the LLM table
+## Device-run results: the NPU list and the LLM table
 
 Matrix schema `1.3` registers the NPU backend IDs — `npu_qnn` (Qualcomm Hexagon
-via QNN), `npu_neuropilot` (MediaTek) — with **zero entries** (the Phase 6
-pattern; the final ID set follows the devices measured). NPU behavior varies
+via QNN), `npu_neuropilot` (MediaTek) — with **zero entries** (the final ID set follows the devices measured). NPU behavior varies
 per SoC and vendor SDK, so `target` (`device`, `soc`, `driver` — the driver
 field carries the vendor SDK version) is **mandatory on NPU snapshots**,
 enforced by `matrix validate`. `edge-lint --backend npu_qnn` runs fine and
@@ -19,12 +18,12 @@ output-match vs the CPU reference / CV latency / LLM metrics
 context length) — each with verbatim log evidence and a mandatory `env` block
 (`runtime` is `litert` for .tflite models on an NPU or `litert-lm` for
 .litertlm bundles; that choice also selects the staleness axis in
-`data/releases.json`, where Phase 13 added the `litertlm` axis watched by
+`data/releases.json`, with a `litertlm` axis watched by
 autobump). Snapshots are append-only:
 `data/device_runs/<runtime_version>/<date>/<model_id>__<device>.json`, one
 runtime per snapshot directory, verified at discovery.
 
-**The trap rule, device edition:** op-level matrix entries are **never derived
+Op-level matrix entries are **never derived
 from model-level device-run results** — in either runtime. Op-level entries
 require a runtime log naming the specific op (captured as `evidence` — the
 gpu_audit logs contain exactly such extractions) or an `npu_adb` probe result.
@@ -36,7 +35,7 @@ results. Mappings were built against real staged samples
 (`data/examples/llm_samples/`):
 
 ```sh
-# gpu_gate_mac.sh logs (LiteRT-LM Mac GPU check). Verdict comes from the LOG
+# LiteRT-LM Mac GPU check logs. Verdict comes from the LOG
 # BODY only — the CLI exits 0 even on failure, and a results block with
 # 0.00 tokens/s is a zero_throughput FAILURE, not a measurement. Fields the
 # log does not carry (runtime version, date, host) are options the caller supplies;
@@ -101,6 +100,6 @@ runs; they never become matrix rows (`tests/test_regression.py` enforces it).
   directory (`tools/regression/summarize.py`, `--prev` diffs against an
   earlier wheel). Append-only, dated, one runtime per directory.
 - `tools/regression/README.md` — the suite table, the new-wheel procedure and
-  the `--only … --checks …` re-run used when a hazard row is added.
+  the `--only … --checks …` re-run used when a check is added for a new hazard.
 
 Added 2026-10-12; first full run on litert-lm 0.18.0.

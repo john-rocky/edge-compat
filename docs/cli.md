@@ -39,9 +39,7 @@ reproducible output).
 Exit codes: `0` ok · `1` CSV data errors or invalid result · `2` usage error.
 
 ⚠ **Import REPLACES the output file — it does not merge.** Writing `-o` onto an existing
-snapshot silently drops every entry not in the CSV (cost a recovery on 2026-08-14: a
-1-row CSV clobbered the 3-row `gpu_metal_mac__0.16.0.json`; restored from git, merged by
-hand, re-validated). To add rows to an existing snapshot: import to a temp file, append
+snapshot silently drops every entry not in the CSV. To add rows to an existing snapshot: import to a temp file, append
 the new entries into the existing JSON, then `matrix validate` — or keep the staging CSV
 cumulative. Field vocab that trips first-time rows: `status` ∈ crash/delegated/fallback/
 incorrect/partial/unknown (no "conditional"), dtypes are schema names (`float32`, not
@@ -82,13 +80,12 @@ Exit codes: `0` nothing changed · `1` semantic changes found · `2` error.
 
 ### `edge-compat release-gate [--repo-root .] [--scope data/release_scope.json] [--site-dist site/dist]`
 
-The pre-publication gate (Phase 12): run by the release runbook and
-the `deploy-zoo` CI job before anything goes public. Deterministic; three guards:
+The pre-publication gate: run by the `deploy-zoo` CI job
+before anything goes public. Deterministic; three guards:
 
 1. **Benchmark scope** — no card presents a non-example `cross_runtime` comparison for a
-   model outside the approved public scope in `data/release_scope.json` (hand-edited
-   data; initially Gemma 4 only — widening it is a data change, not a
-   code change).
+   model that is not listed in `data/release_scope.json` (hand-edited
+   data; widening it is a data change, not a code change).
 2. **Disclosure** — the disclosure line (`src/litert_compat/branding.py`, mirrored in
    `site/src/shared/branding.ts` with test-enforced parity) renders in `README.md`,
    `cards/README.md`, `llms.txt`, and — with `--site-dist` — every generated HTML page.

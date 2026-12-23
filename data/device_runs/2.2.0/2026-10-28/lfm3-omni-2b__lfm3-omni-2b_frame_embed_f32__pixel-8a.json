@@ -25,7 +25,7 @@
       "evidence": [
         "harness: runner 102a0f0a815df1a2… 3247448 B and libs: 12/12 OK; one process per run; one call = write the inputs + run + read the outputs back (latency_p50_ms = that median; run_ms = the run alone)",
         "Replacing [2, 7, 'TfLiteXNNPackDelegate', 2], ready 'check run, not waited for clean (thermal 1, cap none, gpu_cooling 0); rested 8s since 19:22:00', memory 'VmHWM_max_kB  VmSwap_max_kB  MemAvailable_min_kB 4499368 mali_total_gpu_mem_max_B 248700928'",
-        "output_match = the part line: max |d| <= 1e-5 against the same graph on the Mac CPU (ai-edge-litert 2.3.0, XNNPACK)"
+        "output_match = max |d| <= 1e-5 against the same graph on the Mac CPU (ai-edge-litert 2.3.0, XNNPACK)"
       ],
       "failure_class": null,
       "full_delegation": false,
@@ -70,7 +70,7 @@
       "evidence": [
         "harness: runner 102a0f0a815df1a2… 3247448 B and libs: 12/12 OK; one process per run; one call = write the inputs + run + read the outputs back (latency_p50_ms = that median; run_ms = the run alone)",
         "Replacing [7, 7, 'LITERT_CL', 1], ready 'check run, not waited for clean (thermal 1, cap none, gpu_cooling 0); rested 6s since 19:23:08', memory 'VmHWM_max_kB 882576 VmSwap_max_kB 0 MemAvailable_min_kB 3905256 mali_total_gpu_mem_max_B 248700928'",
-        "output_match = the part line: max |d| <= 1e-5 against the same graph on the Mac CPU (ai-edge-litert 2.3.0, XNNPACK)"
+        "output_match = max |d| <= 1e-5 against the same graph on the Mac CPU (ai-edge-litert 2.3.0, XNNPACK)"
       ],
       "failure_class": null,
       "full_delegation": true,

@@ -8,10 +8,10 @@
   ],
   "benchmarks": [],
   "conversion": {
-    "command": "TODO (the card gives no conversion command); source nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16, quantized (card L13-L14, L27)",
+    "command": "not recorded",
     "quantization": "experts int4 in blocks of 32 values; the other weight matrices int8; router fp32; fp32 activations declared; a 4,096-token context; 20.6 GB (card L38, L40)",
-    "tool": "TODO (the card names no converter). The graph, as the card states it: each layer's experts are one `moe` custom op; relu² is written as its `gelu_tanh` (the activation was checked through the logits); each `moe` output has a second consumer (`moe * 0`) so ML Drift does not fuse the next op into it (card L40)",
-    "tool_version": "TODO (the converter's version is not stated); runtime LiteRT-LM 0.19.1: the CPU through the PyPI package, the GPU through the v0.19.1 command-line tool built from source (7a03724c) (card L27, L76-L80)"
+    "tool": "not recorded",
+    "tool_version": "not recorded"
   },
   "cross_runtime": [],
   "delegation": null,
@@ -38,8 +38,8 @@
           "evidence": [
             "bytes: these runs read as the bundle step wrote it (done 2026-11-10 03:02:39 JST), hashed by the pre-upload after them (done 2026-11-10 07:51:02 JST, sha256 8b9c106a975a079080cf0170a2babba182861922836b64797eb98fd82d53e38c, 20625860800 B) = the Hub's LFS oid and size at main 5792549c (anonymous) and at commit ccb09e82 (the commit's readback)",
             "runtime: the PyPI litert-lm 0.19.1 macOS arm64 wheel's Python API (tools/line3_rt.py; each record names litert-lm 0.19.1), CPU (XNNPACK) 8 threads, one Engine per process and one Conversation with the file's own template, SamplerConfig(top_k=1), ThinkingConfig(enable_thinking=False), max_output_tokens 2,048; the 3 turns in one conversation (the runtime keeps the history); the file's CPU runs used one shared engine cache directory (tools/line3_chain.sh)",
-            "output_match = line 3 (a) and (b) as written before any output: (a) the file's verdict equals the reference's on 12 of 12 (at least 11 required; both answer 'violet' to the rhyme question, so 11 are right), (b) every question the reference ends with a stop token ends with one here (12 / 12). Reference = the float32 implementation of the model on the bf16 weights, thinking off, greedy, its replies built by draft-and-verify (every appended token its argmax), held to NVIDIA's modeling_nemotron_h.py by lines 0 and R",
-            "the 3-turn conversation: 'Kenji', then '401', all three ending with a stop token; the reference's own turns: 'Kenji', then '401'. Line 3 (c) as written asks for 391 in turn 3 (not met); line 3' (written after these outputs were seen: a turn the reference gets wrong is not required of the file) is met; in metrics, not part of output_match",
+            "output_match = the rule written before any output: (a) the file's verdict equals the reference's on 12 of 12 (at least 11 required; both answer 'violet' to the rhyme question, so 11 are right), (b) every question the reference ends with a stop token ends with one here (12 / 12). Reference = the float32 implementation of the model on the bf16 weights, thinking off, greedy, its replies built by draft-and-verify (every appended token its argmax), held to NVIDIA's modeling_nemotron_h.py",
+            "the 3-turn conversation: 'Kenji', then '401', all three ending with a stop token; the reference's own turns: 'Kenji', then '401'. The rule as written asks for 391 in turn 3 (not met); a revised rule (written after these outputs were seen: a turn the reference gets wrong is not required of the file) is met; in metrics, not part of output_match",
             "(cpu_off: 2026-11-10 (thinking off 03:03-03:08 and its 3 turns at 03:4x, thinking on 03:41-04:04), after the bundle step (03:02:39) and before the pre-upload (done 07:51:02)): reply tokens up to 89; = MEASUREMENTS.md's Accuracy row for 'mixed_int4 ekv4096' and the Hub card's Accuracy table at main 5792549c"
           ],
           "failure_class": null,
@@ -70,7 +70,7 @@
           "prefill_tokens_per_s": null,
           "provenance": "measured",
           "runs": true,
-          "signature": "the 12 check questions of line 3 (the 8 short questions of hf-to-litertlm's scripts/verify_quality.py, a price word problem, a syllogism, an average speed, a question in Japanese) and its 3-turn conversation, thinking off (enable_thinking false), greedy (top-k 1), at most 2,048 new tokens, one process per question; verdicts against the source model's replies (float32 on the bf16 weights, thinking off)",
+          "signature": "12 check questions (the 8 short questions of hf-to-litertlm's scripts/verify_quality.py, a price word problem, a syllogism, an average speed, a question in Japanese) and its 3-turn conversation, thinking off (enable_thinking false), greedy (top-k 1), at most 2,048 new tokens, one process per question; verdicts against the source model's replies (float32 on the bf16 weights, thinking off)",
           "total_ops": null,
           "ttft_ms": null
         },
@@ -97,8 +97,8 @@
           "evidence": [
             "bytes: these runs read as the bundle step wrote it (done 2026-11-10 03:02:39 JST), hashed by the pre-upload after them (done 2026-11-10 07:51:02 JST, sha256 8b9c106a975a079080cf0170a2babba182861922836b64797eb98fd82d53e38c, 20625860800 B) = the Hub's LFS oid and size at main 5792549c (anonymous) and at commit ccb09e82 (the commit's readback)",
             "runtime: the PyPI litert-lm 0.19.1 macOS arm64 wheel's Python API (tools/line3_rt.py; each record names litert-lm 0.19.1), CPU (XNNPACK) 8 threads, one Engine per process and one Conversation with the file's own template, SamplerConfig(top_k=1), ThinkingConfig(enable_thinking=True), max_output_tokens 2,048; the 3 turns in one conversation (the runtime keeps the history); the file's CPU runs used one shared engine cache directory (tools/line3_chain.sh)",
-            "output_match = line 3's rule for thinking on, written before any output (the fallback taken on 2026-11-10 because the reference generator ran at 77.8 s per step, so no reference ran with thinking on): the line's regex right on at least 11 of the 12 and every reply ending with a stop token within 2,048 new tokens: 12 / 12 right, 12 / 12 stopped",
-            "the 3-turn conversation ('My name is Kenji.' / 'What is my name? Answer with the name only.' / 'What is 17 times 23? Answer with the number only.'): 'Kenji', then '391', all three ending with a stop token = line 3 (c) as written; in metrics, not part of output_match",
+            "output_match = the rule for thinking on, written before any output (no reference ran with thinking on): the regex checks right on at least 11 of the 12 and every reply ending with a stop token within 2,048 new tokens: 12 / 12 right, 12 / 12 stopped",
+            "the 3-turn conversation ('My name is Kenji.' / 'What is my name? Answer with the name only.' / 'What is 17 times 23? Answer with the number only.'): 'Kenji', then '391', all three ending with a stop token; in metrics, not part of output_match",
             "(cpu_on: 2026-11-10 (thinking off 03:03-03:08 and its 3 turns at 03:4x, thinking on 03:41-04:04), after the bundle step (03:02:39) and before the pre-upload (done 07:51:02)): reply tokens (the thought included) up to 201; = MEASUREMENTS.md's Accuracy row for 'mixed_int4 ekv4096' and the Hub card's Accuracy table at main 5792549c"
           ],
           "failure_class": null,
@@ -125,7 +125,7 @@
           "prefill_tokens_per_s": null,
           "provenance": "measured",
           "runs": true,
-          "signature": "the 12 check questions of line 3 (the 8 short questions of hf-to-litertlm's scripts/verify_quality.py, a price word problem, a syllogism, an average speed, a question in Japanese) and its 3-turn conversation, thinking on (the template's default), greedy (top-k 1), at most 2,048 new tokens, one process per question; verdicts by the line's regex on the text after the thought",
+          "signature": "12 check questions (the 8 short questions of hf-to-litertlm's scripts/verify_quality.py, a price word problem, a syllogism, an average speed, a question in Japanese) and its 3-turn conversation, thinking on (the template's default), greedy (top-k 1), at most 2,048 new tokens, one process per question; verdicts by a regex on the text after the thought",
           "total_ops": null,
           "ttft_ms": null
         },
@@ -150,7 +150,7 @@
           },
           "error": null,
           "evidence": [
-            "bytes: windows W22 and W23 read, downloaded again from the Hub (logged back at 2026-11-11 18:22:28 JST) and checked before use (tools/unpark_bundles.sh compares size and sha256 before it logs the file back): sha256 8b9c106a975a079080cf0170a2babba182861922836b64797eb98fd82d53e38c, 20625860800 B, the value the work had checked against the Hub's before it removed the first copy (2026-11-11 15:03) = the Hub's LFS oid and size at main 5792549c (anonymous) and at commit ccb09e82 (the commit's readback); the copy was removed after the windows (2026-11-12 03:31:28, deleted_paths.txt)",
+            "bytes: sha256 8b9c106a975a079080cf0170a2babba182861922836b64797eb98fd82d53e38c, 20625860800 B, the value checked against the Hub's (2026-11-11 15:03) = the Hub's LFS oid and size at main 5792549c (anonymous) and at commit ccb09e82 (the commit's readback)",
             "runtime: litert_lm_advanced_main built from the LiteRT-LM v0.19.1 tag (7a03724c; sha256 6f0eba84..., with the tag's prebuilt macos_arm64 libwebgpu_dawn.dylib and libGemmaModelConstraintProvider.dylib), one process at a time: `--backend=cpu --benchmark --benchmark_prefill_tokens=1024 --benchmark_decode_tokens=256 --num_iterations=2 --max_num_tokens=2048 --disable_cache=true --report_peak_memory_footprint --use_session=true --async=false --num_cpu_threads=8`; CPU = XNNPACK, number_of_threads 8 (each log prints it); the --use_session=true --async=false path gives one 1,024-token prefill per iteration (the CLI's conversation path prefilled the 1,024 tokens twice per iteration on this bundle, MEASUREMENTS.md); the logs print no partition or node count",
             "window W23 of 2026-11-12: this arm's processes ran 02:23:12-02:41:32 JST between the other arms' (one process at a time); every process's meta says 'overlap clean'; both exclusion lists of the window are empty; the cell (the benchmark rule): per process iteration 2 of 2 of one engine (iteration 1 = the warm-up), the cell = the median of the 3 processes, prefill and decode each; a process counts when it exits 0, its log has no Validation error, Shape mismatch or not-fully-delegated line, every iteration is one 1,024-token prefill turn and one 256-token decode turn, and the window's 1 s record shows no burst of other work at 300 % or more in its counted spans (every span ok); ttft_ms = the median of the processes' mean TTFT over the same iterations; peak_mem_mb = the largest of the processes' last 'Peak private footprint' print (--report_peak_memory_footprint; the block of the median of the iterations), the reading of the card and MEASUREMENTS.md, whose GB = MB x 2^20 / 10^9 (tools/speed_parse.py reads the print as MiB); each iteration's 'Peak system ram usage' print is in metrics",
             "context_length = the file's KV cache, 4,096 tokens (the card's Context column; the writer's --cache=4096); --max_num_tokens=2048 caps the run's tokens",
@@ -235,9 +235,9 @@
           "error": null,
           "evidence": [
             "bytes: these runs read as the bundle step wrote it (done 2026-11-10 03:02:39 JST), hashed by the pre-upload after them (done 2026-11-10 07:51:02 JST, sha256 8b9c106a975a079080cf0170a2babba182861922836b64797eb98fd82d53e38c, 20625860800 B) = the Hub's LFS oid and size at main 5792549c (anonymous) and at commit ccb09e82 (the commit's readback)",
-            "runtime: litert_lm_advanced_main built from the LiteRT-LM v0.19.1 tag (7a03724c; sha256 6f0eba84...), WebGPU on Metal, one process per question: `--backend=gpu --max_output_tokens=2048 --min_log_severity=2 --sampler_top_k=1 --sampler_handles_input=false --disable_cache=true --use_session=true --async=false --input_prompt_file=<the vendor template's render with enable_thinking false>` (the CLI has no thinking switch; the render equals the file's template for these prompts, line T); the 3 turns = 3 processes, each render carrying the file's own earlier answers",
-            "output_match = line 3 (a) and (b) as written before any output: (a) the file's verdict equals the reference's on 12 of 12 (at least 11 required; both answer 'violet' to the rhyme question, so 11 are right), (b) every question the reference ends with a stop token ends with one here (12 / 12). Reference = the float32 implementation of the model on the bf16 weights, thinking off, greedy, its replies built by draft-and-verify (every appended token its argmax), held to NVIDIA's modeling_nemotron_h.py by lines 0 and R",
-            "the 3-turn conversation: 'Kenji', then '401', all three ending with a stop token; the reference's own turns: 'Kenji', then '401'. Line 3 (c) as written asks for 391 in turn 3 (not met); line 3' (written after these outputs were seen: a turn the reference gets wrong is not required of the file) is met; in metrics, not part of output_match",
+            "runtime: litert_lm_advanced_main built from the LiteRT-LM v0.19.1 tag (7a03724c; sha256 6f0eba84...), WebGPU on Metal, one process per question: `--backend=gpu --max_output_tokens=2048 --min_log_severity=2 --sampler_top_k=1 --sampler_handles_input=false --disable_cache=true --use_session=true --async=false --input_prompt_file=<the vendor template's render with enable_thinking false>` (the CLI has no thinking switch; the render equals the file's template for these prompts); the 3 turns = 3 processes, each render carrying the file's own earlier answers",
+            "output_match = the rule written before any output: (a) the file's verdict equals the reference's on 12 of 12 (at least 11 required; both answer 'violet' to the rhyme question, so 11 are right), (b) every question the reference ends with a stop token ends with one here (12 / 12). Reference = the float32 implementation of the model on the bf16 weights, thinking off, greedy, its replies built by draft-and-verify (every appended token its argmax), held to NVIDIA's modeling_nemotron_h.py",
+            "the 3-turn conversation: 'Kenji', then '401', all three ending with a stop token; the reference's own turns: 'Kenji', then '401'. The rule as written asks for 391 in turn 3 (not met); a revised rule (written after these outputs were seen: a turn the reference gets wrong is not required of the file) is met; in metrics, not part of output_match",
             "(gpu_off: 2026-11-10 04:08:10-04:17:26 JST (each run's end time in the jsonl)): reply tokens up to 286; = MEASUREMENTS.md's Accuracy row for 'mixed_int4 ekv4096' and the Hub card's Accuracy table at main 5792549c"
           ],
           "failure_class": null,
@@ -267,7 +267,7 @@
           "prefill_tokens_per_s": null,
           "provenance": "measured",
           "runs": true,
-          "signature": "the 12 check questions of line 3 (the 8 short questions of hf-to-litertlm's scripts/verify_quality.py, a price word problem, a syllogism, an average speed, a question in Japanese) and its 3-turn conversation, thinking off (enable_thinking false), greedy (top-k 1), at most 2,048 new tokens, one process per question; verdicts against the source model's replies (float32 on the bf16 weights, thinking off)",
+          "signature": "12 check questions (the 8 short questions of hf-to-litertlm's scripts/verify_quality.py, a price word problem, a syllogism, an average speed, a question in Japanese) and its 3-turn conversation, thinking off (enable_thinking false), greedy (top-k 1), at most 2,048 new tokens, one process per question; verdicts against the source model's replies (float32 on the bf16 weights, thinking off)",
           "total_ops": null,
           "ttft_ms": null
         },
@@ -294,8 +294,8 @@
           "evidence": [
             "bytes: these runs read as the bundle step wrote it (done 2026-11-10 03:02:39 JST), hashed by the pre-upload after them (done 2026-11-10 07:51:02 JST, sha256 8b9c106a975a079080cf0170a2babba182861922836b64797eb98fd82d53e38c, 20625860800 B) = the Hub's LFS oid and size at main 5792549c (anonymous) and at commit ccb09e82 (the commit's readback)",
             "runtime: litert_lm_advanced_main built from the LiteRT-LM v0.19.1 tag (7a03724c; sha256 6f0eba84...), WebGPU on Metal, one process per question: `--backend=gpu --max_output_tokens=2048 --min_log_severity=2 --sampler_top_k=1 --sampler_handles_input=false --disable_cache=true --input_prompt=<question>` (the file's template, thinking on by default); the 3 turns through `--multi_turns` in one process",
-            "output_match = line 3's rule for thinking on, written before any output (the fallback taken on 2026-11-10 because the reference generator ran at 77.8 s per step, so no reference ran with thinking on): the line's regex right on at least 11 of the 12 and every reply ending with a stop token within 2,048 new tokens: 12 / 12 right, 12 / 12 stopped",
-            "the 3-turn conversation ('My name is Kenji.' / 'What is my name? Answer with the name only.' / 'What is 17 times 23? Answer with the number only.'): 'Kenji', then '391', all three ending with a stop token = line 3 (c) as written; in metrics, not part of output_match",
+            "output_match = the rule for thinking on, written before any output (no reference ran with thinking on): the regex checks right on at least 11 of the 12 and every reply ending with a stop token within 2,048 new tokens: 12 / 12 right, 12 / 12 stopped",
+            "the 3-turn conversation ('My name is Kenji.' / 'What is my name? Answer with the name only.' / 'What is 17 times 23? Answer with the number only.'): 'Kenji', then '391', all three ending with a stop token; in metrics, not part of output_match",
             "(gpu_on: 2026-11-10 03:49:44-04:03:43 JST (each run's end time in the jsonl)): reply tokens (the thought included) up to 244; = MEASUREMENTS.md's Accuracy row for 'mixed_int4 ekv4096' and the Hub card's Accuracy table at main 5792549c"
           ],
           "failure_class": null,
@@ -321,7 +321,7 @@
           "prefill_tokens_per_s": null,
           "provenance": "measured",
           "runs": true,
-          "signature": "the 12 check questions of line 3 (the 8 short questions of hf-to-litertlm's scripts/verify_quality.py, a price word problem, a syllogism, an average speed, a question in Japanese) and its 3-turn conversation, thinking on (the template's default), greedy (top-k 1), at most 2,048 new tokens, one process per question; verdicts by the line's regex on the text after the thought",
+          "signature": "12 check questions (the 8 short questions of hf-to-litertlm's scripts/verify_quality.py, a price word problem, a syllogism, an average speed, a question in Japanese) and its 3-turn conversation, thinking on (the template's default), greedy (top-k 1), at most 2,048 new tokens, one process per question; verdicts by a regex on the text after the thought",
           "total_ops": null,
           "ttft_ms": null
         },
@@ -346,7 +346,7 @@
           },
           "error": null,
           "evidence": [
-            "bytes: windows W22 and W23 read, downloaded again from the Hub (logged back at 2026-11-11 18:22:28 JST) and checked before use (tools/unpark_bundles.sh compares size and sha256 before it logs the file back): sha256 8b9c106a975a079080cf0170a2babba182861922836b64797eb98fd82d53e38c, 20625860800 B, the value the work had checked against the Hub's before it removed the first copy (2026-11-11 15:03) = the Hub's LFS oid and size at main 5792549c (anonymous) and at commit ccb09e82 (the commit's readback); the copy was removed after the windows (2026-11-12 03:31:28, deleted_paths.txt)",
+            "bytes: sha256 8b9c106a975a079080cf0170a2babba182861922836b64797eb98fd82d53e38c, 20625860800 B, the value checked against the Hub's (2026-11-11 15:03) = the Hub's LFS oid and size at main 5792549c (anonymous) and at commit ccb09e82 (the commit's readback)",
             "runtime: litert_lm_advanced_main built from the LiteRT-LM v0.19.1 tag (7a03724c; sha256 6f0eba84..., with the tag's prebuilt macos_arm64 libwebgpu_dawn.dylib and libGemmaModelConstraintProvider.dylib), one process at a time: `--backend=gpu --benchmark --benchmark_prefill_tokens=1024 --benchmark_decode_tokens=256 --num_iterations=4 --max_num_tokens=2048 --disable_cache=true --report_peak_memory_footprint --sampler_handles_input=false --use_session=true --async=false`; GPU = WebGPU on Metal (each log selects 'Apple M4 Max, arch=metal-3, vendor=apple, backend=Metal'); the --use_session=true --async=false path gives one 1,024-token prefill per iteration (the CLI's conversation path prefilled the 1,024 tokens twice per iteration on this bundle, MEASUREMENTS.md); the logs print no partition or node count",
             "window W22 of 2026-11-12: this arm's processes ran 01:07:09-01:27:50 JST between the other arms' (one process at a time); every process's meta says 'overlap clean'; both exclusion lists of the window are empty; the cell (the benchmark rule): per process the mean of iterations 2-4 of one engine (iteration 1 = the warm-up), the cell = the median of the 5 processes, prefill and decode each; a process counts when it exits 0, its log has no Validation error, Shape mismatch or not-fully-delegated line, every iteration is one 1,024-token prefill turn and one 256-token decode turn, and the window's 1 s record shows no burst of other work at 300 % or more in its counted spans (every span ok); ttft_ms = the median of the processes' mean TTFT over the same iterations; peak_mem_mb = the largest of the processes' last 'Peak private footprint' print (--report_peak_memory_footprint; the block of the median of the iterations), the reading of the card and MEASUREMENTS.md, whose GB = MB x 2^20 / 10^9 (tools/speed_parse.py reads the print as MiB); each iteration's 'Peak system ram usage' print is in metrics",
             "context_length = the file's KV cache, 4,096 tokens (the card's Context column; the writer's --cache=4096); --max_num_tokens=2048 caps the run's tokens",

@@ -5,7 +5,7 @@
  "artifact": "qwen3_4b_mixed_int4.litertlm",
  "artifact_sha256": "569fe029f51e55b6377f98ebd7f6d26431bc73e1d632034f5389f2fd720da701",
  "quantization": "TorchAO mixed int4 (the Hub card: FC blockwise int4 group 32, int8 embeddings, float KV cache); prefill_256 + decode signatures, context 2048, odml.rms_norm / runtime_bmm / cache_update composites; LiteRT-LM's official qwen3 metadata since the Hub's metadata-only re-pack of 2026-10-11 (PR #3)",
- "notes": "The published bundle as the control on Mac Metal, same windows as Q4B. The same file's Mac rows on the PyPI nightly (litert-lm-api-nightly 0.19.0.dev20261013: WebGPU and CPU speed, GSM8K-100 greedy 96/100 GPU and 95/100 CPU) have no axis and are not entered here. The cloud-lab (DDP) rows of this file are not entered here; lab results are not published and get no litert-compat record.",
+ "notes": "The published bundle on Mac Metal. The same file's Mac results on the PyPI nightly (litert-lm-api-nightly 0.19.0.dev20261013: WebGPU and CPU speed, GSM8K-100 greedy 96/100 GPU and 95/100 CPU) are not entered here.",
  "results": [
   {
    "accelerator": "gpu",

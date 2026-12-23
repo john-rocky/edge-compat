@@ -19,7 +19,7 @@ task: text-generation
 
 | | |
 |---|---|
-| **Tool** | litert-torch (pristine released stack; repro = hf-to-litertlm granite41_work/) 0.9.3 (litert-converter 0.3.1, ai-edge-quantizer 0.8.0, litert-lm-builder 0.16.0) |
+| **Tool** | litert-torch (pristine released packages; repro = hf-to-litertlm granite41_work/) 0.9.3 (litert-converter 0.3.1, ai-edge-quantizer 0.8.0, litert-lm-builder 0.16.0) |
 | **Command** | `hf-to-litertlm granite41_work/ reproduction script (pip-only stack, no PYTHONPATH patches)` |
 | **Quantization** | int4 blockwise-32 + OCTAV on linears, int8 embedding |
 

@@ -41,7 +41,7 @@
     "Android sample app (zoo main 7cf7a55 gliclass/, mirrored as android/sample/ in the Hub repo; Kotlin host GliclassTokenizer.kt + GliclassInputs.kt + GliclassClassifier.kt + GliclassDecoder.kt), debug build, gate launched by intent extra; one process for both windows (the smallest window that fits each request); graph ms = first input write through logits readback.",
     "on-device token ids, <<LABEL>> positions and padding equal the captured official inputs on 70/70 requests of this window; single-label 70/70 and multi-label 70/70 answers equal the official pipeline; max |dlogit| 0.004972.",
     "output_match null: the app gate is a text-to-answer check against the official pipeline, not a same-bytes element comparison (adapter rule); the debug-gate rows above carry the element rule.",
-    "conditions: thermal status 1 before and after (state files beside the report), USB powered, top-app.",
+    "conditions: thermal status 1 before and after, USB powered, top-app.",
     "10-02 12:55:10.912 23279 23375 I tflite  : Replacing 670 out of 670 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 1 partitions for subgraph 0 (main).",
     "10-02 12:55:10.995 23279 23375 I tflite  : Replacing 670 out of 670 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 1 partitions for subgraph 0 (main)."
    ],
@@ -91,7 +91,7 @@
     "Android sample app (zoo main 7cf7a55 gliclass/, mirrored as android/sample/ in the Hub repo; Kotlin host GliclassTokenizer.kt + GliclassInputs.kt + GliclassClassifier.kt + GliclassDecoder.kt), debug build, gate launched by intent extra; one process for both windows (the smallest window that fits each request); graph ms = first input write through logits readback.",
     "on-device token ids, <<LABEL>> positions and padding equal the captured official inputs on 70/70 requests of this window; single-label 70/70 and multi-label 70/70 answers equal the official pipeline; max |dlogit| 0.004961.",
     "output_match null: the app gate is a text-to-answer check against the official pipeline, not a same-bytes element comparison (adapter rule); the debug-gate rows above carry the element rule.",
-    "conditions: thermal status 1 before and after (state files beside the report), USB powered, top-app.",
+    "conditions: thermal status 1 before and after, USB powered, top-app.",
     "10-02 12:54:21.100 22777 22866 I tflite  : Replacing 670 out of 670 node(s) with delegate (LITERT_CL) node, yielding 1 partitions for subgraph 0 (main).",
     "10-02 12:54:21.604 22777 22866 I tflite  : Replacing 670 out of 670 node(s) with delegate (LITERT_CL) node, yielding 1 partitions for subgraph 0 (main)."
    ],
@@ -125,7 +125,7 @@
    "ttft_ms": null,
    "peak_mem_mb": null,
    "context_length": null,
-   "signature": "GpuOptions precision=FP32; debug gate app com.gliclass.gate",
+   "signature": "GpuOptions precision=FP32; a debug test app",
    "metrics": {
     "fixtures": 552.0,
     "finite_fixtures": 552.0,
@@ -150,7 +150,7 @@
     "element_rule_elements": 6275.0
    },
    "evidence": [
-    "Debug gate app com.gliclass.gate (android_gate/ of the run dir, Kotlin CompiledModel 2.2.0, Environment.create(context, DispatchLibraryDir + CompilerPluginLibraryDir = nativeLibraryDir with the Qualcomm dispatch/compiler libraries in jniLibs), one process per run, the official token ids + <<LABEL>> positions pushed as JSON, host fp16 table lookup (android.util.Half) outside the timed interval; timed interval = the three input writes + run + logits readback per request, warm median after 5 warm-up requests. Source, logcat, state / .state_after.txt.",
+    "A debug test app (Kotlin CompiledModel 2.2.0, Environment.create(context, DispatchLibraryDir + CompilerPluginLibraryDir = nativeLibraryDir with the Qualcomm dispatch/compiler libraries in jniLibs), one process per run, the official token ids + <<LABEL>> positions pushed as JSON, host fp16 table lookup (android.util.Half) outside the timed interval; timed interval = the three input writes + run + logits readback per request, warm median after 5 warm-up requests.",
     "conditions: before thermal status 0, battery 37.4 C; after thermal status 0, battery 37.5 C; screen on (FLAG_KEEP_SCREEN_ON, setShowWhenLocked), USB powered, gate activity top-resumed (cgroup top-app).",
     "parity vs the official gliclass 0.1.20 pipeline (CPU fp32, transformers 5.17.0): same top label (softmax argmax) on 552/552 requests and same multi-label set (sigmoid >= 0.5) on 552/552 (419/419 boundary = reference top-1 < 0.9); max |dlogit| 0.009066; max |dp| softmax 0.00146 / sigmoid 0.00181; non-finite requests 0.",
     "output_match = shared element rule |out - ref| <= max(1e-5, 1e-3 * |ref|) over the valid label logits (6275 elements over 552 requests) against the Mac ai-edge-litert 2.1.6 CPU run of the same graph bytes on the same fp16-table inputs (recomputed by scripts/litert_compat_records.py 2026-10-02): 0 violating elements, max |d| 6.092e-05, max |d|/|ref| 0.01637.",

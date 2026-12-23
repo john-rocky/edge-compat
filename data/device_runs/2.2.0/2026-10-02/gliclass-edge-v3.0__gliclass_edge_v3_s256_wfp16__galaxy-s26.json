@@ -25,7 +25,7 @@
    "ttft_ms": null,
    "peak_mem_mb": null,
    "context_length": null,
-   "signature": "GpuOptions precision=FP32; debug gate app com.gliclass.gate",
+   "signature": "GpuOptions precision=FP32; a debug test app",
    "metrics": {
     "fixtures": 552.0,
     "finite_fixtures": 552.0,
@@ -50,7 +50,7 @@
     "element_rule_elements": 6275.0
    },
    "evidence": [
-    "Debug gate app com.gliclass.gate (android_gate/ of the run dir, Kotlin CompiledModel 2.2.0, Environment.create(context, DispatchLibraryDir + CompilerPluginLibraryDir = nativeLibraryDir with the Qualcomm dispatch/compiler libraries in jniLibs), one process per run, the official token ids + <<LABEL>> positions pushed as JSON, host fp16 table lookup (android.util.Half) outside the timed interval; timed interval = the three input writes + run + logits readback per request, warm median after 5 warm-up requests. Source, logcat, state / .state_after.txt.",
+    "A debug test app (Kotlin CompiledModel 2.2.0, Environment.create(context, DispatchLibraryDir + CompilerPluginLibraryDir = nativeLibraryDir with the Qualcomm dispatch/compiler libraries in jniLibs), one process per run, the official token ids + <<LABEL>> positions pushed as JSON, host fp16 table lookup (android.util.Half) outside the timed interval; timed interval = the three input writes + run + logits readback per request, warm median after 5 warm-up requests.",
     "conditions: before thermal status 0, battery 37.6 C; after thermal status 0, battery 37.9 C; screen on (FLAG_KEEP_SCREEN_ON, setShowWhenLocked), USB powered, gate activity top-resumed (cgroup top-app).",
     "parity vs the official gliclass 0.1.20 pipeline (CPU fp32, transformers 5.17.0): same top label (softmax argmax) on 551/552 requests and same multi-label set (sigmoid >= 0.5) on 551/552 (418/419 boundary = reference top-1 < 0.9); max |dlogit| 0.01699; max |dp| softmax 0.00173 / sigmoid 0.00264; non-finite requests 0.",
     "output_match = shared element rule |out - ref| <= max(1e-5, 1e-3 * |ref|) over the valid label logits (6275 elements over 552 requests) against the Mac ai-edge-litert 2.1.6 CPU run of the same graph bytes on the same fp16-table inputs (recomputed by scripts/litert_compat_records.py 2026-10-02): 3 violating elements, max |d| 4.327e-05, max |d|/|ref| 0.2085.",

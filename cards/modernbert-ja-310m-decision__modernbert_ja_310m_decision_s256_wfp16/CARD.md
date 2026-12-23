@@ -64,9 +64,9 @@ Model-level on-device results — measured behavior of this exact artifact on th
 
 | Device | Accelerator | Status | Full delegation | Output match | Prompt (tokens) | Latency p50 (ms) | Prefill tok/s | Decode tok/s | TTFT (ms) | Peak mem (MB) | Environment | Date | Provenance |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| galaxy-s26 | gpu_mldrift | pass | yes | pass | sig:GpuOptions precision=FP32; debug gate app com.decisionja.gate | 229.156823 | - | - | - | - | Galaxy S26 (SM-S942Q) · Qualcomm SM8850 · litert 2.2.0 · Android 16 (SDK 36) | 2026-10-02 | measured |
-| galaxy-s26 | npu_qnn | output_mismatch | yes | MISMATCH | sig:QualcommOptions htpPerformanceMode=BURST, JIT (first compile, no cache); debug gate app com.decisionja.gate | 41.726354 | - | - | - | - | Galaxy S26 (SM-S942Q) · Qualcomm SM8850 · litert 2.2.0 · Android 16 (SDK 36) | 2026-10-02 | measured |
-| galaxy-s26 | npu_qnn | output_mismatch | yes | MISMATCH | sig:QualcommOptions htpPerformanceMode=BURST, JIT from the on-device cache; debug gate app com.decisionja.gate; float32 host table (not published) | 44.617136 | - | - | - | - | Galaxy S26 (SM-S942Q) · Qualcomm SM8850 · litert 2.2.0 · Android 16 (SDK 36) | 2026-10-02 | measured |
+| galaxy-s26 | gpu_mldrift | pass | yes | pass | sig:GpuOptions precision=FP32; debug test app | 229.156823 | - | - | - | - | Galaxy S26 (SM-S942Q) · Qualcomm SM8850 · litert 2.2.0 · Android 16 (SDK 36) | 2026-10-02 | measured |
+| galaxy-s26 | npu_qnn | output_mismatch | yes | MISMATCH | sig:QualcommOptions htpPerformanceMode=BURST, JIT (first compile, no cache); debug test app | 41.726354 | - | - | - | - | Galaxy S26 (SM-S942Q) · Qualcomm SM8850 · litert 2.2.0 · Android 16 (SDK 36) | 2026-10-02 | measured |
+| galaxy-s26 | npu_qnn | output_mismatch | yes | MISMATCH | sig:QualcommOptions htpPerformanceMode=BURST, JIT from the on-device cache; debug test app; float32 host table | 44.617136 | - | - | - | - | Galaxy S26 (SM-S942Q) · Qualcomm SM8850 · litert 2.2.0 · Android 16 (SDK 36) | 2026-10-02 | measured |
 
 ## Pitfalls
 

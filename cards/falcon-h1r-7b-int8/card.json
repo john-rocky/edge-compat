@@ -39,7 +39,7 @@
             "command (both passes; the file = Falcon-H1R-7B_int8.litertlm, sha256 = the Hub file): litert-lm benchmark Falcon-H1R-7B_int8.litertlm --backend cpu -p 1024 -d 256 --max-num-tokens 2048 --runs 3 --cache no",
             "pass 1: prefill 134.52 / decode 11.62 tok/s, TTFT 7.7022 s, init 53.9579 s",
             "pass 2: prefill 136.76 / decode 11.55 tok/s, TTFT 7.5744 s, init 54.3285 s",
-            "process footprint (swap guard, 15 s samples): max 49.41 GB over each CPU pass; no guard kill"
+            "process footprint (15 s samples): max 49.41 GB over each CPU pass"
           ],
           "failure_class": null,
           "full_delegation": null,
@@ -188,7 +188,7 @@
   "pitfalls": [
     "Reasoning model: it opens <think>…</think> on its own; the bundle declares the thought channel (<think> / </think>), so the runtime separates the reasoning from the answer and --thinking-budget works — with a 64-token budget the reasoning stopped mid-sentence and 17 × 23 was answered 481 (card L27).",
     "GPU precision: the file declares fp32 activations; with the runtime's default fp16 activations it answered none of the 8 check questions (<|pad|> from the first token to the cap), and an fp16-declared copy was only 1 % faster on the Mac GPU (9.17 vs 9.27 s) (card L63, L107).",
-    "Galaxy S26: no row — in the int4 file's one GPU try (2026-10-15) the OpenCL delegate took every node of all 7 signatures and the phone rebooted 69 s into the warm-up; a device-lab Galaxy S26 of the same model line ran out of memory at the same point; the int8 file was not tried (after a sibling 8B int8 file dropped the same phone during its GPU warm-up we start no 8B-class int8 engine on it), nor the CPU (card L38-L40, L98).",
+    "Galaxy S26: no row — in the int4 file's one GPU try (2026-10-15) the OpenCL delegate took every node of all 7 signatures and the phone rebooted 69 s into the warm-up; another Galaxy S26 of the same model line ran out of memory at the same point; the int8 file was not tried (another 8B int8 file had dropped the same phone during its GPU warm-up), nor the CPU (card L38-L40, L98).",
     "Pixel 8a: the int8 file was not tried — its 7.81 GB is twice the memory the phone had available at the start of the int4 try and almost its total RAM (card L99).",
     "iOS not measured: the file is one TFLite section of 7.27 GiB (the embedding table inside it), over the ~2 GiB single-section limit (card L43).",
     "Accuracy: GSM8K questions 0-99 with a 2,048-token budget, scored after </think> (an unclosed reply on its whole text): 96 / 100, 4 unclosed thoughts (3 right on their whole text); closed replies alone 93 of 96; the bf16 reference got 21 / 21 on questions 0-20, where this file got 20 (card L57-L63).",

@@ -3,7 +3,7 @@
   "artifact_sha256": "0fe5b485bfb7c6e8b9d42a089ce0f159c096a0559a45c6c7c97ae3241339382c",
   "device": "galaxy-s26",
   "model_id": "minicpm-ocr-decision-2b__tower_n3136_fp16fc",
-  "notes": "MiniCPM-OCR-Decision-2B (litert-community/MiniCPM-OCR-Decision-2B-LiteRT main 7f589bb7, created 2026-11-06; card license apache-2.0, base model openbmb/MiniCPM-OCR-Jev; anonymous Hub API read 2026-11-07 12:54:30 JST): the `tower` graph, bucket `N3136`, form `fp16fc`. Hub file `tower_N3136_fp16fc.tflite` 658,758,848 B at Hub commit(s) 4105cd32, 672db2e3, 7f589bb7; artifact_sha256 = its LFS oid = the phone's read-back in each run's hold. Signature `tower`; its I/O as the app read it: inputs patches float32 [1,3136,1536], valid float32 [1,3136], pos float32 [1,3136,1024], cos float32 [1,3136,64], sin float32 [1,3136,64] -> outputs rows float32 [1,784,2048]. Measured on the Galaxy S26 (SM-S942Q) (device holds of runs r6): one result per run, and per timing set in a timing run. output_match is null on every result: the work compares each row with its own Mac Metal fp32 run of the same rows (metrics.vs_mac_metal_fp32_*: max |d| and the smallest cosine over the rows with the same input bytes), not with a CPU reference of the same bytes under the element rule.",
+  "notes": "MiniCPM-OCR-Decision-2B (litert-community/MiniCPM-OCR-Decision-2B-LiteRT main 7f589bb7, created 2026-11-06; card license apache-2.0, base model openbmb/MiniCPM-OCR-Jev; anonymous Hub API read 2026-11-07 12:54:30 JST): the `tower` graph, bucket `N3136`, form `fp16fc`. Hub file `tower_N3136_fp16fc.tflite` 658,758,848 B at Hub commit(s) 4105cd32, 672db2e3, 7f589bb7; artifact_sha256 = its LFS oid = the phone's read-back in each run. Signature `tower`; its I/O as the app read it: inputs patches float32 [1,3136,1536], valid float32 [1,3136], pos float32 [1,3136,1024], cos float32 [1,3136,64], sin float32 [1,3136,64] -> outputs rows float32 [1,784,2048]. Measured on the Galaxy S26 (SM-S942Q): one result per run, and per timing set in a timing run. output_match is null on every result: each row is compared with its own Mac Metal fp32 run of the same rows (metrics.vs_mac_metal_fp32_*: max |d| and the smallest cosine over the rows with the same input bytes), not with a CPU reference of the same bytes under the element rule.",
   "quantization": null,
   "results": [
     {
@@ -23,7 +23,7 @@
       },
       "error": null,
       "evidence": [
-        "the d1 gate app (com.mlboydaisuke.d1omni.gate, Kotlin CompiledModel on LiteRT 2.2.0 from Maven; APK sha256 0b6d6f70ac0cf4c7…, the APK the run config installs), one app process per run; per call = write every input + CompiledModel.run() + read every output (the app's write_run_read_ms; the GPU's run() returns before the compute ends and the read waits for it)",
+        "the d1 test app (com.mlboydaisuke.d1omni.gate, Kotlin CompiledModel on LiteRT 2.2.0 from Maven; APK sha256 0b6d6f70ac0cf4c7…, the APK the run config installs), one app process per run; per call = write every input + CompiledModel.run() + read every output (the app's write_run_read_ms; the GPU's run() returns before the compute ends and the read waits for it)",
         "file measured: tower_N3136_fp16fc.tflite = litert-community/MiniCPM-OCR-Decision-2B-LiteRT `tower_N3136_fp16fc.tflite` (658,758,848 B) at Hub commit(s) 4105cd32, 672db2e3, 7f589bb7, LFS oid 0fe5b485bfb7c6e8b9d42a089ce0f159c096a0559a45c6c7c97ae3241339382c (Hub tree read 2026-11-07 12:54:30 JST); the phone's copy read back equal (MATCH)",
         "(app pid 8076): `11-06 10:41:51.597  8076  8101 I tflite  : Replacing 1732 out of 1732 node(s) with delegate (LITERT_CL) node, yielding 1 partitions for subgraph 0 (main).`",
         "Run s9_twN3136 started 2026-11-06 10:41:50 JST, ready check `clean; rested 53s since 10:40:57`; build Android 16 BP4A.251205.006.S942QOPS1AZH9 (`ro.build.fingerprint = samsung/m1qjpnx/m1q:16/BP4A.251205.006/S942QOPS1AZH9_SJP1AZH9:user/release-keys`)",
@@ -61,7 +61,7 @@
       "prefill_tokens_per_s": null,
       "provenance": "measured",
       "runs": true,
-      "signature": "GPU (ML Drift OpenCL) precision FP32, constant tensor sharing on; gate app r10; gate mode, 11 row(s) of twN3136h.json; run r6 hold s6j run s9_twN3136",
+      "signature": "GPU (ML Drift OpenCL) precision FP32, constant tensor sharing on; test app; gate mode, 11 row(s) of twN3136h.json; run s9_twN3136",
       "total_ops": 1732,
       "ttft_ms": null
     },
@@ -82,7 +82,7 @@
       },
       "error": null,
       "evidence": [
-        "the d1 gate app (com.mlboydaisuke.d1omni.gate, Kotlin CompiledModel on LiteRT 2.2.0 from Maven; APK sha256 0b6d6f70ac0cf4c7…, the APK the run config installs), one app process per run; per call = write every input + CompiledModel.run() + read every output (the app's write_run_read_ms; the GPU's run() returns before the compute ends and the read waits for it)",
+        "the d1 test app (com.mlboydaisuke.d1omni.gate, Kotlin CompiledModel on LiteRT 2.2.0 from Maven; APK sha256 0b6d6f70ac0cf4c7…, the APK the run config installs), one app process per run; per call = write every input + CompiledModel.run() + read every output (the app's write_run_read_ms; the GPU's run() returns before the compute ends and the read waits for it)",
         "file measured: tower_N3136_fp16fc.tflite = litert-community/MiniCPM-OCR-Decision-2B-LiteRT `tower_N3136_fp16fc.tflite` (658,758,848 B) at Hub commit(s) 4105cd32, 672db2e3, 7f589bb7, LFS oid 0fe5b485bfb7c6e8b9d42a089ce0f159c096a0559a45c6c7c97ae3241339382c (Hub tree read 2026-11-07 12:54:30 JST); the phone's copy read back equal (MATCH)",
         "(app pid 15427): `11-06 08:40:57.075 15427 15451 I tflite  : Replacing 1732 out of 1732 node(s) with delegate (LITERT_CL) node, yielding 1 partitions for subgraph 0 (main).`",
         "Run s9_tmN3136t started 2026-11-06 08:40:55 JST, ready check `clean; rested 176s since 08:37:59`; build Android 16 BP4A.251205.006.S942QOPS1AZH9 (`ro.build.fingerprint = samsung/m1qjpnx/m1q:16/BP4A.251205.006/S942QOPS1AZH9_SJP1AZH9:user/release-keys`)",
@@ -118,7 +118,7 @@
       "prefill_tokens_per_s": null,
       "provenance": "measured",
       "runs": true,
-      "signature": "GPU (ML Drift OpenCL) precision FP32, constant tensor sharing on; gate app r10; timing mode, set table (single, 1 row(s) per request); run r6 hold s6d run s9_tmN3136t",
+      "signature": "GPU (ML Drift OpenCL) precision FP32, constant tensor sharing on; test app; timing mode, set table (single, 1 row(s) per request); run s9_tmN3136t",
       "total_ops": 1732,
       "ttft_ms": null
     }

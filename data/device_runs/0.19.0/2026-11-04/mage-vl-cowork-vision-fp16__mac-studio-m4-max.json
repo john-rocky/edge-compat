@@ -71,8 +71,8 @@
       "evidence": [
         "artifact: litert-community/Mage-VL-Cowork `Mage-VL-Cowork_vision-fp16.litertlm` at main 38bf428b: LFS sha256 1e977695d8f46222653233143e95431ccf6e46bfabe2c77073abf2e8ba75c5df, 3199591888 B (anonymous Hub API tree read 2026-11-05 03:21 JST)",
         "runtime: the PyPI litert-lm 0.19.0 wheel on Python 3.14.6 (GPU = WebGPU on Metal, adapter Apple M4 Max), sampling: the bundle declares no sampler, so the runtime's CPU / GPU default applies (top-k 1 = greedy); one process per request",
-        "On screens the work drew, the expected tool, target and command patterns written before any reply was read",
-        "output_match = the line for these requests: the right tool on at least 80 %, a click inside the target on at least 60 %, every tool call parses and every reply ends by itself; the command patterns (2 of 5) are not in the line. The card's row: | Mac M4 Max | 10 of 11 | 4 of 6 | 11 of 11 | 11 of 11 | 2 of 5 |",
+        "On screens drawn for the test, the expected tool, target and command patterns written before any reply was read",
+        "output_match = the pass bar for these requests: the right tool on at least 80 %, a click inside the target on at least 60 %, every tool call parses and every reply ends by itself; the command patterns (2 of 5) are not in the pass bar. The card's row: | Mac M4 Max | 10 of 11 | 4 of 6 | 11 of 11 | 11 of 11 | 2 of 5 |",
         "a first reply that calls bash is the step; after a `screenshot` reply a new conversation holds the reply and the screenshot (the vendor's two steps, the card's How to use). The same 11 through the Android app on the Galaxy S26 are the sample app's runs, not in this batch",
         "peak_mem_mb = the highest /usr/bin/time -l peak memory footprint / 10^6; full_delegation null: this path's stderr prints no delegate split"
       ],

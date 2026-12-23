@@ -3,7 +3,7 @@
   "artifact_sha256": "9742c0c2bd791f501e65eb752f86e18be75b42c7e5f3efd3e0af5f7155f49dcd",
   "device": "pixel-11-pro",
   "model_id": "minicpm-ocr-decision-2b__tower_n576_fp16fc",
-  "notes": "MiniCPM-OCR-Decision-2B (litert-community/MiniCPM-OCR-Decision-2B-LiteRT main 7f589bb7, created 2026-11-06; card license apache-2.0, base model openbmb/MiniCPM-OCR-Jev; anonymous Hub API read 2026-11-07 12:54:30 JST): the `tower` graph, bucket `N576`, form `fp16fc`. Hub file `tower_N576_fp16fc.tflite` 658,758,848 B at Hub commit(s) be1043e2, 4105cd32, 672db2e3, 7f589bb7; artifact_sha256 = its LFS oid = the phone's read-back in each run's hold. Signature `tower`; its I/O as the app read it: inputs patches float32 [1,576,1536], valid float32 [1,576], pos float32 [1,576,1024], cos float32 [1,576,64], sin float32 [1,576,64] -> outputs rows float32 [1,144,2048]. Measured on the Pixel 11 Pro (device holds of runs r3): one result per run, and per timing set in a timing run. output_match is null on every result: the work compares each row with its own Mac Metal fp32 run of the same rows (metrics.vs_mac_metal_fp32_*: max |d| and the smallest cosine over the rows with the same input bytes), not with a CPU reference of the same bytes under the element rule.",
+  "notes": "MiniCPM-OCR-Decision-2B (litert-community/MiniCPM-OCR-Decision-2B-LiteRT main 7f589bb7, created 2026-11-06; card license apache-2.0, base model openbmb/MiniCPM-OCR-Jev; anonymous Hub API read 2026-11-07 12:54:30 JST): the `tower` graph, bucket `N576`, form `fp16fc`. Hub file `tower_N576_fp16fc.tflite` 658,758,848 B at Hub commit(s) be1043e2, 4105cd32, 672db2e3, 7f589bb7; artifact_sha256 = its LFS oid = the phone's read-back in each run. Signature `tower`; its I/O as the app read it: inputs patches float32 [1,576,1536], valid float32 [1,576], pos float32 [1,576,1024], cos float32 [1,576,64], sin float32 [1,576,64] -> outputs rows float32 [1,144,2048]. Measured on the Pixel 11 Pro: one result per run, and per timing set in a timing run. output_match is null on every result: each row is compared with its own Mac Metal fp32 run of the same rows (metrics.vs_mac_metal_fp32_*: max |d| and the smallest cosine over the rows with the same input bytes), not with a CPU reference of the same bytes under the element rule.",
   "quantization": null,
   "results": [
     {
@@ -23,7 +23,7 @@
       },
       "error": null,
       "evidence": [
-        "the d1 gate app (com.mlboydaisuke.d1omni.gate, Kotlin CompiledModel on LiteRT 2.2.0 from Maven; APK sha256 0b6d6f70ac0cf4c7…, the APK the run config installs), one app process per run; per call = write every input + CompiledModel.run() + read every output (the app's write_run_read_ms; the GPU's run() returns before the compute ends and the read waits for it)",
+        "the d1 test app (com.mlboydaisuke.d1omni.gate, Kotlin CompiledModel on LiteRT 2.2.0 from Maven; APK sha256 0b6d6f70ac0cf4c7…, the APK the run config installs), one app process per run; per call = write every input + CompiledModel.run() + read every output (the app's write_run_read_ms; the GPU's run() returns before the compute ends and the read waits for it)",
         "file measured: tower_N576_fp16fc.tflite = litert-community/MiniCPM-OCR-Decision-2B-LiteRT `tower_N576_fp16fc.tflite` (658,758,848 B) at Hub commit(s) be1043e2, 4105cd32, 672db2e3, 7f589bb7, LFS oid 9742c0c2bd791f501e65eb752f86e18be75b42c7e5f3efd3e0af5f7155f49dcd (Hub tree read 2026-11-07 12:54:30 JST); the phone's copy read back equal (MATCH)",
         "(app pid 6766): `11-06 00:58:10.994  6766  6797 I tflite  : Replacing 1732 out of 1732 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 1 partitions for subgraph 0 (main).`",
         "Run c4_twN576 started 2026-11-06 00:58:08 JST, ready check `check run, not waited for clean (thermal 1, cap policy6:3782000/4109000 thermal-uclamp-2=14 thermal-uclamp-6=19 thermal-uclamp-0=16 , gpu_cooling 0 (budget 4614000 of 4614000)); rested 23s since 00:57:44`; build Android 17 CD1A.260905.001.B1 (`ro.build.fingerprint = google/grizzly/grizzly:17/CD1A.260905.001.B1/16238327:user/release-keys`)",
@@ -68,7 +68,7 @@
       "prefill_tokens_per_s": null,
       "provenance": "measured",
       "runs": true,
-      "signature": "CPU XNNPACK 4 threads, weight cache file; gate app r10; gate mode, 16 row(s) of twN576.json; run r3 hold p3c run c4_twN576",
+      "signature": "CPU XNNPACK 4 threads, weight cache file; test app; gate mode, 16 row(s) of twN576.json; run c4_twN576",
       "total_ops": 1732,
       "ttft_ms": null
     }

@@ -53,8 +53,8 @@ Model-level on-device results — measured behavior of this exact artifact on th
 
 | Device | Accelerator | Status | Full delegation | Output match | Prompt (tokens) | Latency p50 (ms) | Prefill tok/s | Decode tok/s | TTFT (ms) | Peak mem (MB) | Environment | Date | Provenance |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| galaxy-s26 | cpu_xnnpack | pass | yes | pass | sig:CPU XNNPACK 4 threads; gate app com.mlboydaisuke.d1omni.gate (generic mode) | 321.000547 | - | - | - | 1351.773 | Galaxy S26 (SM-S942Q) · Qualcomm SM8850 (Adreno GPU, Hexagon HTP) · litert 2.2.0 · Android 16 BP4A.251205.006.S942QOPS1AZH9 | 2026-10-22 | measured |
-| galaxy-s26 | gpu_mldrift | pass | yes | - | sig:GpuOptions precision=FP16; gate app com.mlboydaisuke.d1omni.gate (generic mode) | 73.4220055 | - | - | - | 1872.051 | Galaxy S26 (SM-S942Q) · Qualcomm SM8850 (Adreno GPU, Hexagon HTP) · litert 2.2.0 · Android 16 BP4A.251205.006.S942QOPS1AZH9 | 2026-10-22 | measured |
+| galaxy-s26 | cpu_xnnpack | pass | yes | pass | sig:CPU XNNPACK 4 threads; test app (generic mode) | 321.000547 | - | - | - | 1351.773 | Galaxy S26 (SM-S942Q) · Qualcomm SM8850 (Adreno GPU, Hexagon HTP) · litert 2.2.0 · Android 16 BP4A.251205.006.S942QOPS1AZH9 | 2026-10-22 | measured |
+| galaxy-s26 | gpu_mldrift | pass | yes | - | sig:GpuOptions precision=FP16; test app (generic mode) | 73.4220055 | - | - | - | 1872.051 | Galaxy S26 (SM-S942Q) · Qualcomm SM8850 (Adreno GPU, Hexagon HTP) · litert 2.2.0 · Android 16 BP4A.251205.006.S942QOPS1AZH9 | 2026-10-22 | measured |
 
 ## Pitfalls
 
@@ -64,7 +64,7 @@ Model-level on-device results — measured behavior of this exact artifact on th
 - A file holds a context of up to 8,192 steps and a horizon of up to 1,024 steps (patches of 32): the host pads a shorter series in front with missing steps and keeps the requested steps; the smallest file that holds the series and the horizon takes the least time (card 'Files').
 - One series per forecast without covariates; a horizon of up to 1,024 steps (the Python class and the Kotlin host stop there; no result covers the official block-by-block decoding of longer horizons); of a series longer than 8,192 steps the last 8,192 are read (the official forecaster with max_context = 8192; its default is 32,768); the Python class refuses fewer than 16 values (card 'Limits').
 - The float16 files are made for the GPU's FP16 precision: set it explicitly, `CompiledModel.GpuOptions(precision = CompiledModel.GpuOptions.Precision.FP16)` (card 'Minimal usage').
-- The `c8192` files are not used on the NPU: on the Galaxy S26, other forms of these graphs took 82.0 to 96.5 ms per forecast on the NPU against 68.7 to 73.4 ms for these files on its GPU (card 'Speed on phones').
+- The `c8192` files are not used on the NPU.
 
 ---
 

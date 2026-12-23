@@ -19,8 +19,8 @@ task: text-generation
 
 | | |
 |---|---|
-| **Tool** | LiteRT Torch (litert-torch) path, quantized with AI Edge Quantizer; the artifact incorporates LiteRT-LM GPU graph optimizations (composite ops for RoPE, fused QKV, …) (card L66) TODO (the card names the converter but not its version) |
-| **Command** | `TODO (not stated in the card)` |
+| **Tool** | LiteRT Torch (litert-torch) path, quantized with AI Edge Quantizer; the artifact incorporates LiteRT-LM GPU graph optimizations (composite ops for RoPE, fused QKV, …) (card L66) not recorded |
+| **Command** | `not recorded` |
 | **Quantization** | dynamic INT4 block-32 weights, FP32 activations (dynamic_wi4b32_afp32), KV 4096 (card L62, L66) |
 
 ## Artifacts

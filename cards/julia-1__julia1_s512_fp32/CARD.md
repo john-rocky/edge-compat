@@ -62,9 +62,9 @@ Model-level on-device results — measured behavior of this exact artifact on th
 
 | Device | Accelerator | Status | Full delegation | Output match | Prompt (tokens) | Latency p50 (ms) | Prefill tok/s | Decode tok/s | TTFT (ms) | Peak mem (MB) | Environment | Date | Provenance |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| galaxy-s26 | gpu_mldrift | output_mismatch | yes | MISMATCH | sig:GpuOptions precision=FP32; host f32 token table; debug gate app com.julia.gate | 80.711094 | - | - | - | - | Galaxy S26 (SM-S942Q) · Qualcomm SM8850 · litert 2.2.0 · Android 16 (SDK 36) | 2026-09-30 | measured |
-| galaxy-s26 | gpu_mldrift | output_mismatch | yes | MISMATCH | sig:GpuOptions precision=FP32; host fp16 token table (shipped form); debug gate app com.julia.gate | 112.052083 | - | - | - | - | Galaxy S26 (SM-S942Q) · Qualcomm SM8850 · litert 2.2.0 · Android 16 (SDK 36) | 2026-09-30 | measured |
-| galaxy-s26 | npu_qnn | output_mismatch | yes | MISMATCH | sig:QualcommOptions JIT (first compile, no cache); host f32 token table; debug gate app com.julia.gate | 29.283906 | - | - | - | - | Galaxy S26 (SM-S942Q) · Qualcomm SM8850 · litert 2.2.0 · Android 16 (SDK 36) | 2026-09-30 | measured |
+| galaxy-s26 | gpu_mldrift | output_mismatch | yes | MISMATCH | sig:GpuOptions precision=FP32; host f32 token table; debug test app | 80.711094 | - | - | - | - | Galaxy S26 (SM-S942Q) · Qualcomm SM8850 · litert 2.2.0 · Android 16 (SDK 36) | 2026-09-30 | measured |
+| galaxy-s26 | gpu_mldrift | output_mismatch | yes | MISMATCH | sig:GpuOptions precision=FP32; host fp16 token table (shipped form); debug test app | 112.052083 | - | - | - | - | Galaxy S26 (SM-S942Q) · Qualcomm SM8850 · litert 2.2.0 · Android 16 (SDK 36) | 2026-09-30 | measured |
+| galaxy-s26 | npu_qnn | output_mismatch | yes | MISMATCH | sig:QualcommOptions JIT (first compile, no cache); host f32 token table; debug test app | 29.283906 | - | - | - | - | Galaxy S26 (SM-S942Q) · Qualcomm SM8850 · litert 2.2.0 · Android 16 (SDK 36) | 2026-09-30 | measured |
 
 ## Pitfalls
 
@@ -72,8 +72,8 @@ Model-level on-device results — measured behavior of this exact artifact on th
 - The graph takes host-built inputs: inputs_embeds [1,512,384] from julia1_token_table_fp16.bin ([256000,384] little-endian float16 rows, padding positions included), attention_mask [1,512] (1 real / 0 pad), qtype_onehot [1,3] (choice / score / noul); output token_logits [1,512], read at the <mask> marker positions; softmax at temperature 1 runs on the host (card 'Host contract').
 - Sequence: <bos> '{type} question: {question}' <eos> <mask> ' option0' <mask> ' option1' … <eos> state <eos>; 2 to 20 options, at most 48 tokens each; a request that does not fit raises an error, nothing is truncated (35 of the 2,000 typed-decisions questions need more than 512 tokens and fit the S1024 graph) (card 'Host contract').
 - The graph computes LayerNorm on x*2^-k with eps*2^-2k (k = 8 in layers 12-21 and the final norm, k = 2 in the head and scorer norms), uses -1e4 attention masks and scales q by 1/8 before QK^T; exact in fp32 (bit-identical token logits), finite but not the same answers in fp16 (card 'fp16 and the NPU', 'Provenance').
-- The float16 token table changes no answer and moves probabilities by up to 0.0077 (desktop CPU and S26 GPU); the host lookup is outside the measured graph time (Kotlin loop 19.0 ms float32 table / 23.6 ms float16 table per question in the gate app) (card 'Files', 'Measured quality and performance').
-- Validated against the author's runtime (CPU FP32), not task accuracy; one phone (Galaxy S26 SM-S942Q, LiteRT 2.2.0 Kotlin CompiledModel); English text only; S26 GPU explicit FP32: 706/706 same answers with the shipped float16 table (max probability difference 0.0077, median 111.8 / 112.1 ms, second session) and 706/706 with a float32 table (0.00005, 80.7 ms, first session); desktop CPU 2,065/2,065 rows (card 'Limits', 'Measured quality and performance').
+- The float16 token table changes no answer and moves probabilities by up to 0.0077 (desktop CPU and S26 GPU); the host lookup is outside the measured graph time (Kotlin loop 19.0 ms float32 table / 23.6 ms float16 table per question in the test app) (card 'Files', 'Measured quality and performance').
+- Validated against the author's runtime (CPU FP32), not task accuracy; one phone (Galaxy S26 SM-S942Q, LiteRT 2.2.0 Kotlin CompiledModel); English text only; S26 GPU explicit FP32: 706/706 same answers with the shipped float16 table (max probability difference 0.0077, median 111.8 / 112.1 ms) and 706/706 with a float32 table (0.00005, 80.7 ms); desktop CPU 2,065/2,065 rows (card 'Limits', 'Measured quality and performance').
 
 ---
 

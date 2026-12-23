@@ -3,7 +3,7 @@
   "artifact_sha256": "28899b97b07e5319809b5937f9deff17c27b930887a69acf358ed0bc47507745",
   "device": "pixel-8a",
   "model_id": "vela-1.0-encoder-307m-embedding__vela_l256_embeds_fp16",
-  "notes": "Vela-1.0-Encoder-307M-Embedding sentence embedder (litert-community/Vela-1.0-Encoder-307M-Embedding-LiteRT): vllm-sr/Vela-1.0-Encoder-307M-Embedding (revision 290318fd, Apache-2.0), a 22-layer ModernBERT encoder with mean pooling + L2 normalization in the graph, one static window per file; this file: window L=256, the host-table form (inputs_embeds; 221488672 B). Rows: run r2c (Pixel 8a, 2026-10-31), the work-line re-judge of the GPU's default precision (float16) and of FP16 with FP32 accumulation on the published files. Landed 2026-10-31: the file is on the Hub at litert-community/Vela-1.0-Encoder-307M-Embedding-LiteRT (main f92189a9b751b3c5c927f3114419aa6c408012d3 at the read); its LFS oid equals artifact_sha256 and its size 221488672 B (anonymous API read 2026-10-31 12:17:57 JST).",
+  "notes": "Vela-1.0-Encoder-307M-Embedding sentence embedder (litert-community/Vela-1.0-Encoder-307M-Embedding-LiteRT): vllm-sr/Vela-1.0-Encoder-307M-Embedding (revision 290318fd, Apache-2.0), a 22-layer ModernBERT encoder with mean pooling + L2 normalization in the graph, one static window per file; this file: window L=256, the host-table form (inputs_embeds; 221488672 B). rows: (Pixel 8a, 2026-10-31), a re-check of the GPU's default precision (float16) and of FP16 with FP32 accumulation on the published files. Landed 2026-10-31: the file is on the Hub at litert-community/Vela-1.0-Encoder-307M-Embedding-LiteRT (main f92189a9b751b3c5c927f3114419aa6c408012d3 at the read); its LFS oid equals artifact_sha256 and its size 221488672 B (anonymous API read 2026-10-31 12:17:57 JST).",
   "quantization": "fp16 fully connected weights (host fp16 token table)",
   "results": [
     {
@@ -15,7 +15,7 @@
       "env": {
         "device": "Pixel 8a",
         "machine_label": "pixel-8a-vela-gate",
-        "os_build": "Android SDK 36 (Build.VERSION.SDK_INT read by the gate app; Build.MODEL Pixel 8a)",
+        "os_build": "Android SDK 36 (Build.VERSION.SDK_INT read by the test app; Build.MODEL Pixel 8a)",
         "runtime": "litert",
         "runtime_version": "2.2.0",
         "soc": "Google Tensor G3 (Mali-G715 GPU)",
@@ -23,9 +23,9 @@
       },
       "error": null,
       "evidence": [
-        "Harness: the gate app (LiteRT 2.2.0 Kotlin CompiledModel) driven by a benchmark script in generic mode, one cold process per run, the rows pushed as raw tensors (the host fp16 token-table lookup done on the Mac before the push)",
+        "Harness: a test app (LiteRT 2.2.0 Kotlin CompiledModel) driven by a benchmark script in generic mode, one cold process per run, the rows pushed as raw tensors (the host fp16 token-table lookup done on the Mac before the push)",
         "run (2026-10-31): rows file vela_scifact_L256.json, 1869 rows, 0 non-finite, compile 1392.2 ms, warm median write + run + read 109.16 ms, ready: clean; rested 11s since 02:58:25; front com.google.android.apps.weather (a system app: left alone); \"sha256 vela_L256_embeds_fp16.tflite phone=28899b97b07e5319… MATCH\"; delegation: Replacing 1690 out of 1690 node(s) with delegate (LITERT_CL) node, yielding 1 partitions for subgraph 0 (main).",
-        "the work line (registered 2026-10-30 22:24 JST before any number): SciFact (mteb/scifact revision d56462d0, CC BY-NC 2.0: 300 test queries over the corpus) embedded on the phone in the four window files together, nDCG@10 and recall@10 each >= the publisher's stack in fp32 (sentence-transformers, the same texts) − 0.005; scored on the Mac: line {\"ndcg_ge_ref_minus_0p005\": true, \"recall_ge_ref_minus_0p005\": true, \"verdict\": \"PASS\"}; the verdict belongs to the four files together, so output_match stays null"
+        "the pass bar, set before any number: SciFact (mteb/scifact revision d56462d0, CC BY-NC 2.0: 300 test queries over the corpus) embedded on the phone in the four window files together, nDCG@10 and recall@10 each >= the publisher's stack in fp32 (sentence-transformers, the same texts) − 0.005; scored on the Mac: {\"ndcg_ge_ref_minus_0p005\": true, \"recall_ge_ref_minus_0p005\": true, \"verdict\": \"PASS\"}; the verdict belongs to the four files together, so output_match stays null"
       ],
       "failure_class": null,
       "full_delegation": true,
@@ -57,7 +57,7 @@
       "prefill_tokens_per_s": null,
       "provenance": "measured",
       "runs": true,
-      "signature": "GpuOptions precision=DEFAULT (fp16); host fp16 token table (inputs_embeds); gate app com.mlboydaisuke.d1omni.gate (generic mode); the SciFact texts of this window, scored as one retrieval run over the four window files",
+      "signature": "GpuOptions precision=DEFAULT (fp16); host fp16 token table (inputs_embeds); test app; the SciFact texts of this window, scored as one retrieval run over the four window files",
       "total_ops": 1690,
       "ttft_ms": null
     },
@@ -70,7 +70,7 @@
       "env": {
         "device": "Pixel 8a",
         "machine_label": "pixel-8a-vela-gate",
-        "os_build": "Android SDK 36 (Build.VERSION.SDK_INT read by the gate app; Build.MODEL Pixel 8a)",
+        "os_build": "Android SDK 36 (Build.VERSION.SDK_INT read by the test app; Build.MODEL Pixel 8a)",
         "runtime": "litert",
         "runtime_version": "2.2.0",
         "soc": "Google Tensor G3 (Mali-G715 GPU)",
@@ -78,9 +78,9 @@
       },
       "error": null,
       "evidence": [
-        "Harness: the gate app (LiteRT 2.2.0 Kotlin CompiledModel) driven by a benchmark script in generic mode, one cold process per run, the rows pushed as raw tensors (the host fp16 token-table lookup done on the Mac before the push)",
+        "Harness: a test app (LiteRT 2.2.0 Kotlin CompiledModel) driven by a benchmark script in generic mode, one cold process per run, the rows pushed as raw tensors (the host fp16 token-table lookup done on the Mac before the push)",
         "run (2026-10-31): rows file vela_scifact_L256.json, 1869 rows, 0 non-finite, compile 3523.5 ms, warm median write + run + read 138.91 ms, ready: check run, not waited for clean (thermal 1, cap policy0:1328000/1704000 policy4:1065000/2367000 policy8:1164000/2914000 , gpu_cooling 0); rested 16s since 04:11:04; front com.google.android.apps.weather (a system app: left alone); \"sha256 vela_L256_embeds_fp16.tflite phone=28899b97b07e5319… MATCH\"; delegation: Replacing 1690 out of 1690 node(s) with delegate (LITERT_CL) node, yielding 1 partitions for subgraph 0 (main).",
-        "the work line (registered 2026-10-30 22:24 JST before any number): SciFact (mteb/scifact revision d56462d0, CC BY-NC 2.0: 300 test queries over the corpus) embedded on the phone in the four window files together, nDCG@10 and recall@10 each >= the publisher's stack in fp32 (sentence-transformers, the same texts) − 0.005; scored on the Mac: line {\"ndcg_ge_ref_minus_0p005\": true, \"recall_ge_ref_minus_0p005\": true, \"verdict\": \"PASS\"}; the verdict belongs to the four files together, so output_match stays null"
+        "the pass bar, set before any number: SciFact (mteb/scifact revision d56462d0, CC BY-NC 2.0: 300 test queries over the corpus) embedded on the phone in the four window files together, nDCG@10 and recall@10 each >= the publisher's stack in fp32 (sentence-transformers, the same texts) − 0.005; scored on the Mac: {\"ndcg_ge_ref_minus_0p005\": true, \"recall_ge_ref_minus_0p005\": true, \"verdict\": \"PASS\"}; the verdict belongs to the four files together, so output_match stays null"
       ],
       "failure_class": null,
       "full_delegation": true,
@@ -112,7 +112,7 @@
       "prefill_tokens_per_s": null,
       "provenance": "measured",
       "runs": true,
-      "signature": "GpuOptions precision=FP16_WITH_FP32_ACCUM; host fp16 token table (inputs_embeds); gate app com.mlboydaisuke.d1omni.gate (generic mode); the SciFact texts of this window, scored as one retrieval run over the four window files",
+      "signature": "GpuOptions precision=FP16_WITH_FP32_ACCUM; host fp16 token table (inputs_embeds); test app; the SciFact texts of this window, scored as one retrieval run over the four window files",
       "total_ops": 1690,
       "ttft_ms": null
     }

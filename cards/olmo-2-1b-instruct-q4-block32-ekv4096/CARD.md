@@ -19,8 +19,8 @@ task: text-generation
 
 | | |
 |---|---|
-| **Tool** | litert-torch export_hf (official upstream main, no fork patches) TODO |
-| **Command** | `TODO` |
+| **Tool** | litert-torch export_hf (official upstream main, no fork patches) not recorded |
+| **Command** | `not recorded` |
 | **Quantization** | int4 weights — blockwise (block 32) + OCTAV optimal clipping, symmetric; embedding INT8; integer compute |
 
 ## Artifacts

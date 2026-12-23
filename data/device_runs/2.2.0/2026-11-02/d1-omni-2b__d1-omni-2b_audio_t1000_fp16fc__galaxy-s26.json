@@ -3,7 +3,7 @@
   "artifact_sha256": "cadef862a93aa1e0b42e229fe6def08f7a06b2f8a5f9b989386e561f18d13b0c",
   "device": "galaxy-s26",
   "model_id": "d1-omni-2b__d1-omni-2b_audio_t1000_fp16fc",
-  "notes": "d1-Omni-2B (litert-community/d1-Omni-2B-LiteRT main bbbff8de, created 2026-11-02; card license other (lfm1.0), base model LiquidAI/d1-Omni-2B; anonymous Hub API read 2026-11-03T02:46:35+0900): the `audio` graph, bucket `T1000`, form `fp16fc` (the fp16-FC). Hub file `d1-omni-2b_audio_T1000_fp16fc.tflite` 231,351,376 B; artifact_sha256 = its LFS oid = the phone's read-back in each run's hold. Signature `audio`; its I/O as the app read it: inputs mel float32 [1,1000,128], valid float32 [1,1000,1,1] -> outputs features float32 [1,125,2048]. Measured on the Galaxy S26 (SM-S942Q) (device holds of runs r8): one result per run, and per timing set in a timing run. output_match is null on every result: the work compares each row with its own Mac Metal fp32 run of the same rows (metrics.vs_mac_metal_fp32_*: max |d| and the smallest cosine over the rows with the same input bytes), not with a CPU reference of the same bytes under the element rule.",
+  "notes": "d1-Omni-2B (litert-community/d1-Omni-2B-LiteRT main bbbff8de, created 2026-11-02; card license other (lfm1.0), base model LiquidAI/d1-Omni-2B; anonymous Hub API read 2026-11-03T02:46:35+0900): the `audio` graph, bucket `T1000`, form `fp16fc`. Hub file `d1-omni-2b_audio_T1000_fp16fc.tflite` 231,351,376 B; artifact_sha256 = its LFS oid = the phone's read-back in each run. Signature `audio`; its I/O as the app read it: inputs mel float32 [1,1000,128], valid float32 [1,1000,1,1] -> outputs features float32 [1,125,2048]. Measured on the Galaxy S26 (SM-S942Q): one result per run, and per timing set in a timing run. output_match is null on every result: each row is compared with its own Mac Metal fp32 run of the same rows (metrics.vs_mac_metal_fp32_*: max |d| and the smallest cosine over the rows with the same input bytes), not with a CPU reference of the same bytes under the element rule.",
   "quantization": null,
   "results": [
     {
@@ -23,7 +23,7 @@
       },
       "error": null,
       "evidence": [
-        "the gate app r10 (com.mlboydaisuke.d1omni.gate, Kotlin CompiledModel on LiteRT 2.2.0 from Maven; APK sha256 0b6d6f70ac0cf4c7…, the APK its run config installs), one app process per run; per call = write every input + CompiledModel.run() + read every output (the app's write_run_read_ms; the GPU's run() returns before the compute ends and the read waits for it)",
+        "the test app (com.mlboydaisuke.d1omni.gate, Kotlin CompiledModel on LiteRT 2.2.0 from Maven; APK sha256 0b6d6f70ac0cf4c7…, the APK its run config installs), one app process per run; per call = write every input + CompiledModel.run() + read every output (the app's write_run_read_ms; the GPU's run() returns before the compute ends and the read waits for it)",
         "file measured: d1-omni-2b_audio_T1000_fp16fc.tflite = litert-community/d1-Omni-2B-LiteRT `d1-omni-2b_audio_T1000_fp16fc.tflite` (231,351,376 B), LFS oid cadef862a93aa1e0b42e229fe6def08f7a06b2f8a5f9b989386e561f18d13b0c (Hub tree read 2026-11-03T02:46:35+0900); the phone's copy read back equal (MATCH)",
         "(app pid 16672): `11-02 09:52:33.924 16672 16710 I tflite  : Replacing 1037 out of 1037 node(s) with delegate (LITERT_CL) node, yielding 1 partitions for subgraph 0 (main).`",
         "Run s8_auT1000 started 2026-11-02 09:52:32 JST, ready check `check run, not waited for clean (thermal 0, cap policy0:3398400/3628800 policy6:3859200/4742400 , kgsl_pwrlevel 0); rested 13s since 09:52:17`; build Android 16 BP4A.251205.006.S942QOPS1AZH9",
@@ -68,7 +68,7 @@
       "prefill_tokens_per_s": null,
       "provenance": "measured",
       "runs": true,
-      "signature": "GPU (ML Drift OpenCL) precision FP32; gate app r10; gate mode, 4 row(s) of auT1000.json; run r8 hold s8 run s8_auT1000",
+      "signature": "GPU (ML Drift OpenCL) precision FP32; test app; gate mode, 4 row(s) of auT1000.json; run s8_auT1000",
       "total_ops": 1037,
       "ttft_ms": null
     },
@@ -89,7 +89,7 @@
       },
       "error": null,
       "evidence": [
-        "the gate app r10 (com.mlboydaisuke.d1omni.gate, Kotlin CompiledModel on LiteRT 2.2.0 from Maven; APK sha256 0b6d6f70ac0cf4c7…, the APK its run config installs), one app process per run; per call = write every input + CompiledModel.run() + read every output (the app's write_run_read_ms; the GPU's run() returns before the compute ends and the read waits for it)",
+        "the test app (com.mlboydaisuke.d1omni.gate, Kotlin CompiledModel on LiteRT 2.2.0 from Maven; APK sha256 0b6d6f70ac0cf4c7…, the APK its run config installs), one app process per run; per call = write every input + CompiledModel.run() + read every output (the app's write_run_read_ms; the GPU's run() returns before the compute ends and the read waits for it)",
         "file measured: d1-omni-2b_audio_T1000_fp16fc.tflite = litert-community/d1-Omni-2B-LiteRT `d1-omni-2b_audio_T1000_fp16fc.tflite` (231,351,376 B), LFS oid cadef862a93aa1e0b42e229fe6def08f7a06b2f8a5f9b989386e561f18d13b0c (Hub tree read 2026-11-03T02:46:35+0900); the phone's copy read back equal (MATCH)",
         "(app pid 17246): `11-02 09:53:48.087 17246 17270 I tflite  : Replacing 1037 out of 1037 node(s) with delegate (LITERT_CL) node, yielding 1 partitions for subgraph 0 (main).`",
         "Run s8t_tmT1000 started 2026-11-02 09:53:47 JST, ready check `clean; rested 64s since 09:52:42`; build Android 16 BP4A.251205.006.S942QOPS1AZH9",
@@ -125,7 +125,7 @@
       "prefill_tokens_per_s": null,
       "provenance": "measured",
       "runs": true,
-      "signature": "GPU (ML Drift OpenCL) precision FP32; gate app r10; timing mode, set audio_10s (single, 1 row(s) per request); run r8 hold s8 run s8t_tmT1000",
+      "signature": "GPU (ML Drift OpenCL) precision FP32; test app; timing mode, set audio_10s (single, 1 row(s) per request); run s8t_tmT1000",
       "total_ops": 1037,
       "ttft_ms": null
     }

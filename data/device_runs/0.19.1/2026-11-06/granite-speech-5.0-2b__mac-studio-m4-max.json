@@ -3,7 +3,7 @@
   "artifact_sha256": "c90a3dae17d3399acbce3f9642a308d65bd0214134ce958562dbb2ef90337265",
   "device": "mac-studio-m4-max",
   "model_id": "granite-speech-5.0-2b",
-  "notes": "granite-speech-5.0-2b.litertlm of litert-community/granite-speech-5.0-2b: ibm-granite/granite-speech-5.0-2b (IBM's speech-language model for multilingual speech recognition and translation; 16 kHz audio in, the transcript out) converted to LiteRT-LM (litert-torch 0.10.0, litert-lm-builder 0.19.1); uploaded 2026-11-06 (Hub commit 64ad8a15); main 53f901f0 at the read, 2846558336 B, sha256 c90a3dae17d3399acbce3f9642a308d65bd0214134ce958562dbb2ef90337265. Measured 2026-11-06 in the run r1 on the Mac (the 220-clip gate, the LM bench, the clip timing; the audio encoder on the WebGPU delegate does not open).",
+  "notes": "granite-speech-5.0-2b.litertlm of litert-community/granite-speech-5.0-2b: ibm-granite/granite-speech-5.0-2b (IBM's speech-language model for multilingual speech recognition and translation; 16 kHz audio in, the transcript out) converted to LiteRT-LM (litert-torch 0.10.0, litert-lm-builder 0.19.1); uploaded 2026-11-06 (Hub commit 64ad8a15); main 53f901f0 at the read, 2846558336 B, sha256 c90a3dae17d3399acbce3f9642a308d65bd0214134ce958562dbb2ef90337265. Measured 2026-11-06 on the Mac (the 220-clip check, the LM bench, the clip timing; the audio encoder on the WebGPU delegate does not open).",
   "quantization": "language model: int8 weights with one scale per output channel (dynamic_wi8_afp32), KV cache 4,096 tokens, prefill signatures 64, 256 and 1,024 tokens, float32 activations declared for the GPU; token embedding table int8; audio encoder (log-mel front end, 16-layer conformer, 2-layer query transformer, projection): float16 weights computed in float32 (FLOAT_CASTING), one 36-second window, CPU only; model type generic_model",
   "results": [
     {
@@ -24,8 +24,8 @@
       "error": null,
       "evidence": [
         "artifact: litert-community/granite-speech-5.0-2b `granite-speech-5.0-2b.litertlm` at main 53f901f0: LFS sha256 c90a3dae17d3399acbce3f9642a308d65bd0214134ce958562dbb2ef90337265, 2846558336 B (Hub API read 2026-11-07 16:18:12 JST); the file was added in Hub commit 64ad8a15 (2026-11-06T16:28:05Z)",
-        "runtime: the PyPI litert-lm 0.19.1 wheel on the Mac (Python 3.13.13; GPU = WebGPU on Metal); the harness through, the model loaded once per process, `Engine(bundle, backend=CPU, audio_backend=CPU)`, CPU threads 4, cache dir per arm",
-        "Bundle granite-speech-5.0-2b_enc-fp16_lm-int8_act32.litertlm, 2846558336 B; c90a3dae17d3399acbce3f9642a308d65bd0214134ce958562dbb2ef90337265 for that file = the Hub LFS oid",
+        "runtime: the PyPI litert-lm 0.19.1 wheel on the Mac (Python 3.13.13; GPU = WebGPU on Metal); the model loaded once per process, `Engine(bundle, backend=CPU, audio_backend=CPU)`, CPU threads 4, cache dir per arm",
+        "Bundle granite-speech-5.0-2b.litertlm, 2846558336 B, sha256 c90a3dae17d3399acbce3f9642a308d65bd0214134ce958562dbb2ef90337265 = the Hub LFS oid",
         "os_build: sw_vers and hw.model read 2026-11-07 at this entry (macOS 27.0, 26A428; Mac16,9); its own records name the host 'Mac M4 Max 128 GB, macOS 27.0'",
         "ls_clip00 first chunk 1.5794 s, wall 2.304 s; en_us_1670 first chunk 1.7953 s, wall 3.854 s; en_us_1671 first chunk 1.4742 s, wall 2.303 s",
         "ls_clip00 first chunk 3.2125 s, wall 3.96 s; en_us_1670 first chunk 1.7676 s, wall 3.989 s; en_us_1671 first chunk 1.3964 s, wall 2.223 s",
@@ -76,8 +76,8 @@
       "evidence": [
         "artifact: litert-community/granite-speech-5.0-2b `granite-speech-5.0-2b.litertlm` at main 53f901f0: LFS sha256 c90a3dae17d3399acbce3f9642a308d65bd0214134ce958562dbb2ef90337265, 2846558336 B (Hub API read 2026-11-07 16:18:12 JST); the file was added in Hub commit 64ad8a15 (2026-11-06T16:28:05Z)",
         "runtime: the PyPI litert-lm 0.19.1 wheel on the Mac (Python 3.13.13; GPU = WebGPU on Metal); `Engine(bundle, backend=CPU, audio_backend=CPU)`, CPU threads 4, `SamplerConfig(top_k=1)`, a new conversation per clip, at most 256 new tokens",
-        "Bundle granite-speech-5.0-2b_enc-fp16_lm-int8_act32.litertlm, 2846558336 B (c90a3dae... for that file = the Hub LFS oid)",
-        "run: 2026-11-06 20:46-21:03 JST (one 203 s pause for another job's window)",
+        "Bundle granite-speech-5.0-2b.litertlm, 2846558336 B (sha256 c90a3dae... = the Hub LFS oid)",
+        "run: 2026-11-06 20:46-21:03 JST",
         "os_build: sw_vers and hw.model read 2026-11-07 at this entry (macOS 27.0, 26A428; Mac16,9); its own records name the host 'Mac M4 Max 128 GB, macOS 27.0'",
         "En 4.534 % (72/1588); ja 5.02 % (135/2689); eu 11.934 % (282/2363) | source: en 4.597 %; ja 5.132 %; eu 12.103 % | lines: en 5.097; ja 6.132; eu 13.103 | clips 220, empty 0, looping 0, not ending at the stop token 0, character-equal to the source model 181; pass True"
       ],
@@ -108,7 +108,7 @@
       "prefill_tokens_per_s": null,
       "provenance": "measured",
       "runs": true,
-      "signature": "ASR gate: the 220 clips (20 LibriSpeech dev-clean, 50 FLEURS en_us, 50 FLEURS ja_jp and 25 FLEURS clips each of French, German, Spanish and Portuguese), the instruction `transcribe the speech with proper punctuation and capitalization.`, greedy, at most 256 new tokens, one conversation per clip; scored against the source model in transformers 5.22.1 on the CPU (English with Whisper's English normalizer, the other European languages with its basic normalizer, Japanese by characters); line = the source model + 0.5 pt (English WER) / + 1.0 pt (Japanese CER) / + 1.0 pt (French + German + Spanish + Portuguese WER), no empty, looping or unstopped reply; audio encoder on the CPU",
+      "signature": "ASR check: the 220 clips (20 LibriSpeech dev-clean, 50 FLEURS en_us, 50 FLEURS ja_jp and 25 FLEURS clips each of French, German, Spanish and Portuguese), the instruction `transcribe the speech with proper punctuation and capitalization.`, greedy, at most 256 new tokens, one conversation per clip; scored against the source model in transformers 5.22.1 on the CPU (English with Whisper's English normalizer, the other European languages with its basic normalizer, Japanese by characters); line = the source model + 0.5 pt (English WER) / + 1.0 pt (Japanese CER) / + 1.0 pt (French + German + Spanish + Portuguese WER), no empty, looping or unstopped reply; audio encoder on the CPU",
       "total_ops": null,
       "ttft_ms": null
     },
@@ -131,8 +131,6 @@
       "evidence": [
         "artifact: litert-community/granite-speech-5.0-2b `granite-speech-5.0-2b.litertlm` at main 53f901f0: LFS sha256 c90a3dae17d3399acbce3f9642a308d65bd0214134ce958562dbb2ef90337265, 2846558336 B (Hub API read 2026-11-07 16:18:12 JST); the file was added in Hub commit 64ad8a15 (2026-11-06T16:28:05Z)",
         "runtime: the PyPI litert-lm 0.19.1 wheel on the Mac (Python 3.13.13; GPU = WebGPU on Metal); `litert-lm benchmark <file> -p 1024 -d 256 --max-num-tokens 2048 --runs 3 --backend cpu --cpu-thread-count 4 --cache no`, one process: a warm-up and 3 runs; the CLI prints the mean of the 3 runs",
-        "Benchmarking model: granite-speech-5.0-2b_enc-fp16_lm-int8_act32.litertlm",
-        "Names that local file with sha256 c90a3dae17d3399acbce3f9642a308d65bd0214134ce958562dbb2ef90337265 = the Hub LFS oid",
         "window: for this run ('bench int8_cpu')",
         "os_build: sw_vers and hw.model read 2026-11-07 at this entry (macOS 27.0, 26A428; Mac16,9); its own records name the host 'Mac M4 Max 128 GB, macOS 27.0'",
         "Prefill speed:        500.55 tokens/s | Decode speed:         26.65 tokens/s | Init time:            11.8371 s | Time to first token:  2.1781 s"
@@ -177,8 +175,8 @@
       "error": null,
       "evidence": [
         "artifact: litert-community/granite-speech-5.0-2b `granite-speech-5.0-2b.litertlm` at main 53f901f0: LFS sha256 c90a3dae17d3399acbce3f9642a308d65bd0214134ce958562dbb2ef90337265, 2846558336 B (Hub API read 2026-11-07 16:18:12 JST); the file was added in Hub commit 64ad8a15 (2026-11-06T16:28:05Z)",
-        "runtime: the PyPI litert-lm 0.19.1 wheel on the Mac (Python 3.13.13; GPU = WebGPU on Metal); the harness through, the model loaded once per process, `Engine(bundle, backend=GPU, audio_backend=CPU)`, CPU threads 4, cache dir per arm",
-        "Bundle granite-speech-5.0-2b_enc-fp16_lm-int8_act32.litertlm, 2846558336 B; c90a3dae17d3399acbce3f9642a308d65bd0214134ce958562dbb2ef90337265 for that file = the Hub LFS oid",
+        "runtime: the PyPI litert-lm 0.19.1 wheel on the Mac (Python 3.13.13; GPU = WebGPU on Metal); the model loaded once per process, `Engine(bundle, backend=GPU, audio_backend=CPU)`, CPU threads 4, cache dir per arm",
+        "Bundle granite-speech-5.0-2b.litertlm, 2846558336 B, sha256 c90a3dae17d3399acbce3f9642a308d65bd0214134ce958562dbb2ef90337265 = the Hub LFS oid",
         "os_build: sw_vers and hw.model read 2026-11-07 at this entry (macOS 27.0, 26A428; Mac16,9); its own records name the host 'Mac M4 Max 128 GB, macOS 27.0'",
         "ls_clip00 first chunk 1.2802 s, wall 1.529 s; en_us_1670 first chunk 1.2573 s, wall 1.919 s; en_us_1671 first chunk 1.1804 s, wall 1.463 s",
         "ls_clip00 first chunk 2.7752 s, wall 3.027 s; en_us_1670 first chunk 1.2726 s, wall 1.946 s; en_us_1671 first chunk 1.1998 s, wall 1.486 s",
@@ -229,8 +227,8 @@
       "evidence": [
         "artifact: litert-community/granite-speech-5.0-2b `granite-speech-5.0-2b.litertlm` at main 53f901f0: LFS sha256 c90a3dae17d3399acbce3f9642a308d65bd0214134ce958562dbb2ef90337265, 2846558336 B (Hub API read 2026-11-07 16:18:12 JST); the file was added in Hub commit 64ad8a15 (2026-11-06T16:28:05Z)",
         "runtime: the PyPI litert-lm 0.19.1 wheel on the Mac (Python 3.13.13; GPU = WebGPU on Metal); `Engine(bundle, backend=GPU, audio_backend=CPU)`, CPU threads 4, `SamplerConfig(top_k=1)`, a new conversation per clip, at most 256 new tokens",
-        "Bundle granite-speech-5.0-2b_enc-fp16_lm-int8_act32.litertlm, 2846558336 B (c90a3dae... for that file = the Hub LFS oid)",
-        "run: 2026-11-06 21:03-21:12 JST (one 22 s pause for another job's window)",
+        "Bundle granite-speech-5.0-2b.litertlm, 2846558336 B (sha256 c90a3dae... = the Hub LFS oid)",
+        "run: 2026-11-06 21:03-21:12 JST",
         "os_build: sw_vers and hw.model read 2026-11-07 at this entry (macOS 27.0, 26A428; Mac16,9); its own records name the host 'Mac M4 Max 128 GB, macOS 27.0'",
         "En 4.723 % (75/1588); ja 5.318 % (143/2689); eu 12.061 % (285/2363) | source: en 4.597 %; ja 5.132 %; eu 12.103 % | lines: en 5.097; ja 6.132; eu 13.103 | clips 220, empty 0, looping 0, not ending at the stop token 0, character-equal to the source model 209; pass True"
       ],
@@ -261,7 +259,7 @@
       "prefill_tokens_per_s": null,
       "provenance": "measured",
       "runs": true,
-      "signature": "ASR gate: the 220 clips (20 LibriSpeech dev-clean, 50 FLEURS en_us, 50 FLEURS ja_jp and 25 FLEURS clips each of French, German, Spanish and Portuguese), the instruction `transcribe the speech with proper punctuation and capitalization.`, greedy, at most 256 new tokens, one conversation per clip; scored against the source model in transformers 5.22.1 on the CPU (English with Whisper's English normalizer, the other European languages with its basic normalizer, Japanese by characters); line = the source model + 0.5 pt (English WER) / + 1.0 pt (Japanese CER) / + 1.0 pt (French + German + Spanish + Portuguese WER), no empty, looping or unstopped reply; audio encoder on the CPU",
+      "signature": "ASR check: the 220 clips (20 LibriSpeech dev-clean, 50 FLEURS en_us, 50 FLEURS ja_jp and 25 FLEURS clips each of French, German, Spanish and Portuguese), the instruction `transcribe the speech with proper punctuation and capitalization.`, greedy, at most 256 new tokens, one conversation per clip; scored against the source model in transformers 5.22.1 on the CPU (English with Whisper's English normalizer, the other European languages with its basic normalizer, Japanese by characters); line = the source model + 0.5 pt (English WER) / + 1.0 pt (Japanese CER) / + 1.0 pt (French + German + Spanish + Portuguese WER), no empty, looping or unstopped reply; audio encoder on the CPU",
       "total_ops": null,
       "ttft_ms": null
     },
@@ -314,7 +312,7 @@
       "prefill_tokens_per_s": null,
       "provenance": "measured",
       "runs": false,
-      "signature": "ASR with the audio encoder on the GPU too (audio_backend=GPU; the language model on the GPU): conversation creation for the gate's first clip",
+      "signature": "ASR with the audio encoder on the GPU too (audio_backend=GPU; the language model on the GPU): conversation creation for the check's first clip",
       "total_ops": 2476,
       "ttft_ms": null
     },
@@ -337,8 +335,6 @@
       "evidence": [
         "artifact: litert-community/granite-speech-5.0-2b `granite-speech-5.0-2b.litertlm` at main 53f901f0: LFS sha256 c90a3dae17d3399acbce3f9642a308d65bd0214134ce958562dbb2ef90337265, 2846558336 B (Hub API read 2026-11-07 16:18:12 JST); the file was added in Hub commit 64ad8a15 (2026-11-06T16:28:05Z)",
         "runtime: the PyPI litert-lm 0.19.1 wheel on the Mac (Python 3.13.13; GPU = WebGPU on Metal); `litert-lm benchmark <file> -p 1024 -d 256 --max-num-tokens 2048 --runs 3 --backend gpu --cache no`, one process: a warm-up and 3 runs; the CLI prints the mean of the 3 runs",
-        "Benchmarking model: granite-speech-5.0-2b_enc-fp16_lm-int8_act32.litertlm",
-        "Names that local file with sha256 c90a3dae17d3399acbce3f9642a308d65bd0214134ce958562dbb2ef90337265 = the Hub LFS oid",
         "window: for this run ('bench int8_gpu_act32')",
         "os_build: sw_vers and hw.model read 2026-11-07 at this entry (macOS 27.0, 26A428; Mac16,9); its own records name the host 'Mac M4 Max 128 GB, macOS 27.0'",
         "Prefill speed:        2351.68 tokens/s | Decode speed:         84.18 tokens/s | Init time:            2.0685 s | Time to first token:  0.4473 s",

@@ -20,7 +20,7 @@ task: text-generation
 | | |
 |---|---|
 | **Tool** | litert-torch (released 0.9.2 with upstream lfm2 hybrid support incl. the ShortConv prefill-pad fix), packaged for litert-lm >= 0.14 with the executor-metadata section binding the 22 conv states + 16 KV caches (HF card Conversion notes) 0.9.2 (HF card Conversion notes) |
-| **Command** | `TODO (the HF card states the recipe and post-steps, not the invocation)` |
+| **Command** | `not recorded` |
 | **Quantization** | int4 blockwise-32 + OCTAV on linears, int8 embedding, convs float; the checkpoint is sparse — OCTAV int4-b32 produced 746k all-zero weight blocks whose zero scales XNNPACK rejects at load, patched to the tensor's smallest nonzero scale (dequantization unchanged) (HF card file table + Conversion notes) |
 
 ## Artifacts
