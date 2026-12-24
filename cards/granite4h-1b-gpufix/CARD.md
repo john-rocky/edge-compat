@@ -39,8 +39,8 @@ Model-level on-device results — measured behavior of this exact artifact on th
 
 | Device | Accelerator | Status | Full delegation | Output match | Prompt (tokens) | Latency p50 (ms) | Prefill tok/s | Decode tok/s | TTFT (ms) | Peak mem (MB) | Environment | Date | Provenance |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| pixel-8a | cpu | pass | - | - | 40 | - | 5.14 | 4.34 | 8010.0 | - | pixel-8a · Google Tensor G3 · litert-lm 0.16.0 | 2026-08-13 | measured |
-| pixel-8a | gpu | pass | yes | - | 40 | - | 23.9 | 8.81 | 1790.0 | - | pixel-8a · Google Tensor G3 · litert-lm 0.16.0 | 2026-08-13 | measured |
+| pixel-8a | cpu | pass | - | - | 40 | - | - | - | - | - | pixel-8a · Google Tensor G3 · litert-lm 0.16.0 | 2026-08-13 | measured |
+| pixel-8a | gpu | pass | yes | - | 40 | - | - | - | - | - | pixel-8a · Google Tensor G3 · litert-lm 0.16.0 | 2026-08-13 | measured |
 
 ## Pitfalls
 

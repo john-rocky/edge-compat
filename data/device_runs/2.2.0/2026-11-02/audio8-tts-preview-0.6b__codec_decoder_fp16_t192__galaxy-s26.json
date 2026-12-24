@@ -30,7 +30,7 @@
         "output_match recomputed from the raw outputs against the same graph's Mac CPU outputs under |out - ref| <= max(1e-5, 1e-3 * |ref|): 1137217 of 1179648 elements outside, max |d| 0.029817815870046616; false is the float16 arithmetic of the GPU against the CPU's float32 under this element rule, while the output follows the codes (check (c))",
         "Run 2026-11-02 19:39:24 – 2026-11-02 19:39:47, ready check `clean; rested 121s since 19:37:22; front com.android.settings (a system app: left alone)`",
         "`1426.1 ms (8; 1406.1–1444.8; compile 1551.4 ms)`",
-        "thread count corrected 2026-11-08: this runner build passed --cpu-threads under the CPU option name \"cpu_options\"; LiteRT 2.2.0 and 2.3.2 read the name \"xnnpack\" and drop an option under another name without an error, so the CPU work of this run ran on one thread. Read on 2026-11-08: the same runner binaries with the same library (libLiteRt.so 97355a36…) ran one thread on the same two phones (/proc/<pid>/task, CPU time over wall time 0.99), and the fixed runner on four threads gave the same outputs."
+        "thread count corrected 2026-11-08: this runner build passed --cpu-threads under the CPU option name \"cpu_options\"; LiteRT 2.2.0 and 2.3.2 read the name \"xnnpack\" and drop an option under another name without an error, so the CPU work of this run ran on one thread. Read on 2026-11-08: the same runner binaries with the same library (libLiteRt.so 97355a36…) ran on both phones. `/proc/<pid>/task` showed one thread on both phones. The Galaxy S26 CPU-to-wall-time ratio was 0.99. The fixed runner on four threads gave the same outputs."
       ],
       "failure_class": null,
       "full_delegation": false,

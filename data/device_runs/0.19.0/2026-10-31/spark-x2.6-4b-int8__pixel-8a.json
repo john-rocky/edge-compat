@@ -26,7 +26,7 @@
         "artifact: litert-community/Spark-X2.6-4B `Spark-X2.6-4B_int8.litertlm` at main 6510fc46 (published 2026-10-31): LFS sha256 3fae1eca71a67a03e597240e802c3ea17574a9f22499e38cfa9a7d76cebb7565, 4238081840 B (anonymous Hub API tree read 2026-10-31 23:55 JST); the same digest as",
         "runtime: PyPI litert-lm-api 0.19.0 Android wheel (liblitert-lm.so sha256 28fa8433febc49a99f4bd3ef8cb82c2912457cfe274d97944debeabdeb97fc78 (pushed and checked on the phone in the run's setup)), `Benchmark(model, cpu, prefill_tokens=1024, decode_tokens=256, max_num_tokens=2048)`",
         "the engine was created (XNNPACK: prefill_1024 2150 / 2236 on TfLiteXNNPackDelegate (73 partition(s)); prefill_256 2150 / 2236 on TfLiteXNNPackDelegate (73 partition(s)); prefill_64 2150 / 2236 on TfLiteXNNPackDelegate (73 partition(s)); prefill_16 2150 / 2236 on TfLiteXNNPackDelegate (73 partition(s)); prefill_4 2150 / 2236 on TfLiteXNNPackDelegate (73 partition(s)); prefill_1 1937 / 2022 on TfLiteXNNPackDelegate (73 partition(s)); decode 1982 / 2067 on TfLiteXNNPackDelegate (74 partition(s))) and the first benchmark run passed the runtime's fixed 10-minute wait of a blocking generate call (no setting in 0.19.0)",
-        "l4i8-cpu-t1: status TIMEOUT (the run's 1,200 s limit after the runtime's error), VmHWM 4437020 kB, MemAvailable floor 1934564 kB"
+        "l4i8-cpu-t1: status TIMEOUT (the run's 1,200 s limit after the runtime's error)"
       ],
       "failure_class": "timeout",
       "full_delegation": null,
@@ -37,7 +37,7 @@
       "metrics": {
         "decode_tokens": 256.0,
         "prefill_tokens": 1024.0,
-        "vmhwm_max_kb": 4437020.0
+        "vmhwm_max_kb": null
       },
       "output_match": null,
       "peak_mem_mb": null,

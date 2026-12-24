@@ -8,7 +8,7 @@
       "accelerator": "gpu",
       "context_length": null,
       "date": "2026-08-17",
-      "decode_tokens_per_s": 7.07,
+      "decode_tokens_per_s": null,
       "delegated_ops": 1784,
       "env": {
         "device": "Pixel 8a",
@@ -24,8 +24,7 @@
         "VERBOSE: Replacing 1784 out of 1784 node(s) with delegate (LITERT_CL) node, yielding 1 partitions for subgraph 0 (prefill_1024).",
         "VERBOSE: Replacing 1784 out of 1784 node(s) with delegate (LITERT_CL) node, yielding 1 partitions for subgraph 1 (prefill_512).",
         "VERBOSE: Replacing 1784 out of 1784 node(s) with delegate (LITERT_CL) node, yielding 1 partitions for subgraph 2 (prefill_256).",
-        "VERBOSE: Replacing 1784 out of 1784 node(s) with delegate (LITERT_CL) node, yielding 1 partitions for subgraph 3 (prefill_128).",
-        "results block: prefill=20.03 decode=7.07 tokens/s"
+        "VERBOSE: Replacing 1784 out of 1784 node(s) with delegate (LITERT_CL) node, yielding 1 partitions for subgraph 3 (prefill_128)."
       ],
       "failure_class": null,
       "full_delegation": true,
@@ -35,16 +34,16 @@
       "max_rel_diff": null,
       "metrics": {
         "decode_tokens": 79.0,
-        "init_s": 32.54096,
+        "init_s": null,
         "prefill_tokens": 17.0
       },
       "output_match": null,
       "peak_mem_mb": null,
-      "prefill_tokens_per_s": 20.03,
+      "prefill_tokens_per_s": null,
       "provenance": "measured",
       "runs": true,
       "total_ops": 1784,
-      "ttft_ms": 990.0
+      "ttft_ms": null
     }
   ],
   "schema_version": "1.0"

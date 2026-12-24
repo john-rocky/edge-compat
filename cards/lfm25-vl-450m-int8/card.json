@@ -115,7 +115,7 @@
           "accelerator": "cpu",
           "context_length": null,
           "date": "2026-08-13",
-          "decode_tokens_per_s": 15.75,
+          "decode_tokens_per_s": null,
           "delegated_ops": null,
           "env": {
             "device": "pixel-8a",
@@ -127,9 +127,7 @@
             "vendor_sdk": null
           },
           "error": null,
-          "evidence": [
-            "results block: prefill=177.25 decode=15.75 tokens/s"
-          ],
+          "evidence": [],
           "failure_class": null,
           "full_delegation": null,
           "latency_p50_ms": null,
@@ -138,16 +136,16 @@
           "max_rel_diff": null,
           "metrics": {
             "decode_tokens": 3800.0,
-            "init_s": 2.7301,
+            "init_s": null,
             "prefill_tokens": 296.0
           },
           "output_match": null,
           "peak_mem_mb": null,
-          "prefill_tokens_per_s": 177.25,
+          "prefill_tokens_per_s": null,
           "provenance": "measured",
           "runs": true,
           "total_ops": null,
-          "ttft_ms": 1730.0
+          "ttft_ms": null
         },
         "source": "data/device_runs/0.16.0/2026-08-13/lfm25-vl-450m-int8__pixel-8a.json"
       },
@@ -157,7 +155,7 @@
           "accelerator": "gpu",
           "context_length": null,
           "date": "2026-08-13",
-          "decode_tokens_per_s": 31.08,
+          "decode_tokens_per_s": null,
           "delegated_ops": 543,
           "env": {
             "device": "pixel-8a",
@@ -173,8 +171,7 @@
             "VERBOSE: Replacing 543 out of 543 node(s) with delegate (LITERT_CL) node, yielding 1 partitions for subgraph 0 (prefill_1024).",
             "VERBOSE: Replacing 543 out of 543 node(s) with delegate (LITERT_CL) node, yielding 1 partitions for subgraph 1 (prefill_512).",
             "VERBOSE: Replacing 543 out of 543 node(s) with delegate (LITERT_CL) node, yielding 1 partitions for subgraph 2 (prefill_256).",
-            "VERBOSE: Replacing 543 out of 543 node(s) with delegate (LITERT_CL) node, yielding 1 partitions for subgraph 3 (prefill_128).",
-            "results block: prefill=577.98 decode=31.08 tokens/s"
+            "VERBOSE: Replacing 543 out of 543 node(s) with delegate (LITERT_CL) node, yielding 1 partitions for subgraph 3 (prefill_128)."
           ],
           "failure_class": null,
           "full_delegation": true,
@@ -184,16 +181,16 @@
           "max_rel_diff": null,
           "metrics": {
             "decode_tokens": 941.0,
-            "init_s": 39.44901,
+            "init_s": null,
             "prefill_tokens": 296.0
           },
           "output_match": null,
           "peak_mem_mb": null,
-          "prefill_tokens_per_s": 577.98,
+          "prefill_tokens_per_s": null,
           "provenance": "measured",
           "runs": true,
           "total_ops": 543,
-          "ttft_ms": 540.0
+          "ttft_ms": null
         },
         "source": "data/device_runs/0.16.0/2026-08-13/lfm25-vl-450m-int8__pixel-8a.json"
       }
@@ -207,7 +204,7 @@
     "task": "image-text-to-text"
   },
   "pitfalls": [
-    "int4 is the better variant of this model on our checks — this int8 scores 6/8 text and 3/5 image vs the int4's 8/8 and 4/5; on Pixel 8a CPU int8 prefills faster than int4 but decodes ~40% slower — pick by whether prompts or outputs dominate (HF card; gate table, measured).",
+    "int4 is the better variant of this model on our checks — this int8 scores 6/8 text and 3/5 image vs the int4's 8/8 and 4/5; on Pixel 8a CPU int8 prefills faster than int4 but decodes slower — pick by whether prompts or outputs dominate (HF card; gate table, measured).",
     "Fine-grained shape questions can miss on-device at this scale across all quant levels including an unquantized test, while the torch reference answers them; conversion exonerated by experiment (vision tflite cosine 1.0000, token-identical streams). Treat as a fast small VLM for coarse visual tasks and large-text OCR; the 3B answers all fixtures (HF card wording).",
     "Same VLM-bundle mechanics as the siblings: transformers==5.14.1 pin; llm_model_type { lfm2 {} } with bare <image> template; externalized-embedder int8 pass; pack/unpack post-processing (single-tflite tools drop vision sections) (REPRODUCE.md).",
     "iPhone GPU blocked (LiteRT-LM#3129) — iOS runs CPU; Android OpenCL delegates the text graph fully (543/543, zero rejections).",

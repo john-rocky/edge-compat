@@ -289,7 +289,7 @@
       "provenance": "measured",
       "rewrite_hints": [
         {
-          "expected_effect": "measured: SSD core 0/13 -> 4/4 delegated; whole Mamba2 layer 27/105 -> 98/98 in one partition, 118.4 ms -> 0.82 ms on Pixel 8a",
+          "expected_effect": "measured: SSD core 0/13 -> 4/4 delegated; whole Mamba2 layer 27/105 -> 98/98 in one partition on Pixel 8a",
           "rewrite": "fold the chunk and head axes into the batch axis and express each contraction as a batched matmul on rank<=3 operands (numerically identical: 1e-14 in fp64 for the five contractions, 1.4e-6 in fp32 for a whole layer)",
           "symptom": "rank-5/6 MUL in the SSD scan; whole model falls to 109/3673 delegated ops and engine creation aborts"
         }

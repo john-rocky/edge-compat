@@ -23,7 +23,7 @@
           "accelerator": "cpu",
           "context_length": null,
           "date": "2026-08-13",
-          "decode_tokens_per_s": 4.34,
+          "decode_tokens_per_s": null,
           "delegated_ops": null,
           "env": {
             "device": "pixel-8a",
@@ -35,9 +35,7 @@
             "vendor_sdk": null
           },
           "error": null,
-          "evidence": [
-            "results block: prefill=5.14 decode=4.34 tokens/s"
-          ],
+          "evidence": [],
           "failure_class": null,
           "full_delegation": null,
           "latency_p50_ms": null,
@@ -46,16 +44,16 @@
           "max_rel_diff": null,
           "metrics": {
             "decode_tokens": 48.0,
-            "init_s": 19.01252,
+            "init_s": null,
             "prefill_tokens": 40.0
           },
           "output_match": null,
           "peak_mem_mb": null,
-          "prefill_tokens_per_s": 5.14,
+          "prefill_tokens_per_s": null,
           "provenance": "measured",
           "runs": true,
           "total_ops": null,
-          "ttft_ms": 8010.0
+          "ttft_ms": null
         },
         "source": "data/device_runs/0.16.0/2026-08-13/granite4h-1b-gpufix__pixel-8a.json"
       },
@@ -65,7 +63,7 @@
           "accelerator": "gpu",
           "context_length": null,
           "date": "2026-08-13",
-          "decode_tokens_per_s": 8.81,
+          "decode_tokens_per_s": null,
           "delegated_ops": 4488,
           "env": {
             "device": "pixel-8a",
@@ -81,8 +79,7 @@
             "VERBOSE: Replacing 4346 out of 4346 node(s) with delegate (LITERT_CL) node, yielding 1 partitions for subgraph 0 (prefill_1024).",
             "VERBOSE: Replacing 4346 out of 4346 node(s) with delegate (LITERT_CL) node, yielding 1 partitions for subgraph 1 (prefill_512).",
             "VERBOSE: Replacing 4310 out of 4310 node(s) with delegate (LITERT_CL) node, yielding 1 partitions for subgraph 2 (prefill_256).",
-            "VERBOSE: Replacing 4488 out of 4488 node(s) with delegate (LITERT_CL) node, yielding 1 partitions for subgraph 3 (prefill_128).",
-            "results block: prefill=23.9 decode=8.81 tokens/s"
+            "VERBOSE: Replacing 4488 out of 4488 node(s) with delegate (LITERT_CL) node, yielding 1 partitions for subgraph 3 (prefill_128)."
           ],
           "failure_class": null,
           "full_delegation": true,
@@ -92,16 +89,16 @@
           "max_rel_diff": null,
           "metrics": {
             "decode_tokens": 52.0,
-            "init_s": 83.68662,
+            "init_s": null,
             "prefill_tokens": 40.0
           },
           "output_match": null,
           "peak_mem_mb": null,
-          "prefill_tokens_per_s": 23.9,
+          "prefill_tokens_per_s": null,
           "provenance": "measured",
           "runs": true,
           "total_ops": 4488,
-          "ttft_ms": 1790.0
+          "ttft_ms": null
         },
         "source": "data/device_runs/0.16.0/2026-08-13/granite4h-1b-gpufix__pixel-8a.json"
       }

@@ -6959,7 +6959,7 @@
       "family": "lfm2",
       "id": "lfm2-700m-int4",
       "license": "other (lfm1.0)",
-      "pitfall_count": 12,
+      "pitfall_count": 11,
       "task": "text-generation"
     },
     {

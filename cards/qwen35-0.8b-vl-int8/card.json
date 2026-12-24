@@ -386,7 +386,7 @@
           "accelerator": "cpu",
           "context_length": null,
           "date": "2026-09-05",
-          "decode_tokens_per_s": 15.77,
+          "decode_tokens_per_s": null,
           "delegated_ops": 24542,
           "env": {
             "device": "Pixel 8a",
@@ -402,8 +402,7 @@
             "VERBOSE: Replacing 24542 out of 25703 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 2245 partitions for subgraph 0 (prefill_1024).",
             "VERBOSE: Replacing 17648 out of 18791 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 2209 partitions for subgraph 1 (prefill_256).",
             "VERBOSE: Replacing 15632 out of 16775 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 2209 partitions for subgraph 2 (prefill_64).",
-            "VERBOSE: Replacing 15722 out of 16865 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 2209 partitions for subgraph 3 (prefill_16).",
-            "results block: prefill=148.09 decode=15.77 tokens/s"
+            "VERBOSE: Replacing 15722 out of 16865 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 2209 partitions for subgraph 3 (prefill_16)."
           ],
           "failure_class": null,
           "full_delegation": false,
@@ -413,16 +412,16 @@
           "max_rel_diff": null,
           "metrics": {
             "decode_tokens": 3889.0,
-            "init_s": 16.99629,
+            "init_s": null,
             "prefill_tokens": 207.0
           },
           "output_match": null,
           "peak_mem_mb": null,
-          "prefill_tokens_per_s": 148.09,
+          "prefill_tokens_per_s": null,
           "provenance": "measured",
           "runs": true,
           "total_ops": 25703,
-          "ttft_ms": 1460.0
+          "ttft_ms": null
         },
         "source": "data/device_runs/0.16.0/2026-09-05/qwen35-0.8b-vl-int8__pixel-8a.json"
       },
@@ -432,7 +431,7 @@
           "accelerator": "cpu",
           "context_length": null,
           "date": "2026-10-12",
-          "decode_tokens_per_s": 19.86,
+          "decode_tokens_per_s": null,
           "delegated_ops": 24542,
           "env": {
             "device": "Pixel 8a",
@@ -448,21 +447,6 @@
             "VERBOSE: Replacing 24542 out of 25703 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 2245 partitions for subgraph 0 (prefill_1024).",
             "VERBOSE: Replacing 17648 out of 18791 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 2209 partitions for subgraph 1 (prefill_256).",
             "VERBOSE: Replacing 15632 out of 16775 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 2209 partitions for subgraph 2 (prefill_64).",
-            "- Init Total: 13142.27 ms",
-            "Time to first token: 1.34 s",
-            "Prefill Speed: 197.75 tokens/sec.",
-            "Decode Speed: 20.41 tokens/sec.",
-            "Peak system ram usage: 1545.25MB.",
-            "- Init Total: 13142.27 ms",
-            "Time to first token: 1.22 s",
-            "Prefill Speed: 218.63 tokens/sec.",
-            "Decode Speed: 20.12 tokens/sec.",
-            "Peak system ram usage: 1567.76MB.",
-            "- Init Total: 13142.27 ms",
-            "Time to first token: 1.29 s",
-            "Prefill Speed: 205.89 tokens/sec.",
-            "Decode Speed: 19.60 tokens/sec.",
-            "Peak system ram usage: 1567.76MB.",
             "prompt 'What is 17 times 23?' -> So, 17 times 23 is 391. (EXIT=0)"
           ],
           "failure_class": null,
@@ -472,33 +456,33 @@
           "max_abs_diff": null,
           "max_rel_diff": null,
           "metrics": {
-            "bench_init_s": 13.142,
-            "cpu_capped_samples": 6.0,
-            "decode_tok_s_it1": 20.41,
-            "decode_tok_s_max": 20.41,
-            "decode_tok_s_min": 19.6,
+            "bench_init_s": null,
+            "cpu_capped_samples": null,
+            "decode_tok_s_it1": null,
+            "decode_tok_s_max": null,
+            "decode_tok_s_min": null,
             "decode_tokens": 64.0,
-            "init_s": 14.918,
+            "init_s": null,
             "iterations": 3.0,
             "max_num_tokens": 1280.0,
-            "memavail_min_kib": 3625972.0,
-            "prefill_tok_s_it1": 197.75,
-            "prefill_tok_s_max": 218.63,
-            "prefill_tok_s_min": 197.75,
+            "memavail_min_kib": null,
+            "prefill_tok_s_it1": null,
+            "prefill_tok_s_max": null,
+            "prefill_tok_s_min": null,
             "prefill_tokens": 256.0,
             "sampler_samples": 10.0,
-            "ttft_s_it1": 1.34,
-            "ttft_s_max": 1.34,
-            "ttft_s_min": 1.22,
-            "vmhwm_kib": 1605384.0
+            "ttft_s_it1": null,
+            "ttft_s_max": null,
+            "ttft_s_min": null,
+            "vmhwm_kib": null
           },
           "output_match": null,
-          "peak_mem_mb": 1567.76,
-          "prefill_tokens_per_s": 212.26,
+          "peak_mem_mb": null,
+          "prefill_tokens_per_s": null,
           "provenance": "measured",
           "runs": true,
           "total_ops": 25703,
-          "ttft_ms": 1255
+          "ttft_ms": null
         },
         "source": "data/device_runs/prebuilt-adac974b/2026-10-12/qwen35-0.8b-vl-int8__pixel-8a.json"
       },
@@ -519,15 +503,15 @@
             "soc": "Tensor G3",
             "vendor_sdk": null
           },
-          "error": "GUARD_KILL avail=300460 pid=15712",
+          "error": "GUARD_KILL pid=15712",
           "evidence": [
             "VERBOSE: Replacing 25703 out of 25703 node(s) with delegate (LITERT_CL) node, yielding 1 partitions for subgraph 0 (prefill_1024).",
             "VERBOSE: Replacing 18791 out of 18791 node(s) with delegate (LITERT_CL) node, yielding 1 partitions for subgraph 1 (prefill_256).",
             "VERBOSE: Replacing 16775 out of 16775 node(s) with delegate (LITERT_CL) node, yielding 1 partitions for subgraph 2 (prefill_64).",
             "VERBOSE: Replacing 16865 out of 16865 node(s) with delegate (LITERT_CL) node, yielding 1 partitions for subgraph 3 (prefill_16).",
             "EXIT=143",
-            "GUARD_KILL avail=300460 pid=15712",
-            "10-12 09:54:35.374   492   492 I lowmemorykiller: Kill 'com.android.vending:quick_launch' (13873), uid 10134, oom_score_adj 915 to free 111560kB rss, 54084kB swap, 0kB dmabuf_pss, 0kB dmabuf_rss; reason: low watermark is breached"
+            "GUARD_KILL pid=15712",
+            "10-12 09:54:35.374 492 492 I lowmemorykiller: Kill 'com.android.vending:quick_launch' (13873), uid 10134, oom_score_adj 915; reason: low watermark is breached"
           ],
           "failure_class": "memory_cap_exceeded",
           "full_delegation": null,
@@ -536,9 +520,9 @@
           "max_abs_diff": null,
           "max_rel_diff": null,
           "metrics": {
-            "memavail_min_kib": 300460.0,
+            "memavail_min_kib": null,
             "signatures_compiled": 4.0,
-            "vmhwm_kib": 3677580.0
+            "vmhwm_kib": null
           },
           "output_match": null,
           "peak_mem_mb": null,

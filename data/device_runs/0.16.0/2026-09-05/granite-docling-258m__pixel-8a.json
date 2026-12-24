@@ -9,7 +9,7 @@
       "accelerator": "cpu",
       "context_length": null,
       "date": "2026-09-05",
-      "decode_tokens_per_s": 23.25,
+      "decode_tokens_per_s": null,
       "delegated_ops": 1826,
       "env": {
         "device": "Pixel 8a",
@@ -25,8 +25,7 @@
         "VERBOSE: Replacing 1413 out of 1538 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 177 partitions for subgraph 0 (prefill_128).",
         "VERBOSE: Replacing 1413 out of 1538 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 177 partitions for subgraph 1 (prefill_512).",
         "VERBOSE: Replacing 1413 out of 1538 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 177 partitions for subgraph 2 (prefill_1024).",
-        "VERBOSE: Replacing 1297 out of 1423 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 182 partitions for subgraph 3 (decode).",
-        "results block: prefill=88.72 decode=23.25 tokens/s"
+        "VERBOSE: Replacing 1297 out of 1423 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 182 partitions for subgraph 3 (decode)."
       ],
       "failure_class": null,
       "full_delegation": false,
@@ -36,16 +35,16 @@
       "max_rel_diff": null,
       "metrics": {
         "decode_tokens": 3892.0,
-        "init_s": 3.95347,
+        "init_s": null,
         "prefill_tokens": 204.0
       },
       "output_match": null,
       "peak_mem_mb": null,
-      "prefill_tokens_per_s": 88.72,
+      "prefill_tokens_per_s": null,
       "provenance": "measured",
       "runs": true,
       "total_ops": 1892,
-      "ttft_ms": 2340.0
+      "ttft_ms": null
     },
     {
       "accelerator": "gpu",
@@ -65,9 +64,8 @@
       "error": "exit 2 during the gpu generation check; log tail: local_attention_mask_policy: Not set | sliding_window_size: Not set | advanced_settings: Not set",
       "evidence": [
         "VERBOSE: Replacing 1538 out of 1538 node(s) with delegate (LITERT_CL) node, yielding 1 partitions for subgraph 0 (prefill_128).",
-        "Generation check verdict FAIL (journal rows_p8a.jsonl, fail_class=run_error, exit=2, generated=True, timeout=False); the same journal's --benchmark numbers for this run are withheld because the gate output is not a real answer",
-        "protocol: each bench run cold (caches deleted between runs), device cooled <42 C before every run; runtime litert_lm_advanced_main v0.16.0",
-        "check process peak 677 MB (journal gate_peak_mb)"
+        "Generation check verdict FAIL (fail_class=run_error, exit=2, generated=True, timeout=False). The gate output was invalid.",
+        "protocol: each bench run cold (caches deleted between runs), device cooled <42 C before every run; runtime litert_lm_advanced_main v0.16.0"
       ],
       "failure_class": "run_error",
       "full_delegation": true,

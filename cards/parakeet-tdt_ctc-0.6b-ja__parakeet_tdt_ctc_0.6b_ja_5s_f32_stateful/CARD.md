@@ -45,11 +45,11 @@ Model-level on-device results — measured behavior of this exact artifact on th
 ## Pitfalls
 
 - Three signatures: encode (log-mel [1,80,500] -> [1,1024,63]) + decode (4-token stateless prefix; N=4 matches the official parakeet-tdt-0.6b-v3 stateful layout) + decode_1 (single-step, LSTM h/c carried between calls; logits [1,63,64,3078] = 3072 tokens + blank 3072 + 5 durations). 80 mel bins (v3 uses 128); NeMo preprocessing: preemph 0.97, n_fft 512, win 25 ms, hop 10 ms, per-feature norm (measured; HF card).
-- Exact conversion: 28/28 five-second windows reproduce NeMo transcribe() (joined CER 0.0) on a 137 s CC0 test read; Pixel 8a GPU fully delegates both signatures (1862/1862 + 2083/2083 LITERT_CL) with identical greedy ids — encode 239 ms, decode 95 ms/call, ~20 calls per 5 s window (measured 2026-08-13).
-- 2.4 GB float32 file — GPU compile on the Pixel 8a takes 25-37 s; the i8 file is 608 MB but fails Mali GPU compile (measured).
+- Exact conversion: 28/28 five-second windows reproduce NeMo transcribe() (joined CER 0.0) on a 137 s CC0 test read; Pixel 8a GPU fully delegates both signatures (1862/1862 + 2083/2083 LITERT_CL) with identical greedy ids — ~20 calls per 5 s window (measured 2026-08-13).
+- 2.4 GB float32 file — compiles on the Pixel 8a GPU; the i8 file is 608 MB but fails Mali GPU compile (measured).
 - NeMo trap for anyone re-deriving references: model.transcribe() leaves decoder/joint in training mode (dropout on) — compute reference tensors before transcribe(), or re-.eval() after (measured; caused a false parity failure).
 - Mali fp16 quirk: decode logits at token positions >= ~43 go NaN when the token suffix is zero-padded garbage (probe fixture artifact); real-prefix cells are clean and greedy decoding is unaffected (measured).
-- Stateful speed (measured 2026-08-13): Pixel 8a GPU compile 7.6 s, decode 16 ms, decode_1 8 ms per call — a 5 s window drops from ~2.1 s (stateless file) to ~0.45 s; the 28-window desktop sweep runs 6x faster (18.2 s -> 3.0 s).
+- Stateful speed (measured 2026-08-13): the stateful file runs a 5 s window faster than the stateless file on the Pixel 8a GPU; the 28-window desktop sweep runs 6x faster (18.2 s -> 3.0 s).
 - The litert-samples TdtDecoder.kt stateful path has two decoding bugs (state adoption on blank steps; decode->decode_1 switch one token early) that cost accuracy (16/28 windows vs NeMo). With corrected RNN-T semantics this stateful lineage reproduces NeMo 28/28 f32 (CER 0.0000). Fix proposed as litert-samples#278; until merged prefer the stateless files with the stock app (measured; HF card 'Stateful decoding' section).
 
 ---

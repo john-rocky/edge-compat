@@ -48,7 +48,7 @@ Model-level on-device results — measured behavior of this exact artifact on th
 | mac-studio-m4-max | cpu | fallback | no | - | 256 | - | 206.99 | 31.9 | 1268.1 | - | Mac Studio (M4 Max) · Apple M4 Max · litert-lm 0.17.1 | 2026-10-05 | measured |
 | mac-studio-m4-max | gpu | pass | yes | - | 16 | - | 683.84 | 137.15 | 30.7 | - | Mac Studio (M4 Max) · Apple M4 Max · litert-lm 0.17.1 | 2026-10-05 | measured |
 | mac-studio-m4-max | gpu | pass | yes | - | 256 | - | 2331.69 | 150.72 | 116.4 | - | Mac Studio (M4 Max) · Apple M4 Max · litert-lm 0.17.1 | 2026-10-05 | measured |
-| pixel-8a | cpu | fallback | no | - | 197 | - | 50.78 | 8.3 | 4000.0 | - | Pixel 8a · Tensor G3 · litert-lm 0.16.0 · Android 16 | 2026-09-05 | measured |
+| pixel-8a | cpu | fallback | no | - | 197 | - | - | - | - | - | Pixel 8a · Tensor G3 · litert-lm 0.16.0 · Android 16 | 2026-09-05 | measured |
 | raspberry-pi-5 | cpu | pass | - | - | 256 | - | 25.01 | 2.66 | 10613.9 | 2950.0 | Raspberry Pi 5 Model B Rev 1.1 · Broadcom BCM2712 · litert-lm 0.16.1 · Linux-6.18.34+rpt-rpi-2712-aarch64-with-glibc2.41 | 2026-09-02 | measured |
 
 ## Pitfalls

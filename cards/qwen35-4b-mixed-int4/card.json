@@ -339,7 +339,7 @@
           "accelerator": "cpu",
           "context_length": null,
           "date": "2026-10-12",
-          "decode_tokens_per_s": 5.59,
+          "decode_tokens_per_s": null,
           "delegated_ops": 32830,
           "env": {
             "device": "Pixel 8a",
@@ -355,21 +355,6 @@
             "VERBOSE: Replacing 32830 out of 34373 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 2993 partitions for subgraph 0 (prefill_1024).",
             "VERBOSE: Replacing 23638 out of 25157 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 2945 partitions for subgraph 1 (prefill_256).",
             "VERBOSE: Replacing 20950 out of 22469 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 2945 partitions for subgraph 2 (prefill_64).",
-            "- Init Total: 32483.72 ms",
-            "Time to first token: 7.91 s",
-            "Prefill Speed: 33.04 tokens/sec.",
-            "Decode Speed: 6.38 tokens/sec.",
-            "Peak system ram usage: 3962.55MB.",
-            "- Init Total: 32483.72 ms",
-            "Time to first token: 8.44 s",
-            "Prefill Speed: 30.96 tokens/sec.",
-            "Decode Speed: 6.01 tokens/sec.",
-            "Peak system ram usage: 3986.36MB.",
-            "- Init Total: 32483.72 ms",
-            "Time to first token: 9.67 s",
-            "Prefill Speed: 27.01 tokens/sec.",
-            "Decode Speed: 5.18 tokens/sec.",
-            "Peak system ram usage: 3986.43MB.",
             "prompt 'What is 17 times 23?' -> 17 times 23 is **391**. (EXIT=0)"
           ],
           "failure_class": null,
@@ -379,33 +364,33 @@
           "max_abs_diff": null,
           "max_rel_diff": null,
           "metrics": {
-            "bench_init_s": 32.484,
-            "cpu_capped_samples": 28.0,
-            "decode_tok_s_it1": 6.38,
-            "decode_tok_s_max": 6.38,
-            "decode_tok_s_min": 5.18,
+            "bench_init_s": null,
+            "cpu_capped_samples": null,
+            "decode_tok_s_it1": null,
+            "decode_tok_s_max": null,
+            "decode_tok_s_min": null,
             "decode_tokens": 64.0,
-            "init_s": 40.474,
+            "init_s": null,
             "iterations": 3.0,
             "max_num_tokens": 1280.0,
-            "memavail_min_kib": 3328444.0,
-            "prefill_tok_s_it1": 33.04,
-            "prefill_tok_s_max": 33.04,
-            "prefill_tok_s_min": 27.01,
+            "memavail_min_kib": null,
+            "prefill_tok_s_it1": null,
+            "prefill_tok_s_max": null,
+            "prefill_tok_s_min": null,
             "prefill_tokens": 256.0,
             "sampler_samples": 34.0,
-            "ttft_s_it1": 7.91,
-            "ttft_s_max": 9.67,
-            "ttft_s_min": 7.91,
-            "vmhwm_kib": 4082104.0
+            "ttft_s_it1": null,
+            "ttft_s_max": null,
+            "ttft_s_min": null,
+            "vmhwm_kib": null
           },
           "output_match": null,
-          "peak_mem_mb": 3986.43,
-          "prefill_tokens_per_s": 28.98,
+          "peak_mem_mb": null,
+          "prefill_tokens_per_s": null,
           "provenance": "measured",
           "runs": true,
           "total_ops": 34373,
-          "ttft_ms": 9055
+          "ttft_ms": null
         },
         "source": "data/device_runs/prebuilt-adac974b/2026-10-12/qwen35-4b-mixed-int4__pixel-8a.json"
       },
@@ -415,7 +400,7 @@
           "accelerator": "cpu",
           "context_length": null,
           "date": "2026-08-27",
-          "decode_tokens_per_s": 6.3,
+          "decode_tokens_per_s": null,
           "delegated_ops": 32830,
           "env": {
             "device": "pixel-8a",
@@ -431,8 +416,7 @@
             "VERBOSE: Replacing 32830 out of 34373 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 2993 partitions for subgraph 0 (prefill_1024).",
             "VERBOSE: Replacing 23638 out of 25157 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 2945 partitions for subgraph 1 (prefill_256).",
             "VERBOSE: Replacing 20950 out of 22469 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 2945 partitions for subgraph 2 (prefill_64).",
-            "VERBOSE: Replacing 21070 out of 22589 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 2945 partitions for subgraph 3 (prefill_16).",
-            "results block: prefill=22.13 decode=6.3 tokens/s"
+            "VERBOSE: Replacing 21070 out of 22589 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 2945 partitions for subgraph 3 (prefill_16)."
           ],
           "failure_class": null,
           "full_delegation": false,
@@ -442,16 +426,16 @@
           "max_rel_diff": null,
           "metrics": {
             "decode_tokens": 204.0,
-            "init_s": 48.23634,
+            "init_s": null,
             "prefill_tokens": 260.0
           },
           "output_match": null,
           "peak_mem_mb": null,
-          "prefill_tokens_per_s": 22.13,
+          "prefill_tokens_per_s": null,
           "provenance": "measured",
           "runs": true,
           "total_ops": 34373,
-          "ttft_ms": 11910.0
+          "ttft_ms": null
         },
         "source": "data/device_runs/0.16.0/2026-08-27/qwen35-4b-mixed-int4__pixel-8a.json"
       },
@@ -472,13 +456,13 @@
             "soc": "Tensor G3",
             "vendor_sdk": null
           },
-          "error": "GUARD_KILL avail=139628 pid=19747",
+          "error": "GUARD_KILL pid=19747",
           "evidence": [
             "VERBOSE: Replacing 34373 out of 34373 node(s) with delegate (LITERT_CL) node, yielding 1 partitions for subgraph 0 (prefill_1024).",
             "EXIT=143",
-            "GUARD_KILL avail=139628 pid=19747",
-            "10-12 10:03:40.407   492   492 I lowmemorykiller: Kill 'com.google.android.calendar' (11307), uid 10195, oom_score_adj 905 to free 59536kB rss, 54436kB swap, 0kB dmabuf_pss, 0kB dmabuf_rss; reason: low watermark is breached",
-            "10-12 10:03:40.455   492   492 I lowmemorykiller: Kill 'com.google.android.apps.safetyhub' (12600), uid 10172, oom_score_adj 905 to free 59504kB rss, 45096kB swap, 0kB dmabuf_pss, 0kB dmabuf_rss; reason: low watermark is breached"
+            "GUARD_KILL pid=19747",
+            "10-12 10:03:40.407 492 492 I lowmemorykiller: Kill 'com.google.android.calendar' (11307), uid 10195, oom_score_adj 905; reason: low watermark is breached",
+            "10-12 10:03:40.455 492 492 I lowmemorykiller: Kill 'com.google.android.apps.safetyhub' (12600), uid 10172, oom_score_adj 905; reason: low watermark is breached"
           ],
           "failure_class": "memory_cap_exceeded",
           "full_delegation": null,
@@ -487,9 +471,9 @@
           "max_abs_diff": null,
           "max_rel_diff": null,
           "metrics": {
-            "memavail_min_kib": 139628.0,
+            "memavail_min_kib": null,
             "signatures_compiled": 1.0,
-            "vmhwm_kib": 3067824.0
+            "vmhwm_kib": null
           },
           "output_match": null,
           "peak_mem_mb": null,
@@ -576,7 +560,7 @@
     "The 8-question and prompt-length checks cannot see the int4 cost at all; only GSM8K n=100 shows it.",
     "Checks on the shipped file: 8-question check 8/8 on CPU and GPU on litert-lm 0.15.0 AND 0.16.0; prompt-length check CPU 40/40 + GPU 20/20; iPhone 17 Pro composite 8-question test 8/8 on BOTH Metal and CPU (the int8 file's CPU path answers 6/8) — Metal 11.38 tok/s decode / 88.7 prefill / TTFT 1.89 s / peak 5736 MB, CPU 8.87 / 46.7 / 3.12 s / 1679 MB, cold, unplugged. Mac bench (0.16.0, cache no, p256/d256, quiet, 300 s GPU rest): GPU 669.33/68.45 TTFT 0.40 s vs CPU 100.08/20.07 TTFT 2.61 s.",
     "Mac CPU prefill is ~2.4x SLOWER than the int8 file (100 vs 243 tok/s; TTFT 2.61 vs 1.11 s) — int4 unpack cost in XNNPACK prefill; decode is equal or faster everywhere. iPhone CPU is the exception (prefill 46.7 vs int8's 24.0 — faster).",
-    "Pixel 8a (8 GB) CPU: FITS and generates coherently — VmHWM 4.43 GB, prefill 22.1 / decode 6.30 tok/s (260-token prompt / 204 decoded), TTFT 11.9 s, engine init 32-48 s, XNNPACK delegates 32830/34373 nodes (litert_lm_main android_arm64 v0.16.0, warm weight cache). GPU on 8 GB devices NOT attempted — engine creation is the known device-killer (seen with the 2B).",
+    "Pixel 8a (8 GB) CPU: Fits and generates coherently with a 260-token prompt and 204 decoded tokens. XNNPACK delegates 32830/34373 nodes (litert_lm_main android_arm64 v0.16.0, warm weight cache). GPU on 8 GB devices NOT attempted — engine creation is the known device-killer (seen with the 2B).",
     "First Android CPU run writes a 2.66 GB XNNPACK weight cache next to the model. The cache key embeds the model file mtime: two runs that see mtimes 1 s apart build TWO 2.66 GB caches — check `ls *.xnnpack_cache | wc -l` after first runs.",
     "Metadata-only updates of the published files (README dated notes; TFLite, tokenizer and executor metadata byte-identical each time): 2026-09-21, the chat template accepts the litert-lm 0.18 content-parts form (string form unchanged); 2026-10-09, the template is LiteRT-LM models/qwen3_5/chat_template.jinja at 87ab9334 with a format_content macro that reads content as a string or as parts (text and tool_response) and enable_thinking defaulting to false: with nothing set a single-turn prompt renders byte for byte as before, enable_thinking=true pre-fills <think>\\n and the reasoning comes back on the thought channel (<think>\\n / \\n</think>), supports_thinking is true; llm_model_type stays generic_model, so tool calls come back as text and supports_function_calling is false (README Chat template note)."
   ],

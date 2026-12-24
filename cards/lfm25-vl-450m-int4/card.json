@@ -115,7 +115,7 @@
           "accelerator": "cpu",
           "context_length": null,
           "date": "2026-08-13",
-          "decode_tokens_per_s": 22.62,
+          "decode_tokens_per_s": null,
           "delegated_ops": null,
           "env": {
             "device": "pixel-8a",
@@ -127,9 +127,7 @@
             "vendor_sdk": null
           },
           "error": null,
-          "evidence": [
-            "results block: prefill=92.12 decode=22.62 tokens/s"
-          ],
+          "evidence": [],
           "failure_class": null,
           "full_delegation": null,
           "latency_p50_ms": null,
@@ -138,16 +136,16 @@
           "max_rel_diff": null,
           "metrics": {
             "decode_tokens": 3800.0,
-            "init_s": 5.1952,
+            "init_s": null,
             "prefill_tokens": 296.0
           },
           "output_match": null,
           "peak_mem_mb": null,
-          "prefill_tokens_per_s": 92.12,
+          "prefill_tokens_per_s": null,
           "provenance": "measured",
           "runs": true,
           "total_ops": null,
-          "ttft_ms": 3260.0
+          "ttft_ms": null
         },
         "source": "data/device_runs/0.16.0/2026-08-13/lfm25-vl-450m-int4__pixel-8a.json"
       },
@@ -157,7 +155,7 @@
           "accelerator": "gpu",
           "context_length": null,
           "date": "2026-08-13",
-          "decode_tokens_per_s": 33.05,
+          "decode_tokens_per_s": null,
           "delegated_ops": 543,
           "env": {
             "device": "pixel-8a",
@@ -173,8 +171,7 @@
             "VERBOSE: Replacing 543 out of 543 node(s) with delegate (LITERT_CL) node, yielding 1 partitions for subgraph 0 (prefill_1024).",
             "VERBOSE: Replacing 543 out of 543 node(s) with delegate (LITERT_CL) node, yielding 1 partitions for subgraph 1 (prefill_512).",
             "VERBOSE: Replacing 543 out of 543 node(s) with delegate (LITERT_CL) node, yielding 1 partitions for subgraph 2 (prefill_256).",
-            "VERBOSE: Replacing 543 out of 543 node(s) with delegate (LITERT_CL) node, yielding 1 partitions for subgraph 3 (prefill_128).",
-            "results block: prefill=528.07 decode=33.05 tokens/s"
+            "VERBOSE: Replacing 543 out of 543 node(s) with delegate (LITERT_CL) node, yielding 1 partitions for subgraph 3 (prefill_128)."
           ],
           "failure_class": null,
           "full_delegation": true,
@@ -184,16 +181,16 @@
           "max_rel_diff": null,
           "metrics": {
             "decode_tokens": 3800.0,
-            "init_s": 8.20607,
+            "init_s": null,
             "prefill_tokens": 296.0
           },
           "output_match": null,
           "peak_mem_mb": null,
-          "prefill_tokens_per_s": 528.07,
+          "prefill_tokens_per_s": null,
           "provenance": "measured",
           "runs": true,
           "total_ops": 543,
-          "ttft_ms": 590.0
+          "ttft_ms": null
         },
         "source": "data/device_runs/0.16.0/2026-08-13/lfm25-vl-450m-int4__pixel-8a.json"
       }
@@ -207,7 +204,7 @@
     "task": "image-text-to-text"
   },
   "pitfalls": [
-    "int4 is the better variant of this model on our checks — 8/8 text and 4/5 image vs the int8's 6/8 and 3/5; on Pixel 8a CPU int4 prefills slower than int8 (blockwise repacking) but decodes ~40% faster — pick by whether prompts or outputs dominate (HF card, measured).",
+    "int4 is the better variant of this model on our checks — 8/8 text and 4/5 image vs the int8's 6/8 and 3/5; on Pixel 8a CPU int4 prefills slower than int8 (blockwise repacking) but decodes faster — pick by whether prompts or outputs dominate (HF card, measured).",
     "64k vocab (stop ids 7/2, same as the 1.2B text family) — the 3B's 128k pbtext does not transfer; verify generation_config before reusing metadata across sizes (REPRODUCE.md).",
     "Fine-grained shape questions can miss on-device at this scale across all quant levels including an unquantized test, while the torch reference answers them; conversion exonerated by experiment (vision tflite cosine 1.0000, token-identical streams, geometry probes correct). Treat as a fast small VLM for coarse visual tasks and large-text OCR; the 3B answers all fixtures (HF card wording).",
     "Same VLM-bundle mechanics as the siblings: transformers==5.14.1 pin; llm_model_type { lfm2 {} } with bare <image> template; externalized-embedder int8 pass; pack/unpack post-processing (single-tflite tools drop vision sections) (REPRODUCE.md).",

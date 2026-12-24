@@ -34,7 +34,7 @@ def _cell(value: Any) -> str:
 def _metrics_cell(metrics: dict[str, Any] | None) -> str:
     if not metrics:
         return "-"
-    parts = [f"{k}={json.dumps(v)}" for k, v in sorted(metrics.items())]
+    parts = [f"{k}={json.dumps(v) if v is not None else '-'}" for k, v in sorted(metrics.items())]
     return " · ".join(parts)
 
 

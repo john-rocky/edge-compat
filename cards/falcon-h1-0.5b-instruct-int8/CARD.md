@@ -41,7 +41,7 @@ Model-level on-device results — measured behavior of this exact artifact on th
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | galaxy-s26 | cpu | fallback | no | - | 212 | - | 316.81 | 40.48 | 690.0 | - | Galaxy S26 (SM-S942Q) · Qualcomm SM8850 · litert-lm 0.16.0 · Android 16 | 2026-09-05 | measured |
 | galaxy-s26 | gpu | pass | yes | - | 212 | - | 388.05 | 28.14 | 580.0 | - | Galaxy S26 (SM-S942Q) · Qualcomm SM8850 · litert-lm 0.16.0 · Android 16 | 2026-08-24 | measured |
-| pixel-8a | cpu | fallback | no | - | 212 | - | 98.73 | 25.86 | 2190.0 | - | Pixel 8a · Tensor G3 · litert-lm 0.16.0 · Android 16 | 2026-09-05 | measured |
+| pixel-8a | cpu | fallback | no | - | 212 | - | - | - | - | - | Pixel 8a · Tensor G3 · litert-lm 0.16.0 · Android 16 | 2026-09-05 | measured |
 | raspberry-pi-5 | cpu | pass | - | - | 256 | - | 53.85 | 7.0 | 4897.3 | 1358.0 | Raspberry Pi 5 Model B Rev 1.1 · Broadcom BCM2712 · litert-lm 0.16.1 · Linux-6.18.34+rpt-rpi-2712-aarch64-with-glibc2.41 | 2026-09-02 | measured |
 
 ## Pitfalls

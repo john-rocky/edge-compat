@@ -115,7 +115,7 @@
           "accelerator": "cpu",
           "context_length": null,
           "date": "2026-08-19",
-          "decode_tokens_per_s": 12.57,
+          "decode_tokens_per_s": null,
           "delegated_ops": null,
           "env": {
             "device": "Pixel 8a",
@@ -126,9 +126,7 @@
             "vendor_sdk": null
           },
           "error": null,
-          "evidence": [
-            "results block: prefill=16.09 decode=12.57 tokens/s"
-          ],
+          "evidence": [],
           "failure_class": null,
           "full_delegation": null,
           "latency_p50_ms": null,
@@ -137,16 +135,16 @@
           "max_rel_diff": null,
           "metrics": {
             "decode_tokens": 32.0,
-            "init_s": 4.94288,
+            "init_s": null,
             "prefill_tokens": 38.0
           },
           "output_match": null,
           "peak_mem_mb": null,
-          "prefill_tokens_per_s": 16.09,
+          "prefill_tokens_per_s": null,
           "provenance": "measured",
           "runs": true,
           "total_ops": null,
-          "ttft_ms": 2440.0
+          "ttft_ms": null
         },
         "source": "data/device_runs/0.16.0/2026-08-19/qwen25-coder-1.5b-int4__pixel-8a.json"
       },
@@ -156,7 +154,7 @@
           "accelerator": "gpu",
           "context_length": null,
           "date": "2026-08-19",
-          "decode_tokens_per_s": 12.0,
+          "decode_tokens_per_s": null,
           "delegated_ops": 1243,
           "env": {
             "device": "Pixel 8a",
@@ -171,8 +169,7 @@
             "VERBOSE: Replacing 1243 out of 1243 node(s) with delegate (LITERT_CL) node, yielding 1 partitions for subgraph 0 (prefill_1024).",
             "VERBOSE: Replacing 1243 out of 1243 node(s) with delegate (LITERT_CL) node, yielding 1 partitions for subgraph 1 (prefill_256).",
             "VERBOSE: Replacing 1243 out of 1243 node(s) with delegate (LITERT_CL) node, yielding 1 partitions for subgraph 2 (prefill_64).",
-            "VERBOSE: Replacing 1243 out of 1243 node(s) with delegate (LITERT_CL) node, yielding 1 partitions for subgraph 3 (prefill_16).",
-            "results block: prefill=83.7 decode=12.0 tokens/s"
+            "VERBOSE: Replacing 1243 out of 1243 node(s) with delegate (LITERT_CL) node, yielding 1 partitions for subgraph 3 (prefill_16)."
           ],
           "failure_class": null,
           "full_delegation": true,
@@ -182,16 +179,16 @@
           "max_rel_diff": null,
           "metrics": {
             "decode_tokens": 32.0,
-            "init_s": 15.11825,
+            "init_s": null,
             "prefill_tokens": 38.0
           },
           "output_match": null,
           "peak_mem_mb": null,
-          "prefill_tokens_per_s": 83.7,
+          "prefill_tokens_per_s": null,
           "provenance": "measured",
           "runs": true,
           "total_ops": 1243,
-          "ttft_ms": 540.0
+          "ttft_ms": null
         },
         "source": "data/device_runs/0.16.0/2026-08-19/qwen25-coder-1.5b-int4__pixel-8a.json"
       },
@@ -267,7 +264,7 @@
     "EXTERNALIZE_EMBEDDER=1 is required, not cosmetic: the model ties embedding and lm_head, and BOCTAV4 (int4 linears + int8 embedding) describes one tensor two ways — the quantizer resolves it by copying the 151936x1536 table once per prefill signature (7 copies, 1.63 GB, 65% of the file, no error). Externalising removes the conflict (HF card / REPRODUCE.md).",
     "The upstream chat template injects a default system prompt ('You are Qwen, created by Alibaba Cloud…') when none is supplied; a generic ChatML template omits it and runs the model outside its tuned state — the bundle carries a template that reproduces the default.",
     "Requires litert-lm >= 0.16 (HF card).",
-    "Pixel 8a 2026-08-19: fully delegated on Mali OpenCL (1243/1243 per prefill signature, 1132/1132 decode, zero rejections); GPU buys prefill/TTFT (0.54 s vs 2.44 s on CPU), not decode (12.0 vs 12.6 tok/s — same LPDDR)."
+    "Pixel 8a 2026-08-19: fully delegated on Mali OpenCL (1243/1243 per prefill signature, 1132/1132 decode, zero rejections); GPU buys prefill/TTFT compared with CPU, with similar decode rates on the same LPDDR."
   ],
   "schema_version": "1.2"
 }

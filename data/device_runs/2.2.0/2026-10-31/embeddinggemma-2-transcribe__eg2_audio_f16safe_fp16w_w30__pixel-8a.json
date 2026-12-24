@@ -35,7 +35,7 @@
       "max_rel_diff": null,
       "metrics": {
         "block100_max_excess_pt": 1.0,
-        "compile_ms": 11498.057867,
+        "compile_ms": null,
         "delta_pt_vs_mac_cpu_fp32": -0.0202,
         "labels_equal_mac_cpu_fp32": 81346.0,
         "mac_cpu_fp32_errors": 377.0,
@@ -88,7 +88,7 @@
       "max_rel_diff": null,
       "metrics": {
         "block100_max_excess_pt": 1.0,
-        "compile_ms": 11068.684941,
+        "compile_ms": null,
         "delta_pt_vs_mac_cpu_fp32": 0.0202,
         "labels_equal_mac_cpu_fp32": 81417.0,
         "mac_cpu_fp32_errors": 377.0,
@@ -141,7 +141,7 @@
       "max_rel_diff": null,
       "metrics": {
         "block100_max_excess_pt": 0.0,
-        "compile_ms": 10343.790207,
+        "compile_ms": null,
         "delta_pt_vs_mac_cpu_fp32": 0.0,
         "labels_equal_mac_cpu_fp32": 81436.0,
         "mac_cpu_fp32_errors": 377.0,

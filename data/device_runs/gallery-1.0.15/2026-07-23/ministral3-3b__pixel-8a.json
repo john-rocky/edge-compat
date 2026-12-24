@@ -19,7 +19,7 @@
         "soc": "Google Tensor G3",
         "vendor_sdk": null
       },
-      "error": "app process died ~90 s into the benchmark (no Java exception) — suspected 3B-class GPU memory exhaustion on Pixel 8a",
+      "error": "app process died during the benchmark (no Java exception) — suspected 3B-class GPU memory exhaustion on Pixel 8a",
       "evidence": [
         "hand-recorded (2026-07-23; Gallery 1.0.15 official Benchmark, ML Drift GPU, p256/d256 x3 runs; runtime version axis = the Gallery app version — the embedded litert-lm version is not recorded)",
         "row: '❌ アプリごと native 死 — ベンチ~90秒でプロセス死 = 3B 級 GPU メモリ枯渇の疑い'"

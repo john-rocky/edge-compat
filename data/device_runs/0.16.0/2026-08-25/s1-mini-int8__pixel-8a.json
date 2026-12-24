@@ -8,7 +8,7 @@
       "accelerator": "cpu",
       "context_length": null,
       "date": "2026-08-25",
-      "decode_tokens_per_s": 5.77,
+      "decode_tokens_per_s": null,
       "delegated_ops": 1897,
       "env": {
         "device": "Pixel 8a",
@@ -24,8 +24,7 @@
         "VERBOSE: Replacing 1127 out of 1301 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 223 partitions for subgraph 0 (prefill_1024).",
         "VERBOSE: Replacing 1127 out of 1301 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 223 partitions for subgraph 1 (prefill_512).",
         "VERBOSE: Replacing 1127 out of 1301 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 223 partitions for subgraph 2 (prefill_256).",
-        "VERBOSE: Replacing 1127 out of 1301 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 223 partitions for subgraph 3 (prefill_128).",
-        "results block: prefill=40.4 decode=5.77 tokens/s"
+        "VERBOSE: Replacing 1127 out of 1301 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 223 partitions for subgraph 3 (prefill_128)."
       ],
       "failure_class": null,
       "full_delegation": false,
@@ -35,22 +34,22 @@
       "max_rel_diff": null,
       "metrics": {
         "decode_tokens": 195.0,
-        "init_s": 1.36363,
+        "init_s": null,
         "prefill_tokens": 254.0
       },
       "output_match": null,
       "peak_mem_mb": null,
-      "prefill_tokens_per_s": 40.4,
+      "prefill_tokens_per_s": null,
       "provenance": "measured",
       "runs": true,
       "total_ops": 1961,
-      "ttft_ms": 6460.0
+      "ttft_ms": null
     },
     {
       "accelerator": "gpu",
       "context_length": null,
       "date": "2026-08-25",
-      "decode_tokens_per_s": 12.28,
+      "decode_tokens_per_s": null,
       "delegated_ops": 1301,
       "env": {
         "device": "Pixel 8a",
@@ -66,8 +65,7 @@
         "VERBOSE: Replacing 1301 out of 1301 node(s) with delegate (LITERT_CL) node, yielding 1 partitions for subgraph 0 (prefill_1024).",
         "VERBOSE: Replacing 1301 out of 1301 node(s) with delegate (LITERT_CL) node, yielding 1 partitions for subgraph 1 (prefill_512).",
         "VERBOSE: Replacing 1301 out of 1301 node(s) with delegate (LITERT_CL) node, yielding 1 partitions for subgraph 2 (prefill_256).",
-        "VERBOSE: Replacing 1301 out of 1301 node(s) with delegate (LITERT_CL) node, yielding 1 partitions for subgraph 3 (prefill_128).",
-        "results block: prefill=434.01 decode=12.28 tokens/s"
+        "VERBOSE: Replacing 1301 out of 1301 node(s) with delegate (LITERT_CL) node, yielding 1 partitions for subgraph 3 (prefill_128)."
       ],
       "failure_class": null,
       "full_delegation": true,
@@ -77,16 +75,16 @@
       "max_rel_diff": null,
       "metrics": {
         "decode_tokens": 195.0,
-        "init_s": 29.68943,
+        "init_s": null,
         "prefill_tokens": 254.0
       },
       "output_match": null,
       "peak_mem_mb": null,
-      "prefill_tokens_per_s": 434.01,
+      "prefill_tokens_per_s": null,
       "provenance": "measured",
       "runs": true,
       "total_ops": 1301,
-      "ttft_ms": 670.0
+      "ttft_ms": null
     }
   ],
   "schema_version": "1.0"

@@ -55,7 +55,7 @@ Model-level on-device results — measured behavior of this exact artifact on th
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | galaxy-s26 | cpu_xnnpack | fallback | no | pass | sig:CPU XNNPACK 4 threads; fp16 token table in the graph (input_ids); test app | 237.2797655 | - | - | - | - | Galaxy S26 (SM-S942Q) · Qualcomm SM8850 (Adreno GPU, Hexagon HTP) · litert 2.2.0 · Android SDK 36 (Build.VERSION.SDK_INT read by the test app; Build.MODEL SM-S942Q) | 2026-10-18 | measured |
 | galaxy-s26 | npu_qnn | pass | yes | - | sig:QualcommOptions JIT (HTP, burst), cold compile cache per run; fp16 token table in the graph (input_ids); C-API runner --accel npu+cpu | 71.033 | - | - | - | - | Galaxy S26 (SM-S942Q) · Qualcomm SM8850 (Adreno GPU, Hexagon HTP) · litert 2.2.0 · Qualcomm QNN HTP libraries (v81) in /data/local/tmp/vela_npu · Android SDK 36 (Build.VERSION.SDK_INT read by the test app; Build.MODEL SM-S942Q) | 2026-10-18 | measured |
-| pixel-8a | cpu_xnnpack | fallback | no | pass | sig:CPU XNNPACK 4 threads; fp16 token table in the graph (input_ids); test app | 2044.822877 | - | - | - | - | Pixel 8a · Google Tensor G3 (Mali-G715 GPU) · litert 2.2.0 · Android SDK 36 (Build.VERSION.SDK_INT read by the test app; Build.MODEL Pixel 8a) | 2026-10-18 | measured |
+| pixel-8a | cpu_xnnpack | fallback | no | pass | sig:CPU XNNPACK 4 threads; fp16 token table in the graph (input_ids); test app | - | - | - | - | - | Pixel 8a · Google Tensor G3 (Mali-G715 GPU) · litert 2.2.0 · Android SDK 36 (Build.VERSION.SDK_INT read by the test app; Build.MODEL Pixel 8a) | 2026-10-18 | measured |
 
 ## Pitfalls
 

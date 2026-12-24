@@ -46,8 +46,8 @@ Model-level on-device results — measured behavior of this exact artifact on th
 | mac-studio-m4-max | cpu | fallback | no | - | 398 | 1243.06 | - | - | - | 4518.756 | Mac Studio (M4 Max) · litert-lm 0.18.0 | 2026-10-13 | measured |
 | mac-studio-m4-max | gpu | pass | yes | - | - | 663.5 | - | - | - | 4572.7 | Mac Studio (M4 Max) · Apple M4 Max · litert-lm 0.17.1 · macOS 27.0 | 2026-10-03 | measured |
 | mac-studio-m4-max | gpu | pass | yes | - | 398 | 555.04 | - | - | - | 2492.465 | Mac Studio (M4 Max) · litert-lm 0.18.0 | 2026-10-13 | measured |
-| pixel-8a | cpu | fallback | no | - | 398 | 9484.6 | 122.68 | 11.04 | 3330.0 | 4148.64 | Pixel 8a · Tensor G3 · litert-lm 0.18.0 · Android 16 (CP1A.260505.005) | 2026-10-13 | measured |
-| pixel-8a | gpu | pass | yes | - | 398 | 10009.0 | 151.32 | 10.4 | 2730.0 | 2702.2 | Pixel 8a · Tensor G3 · litert-lm 0.18.0 · Android 16 (CP1A.260505.005) | 2026-10-13 | measured |
+| pixel-8a | cpu | fallback | no | - | 398 | - | - | - | - | - | Pixel 8a · Tensor G3 · litert-lm 0.18.0 · Android 16 (CP1A.260505.005) | 2026-10-13 | measured |
+| pixel-8a | gpu | pass | yes | - | 398 | - | - | - | - | - | Pixel 8a · Tensor G3 · litert-lm 0.18.0 · Android 16 (CP1A.260505.005) | 2026-10-13 | measured |
 
 ## Pitfalls
 

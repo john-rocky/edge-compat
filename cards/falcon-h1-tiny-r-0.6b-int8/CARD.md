@@ -45,8 +45,8 @@ Model-level on-device results — measured behavior of this exact artifact on th
 | iphone-17-pro | gpu | pass | - | - | - | - | 259.84 | 22.84 | 12883.0 | 3005.848 | iPhone 17 Pro · A19-Pro · litert-lm 0.16.0 · iOS 27.0 | 2026-09-01 | measured |
 | mac-studio-m4-max | cpu | pass | - | - | 256 | - | 381.32 | 47.75 | 692.5 | - | Mac Studio (M4 Max) · litert-lm 0.16.0 | 2026-09-01 | measured |
 | mac-studio-m4-max | gpu | pass | - | - | 256 | - | 2215.8 | 97.76 | 125.8 | - | Mac Studio (M4 Max) · litert-lm 0.16.0 | 2026-09-01 | measured |
-| pixel-8a | cpu | fallback | no | - | 215 | - | 71.16 | 14.02 | 3090.0 | - | Pixel 8a · Tensor G3 · litert-lm 0.16.0 · Android 16 | 2026-09-05 | measured |
-| pixel-8a | gpu | pass | yes | - | 215 | - | 108.77 | 9.98 | 2080.0 | - | Pixel 8a · Tensor G3 · litert-lm 0.16.0 · Android 16 | 2026-09-05 | measured |
+| pixel-8a | cpu | fallback | no | - | 215 | - | - | - | - | - | Pixel 8a · Tensor G3 · litert-lm 0.16.0 · Android 16 | 2026-09-05 | measured |
+| pixel-8a | gpu | pass | yes | - | 215 | - | - | - | - | - | Pixel 8a · Tensor G3 · litert-lm 0.16.0 · Android 16 | 2026-09-05 | measured |
 
 ## Pitfalls
 

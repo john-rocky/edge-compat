@@ -44,8 +44,8 @@ Model-level on-device results — measured behavior of this exact artifact on th
 | mac-studio-m4-max | cpu | run_failed | - | - | - | - | - | - | - | - | Mac Studio (M4 Max) · Apple M4 Max · litert-lm 0.17.1 · macOS 27.0 | 2026-10-12 | measured |
 | mac-studio-m4-max | cpu | pass | - | - | 1024 | - | 2200.63 | 134.0 | 473.0 | - | Mac Studio (M4 Max) · Apple M4 Max · litert-lm 0.18.0 · macOS 27.0 | 2026-10-12 | measured |
 | mac-studio-m4-max | gpu | pass | - | - | 1024 | - | 13556.05 | 423.73 | 78.0 | - | Mac Studio (M4 Max) · Apple M4 Max · litert-lm 0.18.0 · macOS 27.0 | 2026-10-12 | measured |
-| pixel-8a | cpu | fallback | no | - | 1024 | - | 509.06 | 41.81 | 2035.0 | 979.012 | Pixel 8a · Tensor G3 · litert-lm prebuilt-adac974b · Android 16 | 2026-10-12 | measured |
-| pixel-8a | gpu | pass | yes | - | 1024 | - | 2410.57 | 47.895 | 445.0 | 939.234 | Pixel 8a · Tensor G3 · litert-lm prebuilt-adac974b · Android 16 | 2026-10-12 | measured |
+| pixel-8a | cpu | fallback | no | - | 1024 | - | - | - | - | - | Pixel 8a · Tensor G3 · litert-lm prebuilt-adac974b · Android 16 | 2026-10-12 | measured |
+| pixel-8a | gpu | pass | yes | - | 1024 | - | - | - | - | - | Pixel 8a · Tensor G3 · litert-lm prebuilt-adac974b · Android 16 | 2026-10-12 | measured |
 
 ## Pitfalls
 
@@ -56,7 +56,7 @@ Model-level on-device results — measured behavior of this exact artifact on th
 - Sampler: the bundle's default sampler is temperature 0.1, top-k 50, top-p 1.0 (Liquid AI's recommended repetition_penalty 1.05 is not carried); `run` uses it unless --top-k, --top-p, --temperature or --seed is passed; --top-k 1 gives greedy output (card L69).
 - Cache: without --cache, `run` writes a compiled-weights cache next to the model (358 MB for this file on CPU); without --backend, `run` uses the CPU (card L67).
 - Tool calling is declared (model type lfm2); after a tool call the bundle template and Liquid AI's differ in two places (call arguments in double quotes, the tool result wrapped in [ … ]); on litert-lm 0.18.0 (Python API, CPU, greedy) the file returned a parsed get_weather call with {"city": "Paris"} (card L73).
-- Which file is faster differs by device: int8 on the Pixel 8a GPU (5.77 s vs int4 5.94 s for a 1024-token prefill plus 256 decoded tokens), int4 on the Galaxy S26 GPU (2.63 vs 2.94 s), within 1 % on the Mac GPU (0.68 vs 0.67 s); not measured on iOS, not run on the NPU (card L30-L39, L106).
+- Which file is faster differs by device: int8 on the Pixel 8a GPU for a 1024-token prefill plus 256 decoded tokens, int4 on the Galaxy S26 GPU (2.63 vs 2.94 s), within 1 % on the Mac GPU (0.68 vs 0.67 s); not measured on iOS, not run on the NPU (card L30-L39, L106).
 - Galaxy S26 CPU: the row ran with the clock lowering during it (lowered in 3 of 6 samples, read every 2 s); decode fell across the three iterations (89.63 -> 87.28 -> 73.34 tok/s) (card L97).
 - Accuracy: IFEval-lite (first 120 rows of google/IFEval whose instruction types are checked mechanically, prompt-level strict, greedy; comparable only within that table) bf16 81 (67.5 %), this file 82 (68.3 %) on CPU and 86 (71.7 %) on the Mac GPU; 8-question check 6/8 on CPU and on GPU (misses "What is 8 times 7?" -> "64" and "Which is larger: 0.9 or 0.11?"), bf16 7/8; GSM8K 2 of 100 (bf16 2) with most replies the final-answer line alone (card L43, L49-L57).
 - License: the LFM Open License v1.0's section 5 conditions commercial use on an annual revenue below 10 million US dollars (card L120).

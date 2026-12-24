@@ -64,8 +64,8 @@ Model-level on-device results — measured behavior of this exact artifact on th
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | galaxy-s26 | gpu_mldrift | output_mismatch | no | MISMATCH | sig:GPU with CPU fallback, GpuOptions precision FP32 | 4328.885 | - | - | - | - | Galaxy S26 (SM-S942Q) · Qualcomm SM8850 · litert 2.2.0 · Android 16 (build BP4A.251205.006.S942QOPS1AZH9) | 2026-11-01 | measured |
 | galaxy-s26 | gpu_mldrift | output_mismatch | no | MISMATCH | sig:GPU with CPU fallback, default precision (no precision key) | 1426.072 | - | - | - | - | Galaxy S26 (SM-S942Q) · Qualcomm SM8850 · litert 2.2.0 · Android 16 (build BP4A.251205.006.S942QOPS1AZH9) | 2026-11-02 | measured |
-| pixel-11-pro | gpu_mldrift | output_mismatch | no | MISMATCH | sig:GPU with CPU fallback, GpuOptions precision FP32 | 3891.642 | - | - | - | - | Pixel 11 Pro · Google Tensor G6 · litert 2.2.0 · Android 17 (build CD1A.260618.001.A7) | 2026-11-01 | measured |
-| pixel-11-pro | gpu_mldrift | output_mismatch | no | MISMATCH | sig:GPU with CPU fallback, default precision (no precision key) | 2166.519 | - | - | - | - | Pixel 11 Pro · Google Tensor G6 · litert 2.2.0 · Android 17 (build CD1A.260905.001.B1) | 2026-11-02 | measured |
+| pixel-11-pro | gpu_mldrift | output_mismatch | no | MISMATCH | sig:GPU with CPU fallback, GpuOptions precision FP32 | - | - | - | - | - | Pixel 11 Pro · Google Tensor G6 · litert 2.2.0 · Android 17 (build CD1A.260618.001.A7) | 2026-11-01 | measured |
+| pixel-11-pro | gpu_mldrift | output_mismatch | no | MISMATCH | sig:GPU with CPU fallback, default precision (no precision key) | - | - | - | - | - | Pixel 11 Pro · Google Tensor G6 · litert 2.2.0 · Android 17 (build CD1A.260905.001.B1) | 2026-11-02 | measured |
 
 ## Pitfalls
 

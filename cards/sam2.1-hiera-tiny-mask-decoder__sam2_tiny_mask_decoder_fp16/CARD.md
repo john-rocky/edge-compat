@@ -50,8 +50,8 @@ Model-level on-device results — measured behavior of this exact artifact on th
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | galaxy-s26 | gpu_mldrift | pass | - | - | - | 10.077 | - | - | - | - | Galaxy S26 (SM-S942Q) · Qualcomm SM8850 · litert 2.2.0 · Android 16 | 2026-08-26 | measured |
 | galaxy-s26 | npu_qnn | pass | - | - | - | 8.08 | - | - | - | - | Galaxy S26 (SM-S942Q) · Qualcomm SM8850 · litert 2.2.0 · QAIRT (Hexagon, JIT on-device) · Android 16 | 2026-08-26 | measured |
-| pixel-8a | cpu_xnnpack | fallback | no | - | - | 218.668 | - | - | - | - | Pixel 8a · Tensor G3 · litert 2.2.0 · Android 16 | 2026-08-28 | measured |
-| pixel-8a | gpu_mldrift | pass | yes | - | - | 30.055 | - | - | - | - | Pixel 8a · Tensor G3 · litert 2.2.0 · Android 16 | 2026-08-28 | measured |
+| pixel-8a | cpu_xnnpack | fallback | no | - | - | - | - | - | - | - | Pixel 8a · Tensor G3 · litert 2.2.0 · Android 16 | 2026-08-28 | measured |
+| pixel-8a | gpu_mldrift | pass | yes | - | - | - | - | - | - | - | Pixel 8a · Tensor G3 · litert 2.2.0 · Android 16 | 2026-08-28 | measured |
 | raspberry-pi-5 | cpu_xnnpack | pass | - | - | - | 156.218 | - | - | - | 135.48 | Raspberry Pi 5 Model B Rev 1.1 · litert 2.2.0.dev20260804 · Linux-6.18.34+rpt-rpi-2712-aarch64-with-glibc2.41 | 2026-08-31 | measured |
 
 ## Pitfalls

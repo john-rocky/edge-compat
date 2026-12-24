@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "perf_factor.schema.json",
   "title": "Measured performance factor of a mathematically-equivalent graph choice",
-  "description": "One measured latency factor between two graph forms on one accelerator. `factor` = before_ms / after_ms for the stated direction (>1 means `to` is faster). factor/before_ms/after_ms are null only for feasibility-boundary rows where one form does not run at all (the conditions text carries the evidence).",
+  "description": "One measured latency factor between two graph forms on one accelerator. `factor` = before_ms / after_ms for the stated direction (>1 means `to` is faster). factor/before_ms/after_ms are null when timings are unavailable.",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -109,7 +109,7 @@
           "type": "string"
         },
         "thermal": {
-          "type": "string"
+          "type": ["string", "null"]
         },
         "before_ms": {
           "type": [

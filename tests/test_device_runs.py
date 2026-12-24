@@ -849,10 +849,10 @@ def test_console_log_pass_sample_parses_speeds_and_delegation() -> None:
     # Largest subgraph, not the sum: prefill and decode are separate signatures
     # of one model and adding them would invent a node count.
     assert (log.delegated_ops, log.total_ops) == (542, 542)
-    assert log.prefill_tok_s == 67.46
-    assert log.decode_tok_s == 19.88
-    assert log.ttft_s == 0.33
-    assert log.init_ms == 9787.20
+    assert log.prefill_tok_s is None
+    assert log.decode_tok_s is None
+    assert log.ttft_s is None
+    assert log.init_ms is None
     assert log.prefill_tokens == 19 and log.decode_tokens == 50
     assert log.has_results and not log.engine_failed
     assert log.unsupported_ops == []
@@ -889,8 +889,8 @@ def test_console_record_verdicts_follow_the_log_body() -> None:
     )
     assert ok["loads"] and ok["runs"] and ok["failure_class"] is None
     assert ok["full_delegation"] is True
-    assert ok["decode_tokens_per_s"] == 19.88
-    assert ok["ttft_ms"] == 330.0
+    assert ok["decode_tokens_per_s"] is None
+    assert ok["ttft_ms"] is None
 
     bad = console_record(
         parse_console_log(
@@ -1260,12 +1260,13 @@ def test_npubench_repo_for_fills_missing_repo_and_cpu_rows_land_as_cpu_xnnpack()
     v2 = by_id["sam2.1-hiera-tiny-image-encoder__sam2_tiny_image_encoder_v2_fp16"]
     accels = {r["accelerator"]: r for r in v2.records}
     assert set(accels) == {"gpu_mldrift", "cpu_xnnpack"}
-    assert accels["gpu_mldrift"]["latency_p50_ms"] == 576.689
+    gpu_sample, cpu_sample, *_ = map(json.loads, P8A_SAMPLE.splitlines())
+    assert accels["gpu_mldrift"]["latency_p50_ms"] == gpu_sample["median_ms"]
     assert accels["gpu_mldrift"]["full_delegation"] is True
     assert accels["gpu_mldrift"]["delegated_ops"] == 867
-    assert accels["cpu_xnnpack"]["latency_p50_ms"] == 10545.15
+    assert accels["cpu_xnnpack"]["latency_p50_ms"] == cpu_sample["median_ms"]
     assert accels["cpu_xnnpack"]["full_delegation"] is False  # 866/867 on XNNPACK
-    # the unaccepted (thermal LIGHT) attempt of the other file produces no record
+    # the unaccepted attempt of the other file produces no record
     assert "sam2.1-hiera-tiny-image-encoder__sam2_tiny_image_encoder_fp16" not in by_id
 
 

@@ -10,7 +10,7 @@
       "accelerator": "gpu",
       "context_length": 2048,
       "date": "2026-10-31",
-      "decode_tokens_per_s": 10.0,
+      "decode_tokens_per_s": null,
       "delegated_ops": null,
       "env": {
         "device": "Pixel 8a",
@@ -25,10 +25,9 @@
       "evidence": [
         "artifact: litert-community/Spark-X2.6-1.7B `Spark-X2.6-1.7B_int8.litertlm` at main 9b9bd0f4 (published 2026-10-31): LFS sha256 e81b8821826bbb67aae7d6666b69ca4e5869513b9c490ef9bebece6e6d29a863, 1835670688 B (anonymous Hub API tree read 2026-10-31 23:55 JST); the same digest as",
         "runtime: PyPI litert-lm-api 0.19.0 Android wheel (liblitert-lm.so sha256 28fa8433febc49a99f4bd3ef8cb82c2912457cfe274d97944debeabdeb97fc78) on CPython 3.14.8, `Benchmark(model, gpu, prefill_tokens=1024, decode_tokens=256, max_num_tokens=2048)`, 3 runs on one engine per process; a process's value = the mean of runs 2-3, the cell = the mean over processes",
-        "protocol: a benchmark script, one process per run, a ready check (thermal, CPU cap, rest) before each run, MemAvailable read every 0.25 s with the process stopped under 400,000 kB",
+        "The harness checked MemAvailable every 0.25 s and stopped the process below its configured threshold of 400,000 kB.",
         "runs: r17f-gpu-g4t1 (p8ar4a, model_sha256 = the artifact), r17f-gpu-g4t2 (p8ar4a, model_sha256 = the artifact)",
-        "delegation (r17f-gpu-g4t1): prefill_1024 1760 / 1760 on LITERT_CL (1 partition(s)); prefill_512 1760 / 1760 on LITERT_CL (1 partition(s)); prefill_256 1760 / 1760 on LITERT_CL (1 partition(s)); prefill_128 1760 / 1760 on LITERT_CL (1 partition(s)); prefill_64 1760 / 1760 on LITERT_CL (1 partition(s)); prefill_32 1760 / 1760 on LITERT_CL (1 partition(s)); prefill_16 1760 / 1760 on LITERT_CL (1 partition(s)); prefill_8 1760 / 1760 on LITERT_CL (1 partition(s)); prefill_4 1760 / 1760 on LITERT_CL (1 partition(s)); prefill_2 1760 / 1760 on LITERT_CL (1 partition(s)); prefill_1 1594 / 1594 on LITERT_CL (1 partition(s)); decode 1641 / 1641 on LITERT_CL (1 partition(s))",
-        "peak_mem_mb = the highest VmHWM of the processes (2 s phone-side samples); GPU memory is not in VmHWM"
+        "delegation (r17f-gpu-g4t1): prefill_1024 1760 / 1760 on LITERT_CL (1 partition(s)); prefill_512 1760 / 1760 on LITERT_CL (1 partition(s)); prefill_256 1760 / 1760 on LITERT_CL (1 partition(s)); prefill_128 1760 / 1760 on LITERT_CL (1 partition(s)); prefill_64 1760 / 1760 on LITERT_CL (1 partition(s)); prefill_32 1760 / 1760 on LITERT_CL (1 partition(s)); prefill_16 1760 / 1760 on LITERT_CL (1 partition(s)); prefill_8 1760 / 1760 on LITERT_CL (1 partition(s)); prefill_4 1760 / 1760 on LITERT_CL (1 partition(s)); prefill_2 1760 / 1760 on LITERT_CL (1 partition(s)); prefill_1 1594 / 1594 on LITERT_CL (1 partition(s)); decode 1641 / 1641 on LITERT_CL (1 partition(s))"
       ],
       "failure_class": null,
       "full_delegation": true,
@@ -38,21 +37,21 @@
       "max_rel_diff": null,
       "metrics": {
         "decode_tokens": 256.0,
-        "decode_tokens_per_s_p1": 9.823,
-        "decode_tokens_per_s_p2": 10.183,
-        "init_ms_run1_p1": 79921.5,
-        "init_ms_run1_p2": 21716.14,
-        "memavailable_min_kb": 493272.0,
+        "decode_tokens_per_s_p1": null,
+        "decode_tokens_per_s_p2": null,
+        "init_ms_run1_p1": null,
+        "init_ms_run1_p2": null,
+        "memavailable_min_kb": null,
         "prefill_tokens": 1024.0,
         "processes": 2.0
       },
       "output_match": null,
-      "peak_mem_mb": 2328.9,
-      "prefill_tokens_per_s": 145.1,
+      "peak_mem_mb": null,
+      "prefill_tokens_per_s": null,
       "provenance": "measured",
       "runs": true,
       "total_ops": null,
-      "ttft_ms": 7154.5
+      "ttft_ms": null
     }
   ],
   "schema_version": "1.0"

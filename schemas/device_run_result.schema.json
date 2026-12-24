@@ -138,8 +138,8 @@
         },
         "metrics": {
           "type": "object",
-          "additionalProperties": { "type": "number" },
-          "description": "Open map of additional numeric facts stated by the source, e.g. init_s, prefill_tokens, decode_tokens, max_num_tokens, peak_mem_est_mb (explicitly-estimated memory), power_w."
+          "additionalProperties": { "type": ["number", "null"] },
+          "description": "Open map of additional numeric facts stated by the source, e.g. init_s, prefill_tokens, decode_tokens, max_num_tokens, peak_mem_est_mb (explicitly-estimated memory), power_w. Null represents an unavailable value."
         },
         "evidence": {
           "type": "array",

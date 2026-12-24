@@ -41,12 +41,12 @@ Model-level on-device results — measured behavior of this exact artifact on th
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | mac-studio-m4-max | cpu | pass | - | - | 1024 | - | 192.685 | 21.355 | 5361.5 | - | Mac Studio (M4 Max, Mac16,9) · Apple M4 Max · litert-lm 0.18.0 · macOS 27.0 | 2026-10-14 | measured |
 | mac-studio-m4-max | gpu | pass | - | - | 1024 | - | 1380.945 | 89.335 | 752.8 | - | Mac Studio (M4 Max, Mac16,9) · Apple M4 Max · litert-lm 0.18.0 · macOS 27.0 | 2026-10-14 | measured |
-| pixel-8a | cpu | fallback | no | - | 1024 | - | 18.17 | 2.53 | 56810.0 | 4983.01 | Pixel 8a · Tensor G3 · litert-lm prebuilt-adac974b · Android 16 (CP1A.260505.005) | 2026-10-15 | measured |
+| pixel-8a | cpu | fallback | no | - | 1024 | - | - | - | - | - | Pixel 8a · Tensor G3 · litert-lm prebuilt-adac974b · Android 16 (CP1A.260505.005) | 2026-10-15 | measured |
 
 ## Pitfalls
 
 - The file carries the GPU-composite graph; it makes a 1024-token prefill plus 256 decoded tokens faster on the Mac GPU (card L18, L36, L109).
-- Pixel 8a GPU: no row - the harness stops a process when MemAvailable falls below 400,000 kB and did so in every process of the 2026-10-13 int8 file's one try (307,820 / 381,800 / 106,656 kB); the re-uploaded file has the same weights and 884,736 bytes more, and the try was not repeated (card L32, L104).
+- Pixel 8a GPU: no row - the harness stops a process at the memory limit and did so in every process of the 2026-10-13 int8 file's one try; this file has the same weights, and the try was not repeated (card L32, L104).
 - Galaxy S26: the card's rows were measured with the litert CLI (card L18, L84).
 - Tool calling: with a get_weather tool the file writes <tool_call>{...} </tool_call> as text, which the app has to parse (the bundle's generic model type has no tool-call parser); a tool result passed as a Python-API content part renders empty (the model then invented a weather report), passed as the tool message's text it was used (card L69, L71).
 - Template: IBM's chat_template.jinja byte for byte with its default system message (replaced when you pass one); no start token, the only stop token <|end_of_text|> (id 100257), no thinking declared; the runtime renders nine of ten kinds of conversation exactly as transformers does (card L69).
@@ -54,7 +54,7 @@ Model-level on-device results — measured behavior of this exact artifact on th
 - Conversation preface with tools and no messages: LiteRT-LM renders the chat template with an empty message list, and the template reads messages[0] without checking that the list is non-empty, so the render fails with 'Failed to apply template: undefined value' when the preface is prefilled at creation (prefillPrefaceOnInit, default false; creating the conversation fails) and in the preface render (renderPrefaceIntoString and its C++ and C API forms); the same with extra context (such as enable_thinking) and no messages, and in the preface render with an empty preface (run in the runtime on one Qwen3 template; the other templates rendered with minijinja 2.14 and jinja2); read in the source of LiteRT-LM 0.17.0, 0.18.1 and main, measured with the 0.18.1 PyPI package through its C API on these files' template text; the default path, where the first message is rendered with the preface, is not affected (the 0.18.1 Python API and CLI expose neither the flag nor the preface render); a system message or any initial message in the conversation config avoids it (card L118).
 - Sampler: the bundle sets no sampler; `run` passes one only with --top-k, --top-p, --temperature or --seed (card L67).
 - Cache: without --cache, `run` writes a compiled-weights cache next to the model (3.42 GB for this file); without --backend, `run` uses the CPU (card L67).
-- Speed: int4 is the faster file on every GPU, this file on every CPU (Mac 17.30 vs 20.84 s, Pixel 8a 157.45 vs 167.05 s for the 1024 / 256 workload); not measured on iOS (the main weights section is over 2 GiB), not run on the NPU (card L29-L36, L104).
+- Speed: int4 is the faster file on every GPU, this file on every CPU (Mac 17.30 vs 20.84 s for the 1024 / 256 workload); not measured on iOS, not run on the NPU (card L29-L36, L104).
 - Accuracy: GSM8K questions 0-99 (greedy, at most 1024 output tokens, litert-lm 0.18.0 Python API): this file 84 on the CPU and 90 on the Mac GPU, bf16 86; the same 90 questions right as the 2026-10-13 file on the GPU; 8-question check 8/8 on CPU and GPU, bf16 8/8; IFEval-lite not run (card L40, L46-L55).
 - Pixel 8a CPU: the benchmark process started with the clocks uncapped, unlike the 2026-10-13 rows (card L104).
 

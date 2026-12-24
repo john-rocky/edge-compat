@@ -817,7 +817,7 @@
             "soc": "Google Tensor G3",
             "vendor_sdk": null
           },
-          "error": "app process died ~90 s into the benchmark (no Java exception) — suspected 3B-class GPU memory exhaustion on Pixel 8a",
+          "error": "app process died during the benchmark (no Java exception) — suspected 3B-class GPU memory exhaustion on Pixel 8a",
           "evidence": [
             "hand-recorded (2026-07-23; Gallery 1.0.15 official Benchmark, ML Drift GPU, p256/d256 x3 runs; runtime version axis = the Gallery app version — the embedded litert-lm version is not recorded)",
             "row: '❌ アプリごと native 死 — ベンチ~90秒でプロセス死 = 3B 級 GPU メモリ枯渇の疑い'"
@@ -845,7 +845,7 @@
           "accelerator": "gpu",
           "context_length": null,
           "date": "2026-08-17",
-          "decode_tokens_per_s": 6.8,
+          "decode_tokens_per_s": null,
           "delegated_ops": 1187,
           "env": {
             "device": "Pixel 8a",
@@ -859,8 +859,7 @@
           "error": null,
           "evidence": [
             "VERBOSE: Replacing 1187 out of 1187 node(s) with delegate (LITERT_CL) node, yielding 1 partitions for subgraph 0 (prefill_128).",
-            "VERBOSE: Replacing 1087 out of 1087 node(s) with delegate (LITERT_CL) node, yielding 1 partitions for subgraph 1 (decode).",
-            "results block: prefill=8.49 decode=6.8 tokens/s"
+            "VERBOSE: Replacing 1087 out of 1087 node(s) with delegate (LITERT_CL) node, yielding 1 partitions for subgraph 1 (decode)."
           ],
           "failure_class": null,
           "full_delegation": true,
@@ -870,16 +869,16 @@
           "max_rel_diff": null,
           "metrics": {
             "decode_tokens": 124.0,
-            "init_s": 20.85413,
+            "init_s": null,
             "prefill_tokens": 13.0
           },
           "output_match": null,
           "peak_mem_mb": null,
-          "prefill_tokens_per_s": 8.49,
+          "prefill_tokens_per_s": null,
           "provenance": "measured",
           "runs": true,
           "total_ops": 1187,
-          "ttft_ms": 1680.0
+          "ttft_ms": null
         },
         "source": "data/device_runs/0.16.0/2026-08-17/ministral3-3b__pixel-8a.json"
       },

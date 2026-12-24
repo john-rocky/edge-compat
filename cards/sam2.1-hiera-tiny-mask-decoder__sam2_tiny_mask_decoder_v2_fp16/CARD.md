@@ -50,13 +50,13 @@ Model-level on-device results — measured behavior of this exact artifact on th
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | galaxy-s26 | gpu_mldrift | pass | - | - | - | 10.548 | - | - | - | - | Galaxy S26 (SM-S942Q) · Qualcomm SM8850 · litert 2.2.0 · Android 16 | 2026-08-26 | measured |
 | galaxy-s26 | npu_qnn | pass | - | - | - | 8.045 | - | - | - | - | Galaxy S26 (SM-S942Q) · Qualcomm SM8850 · litert 2.2.0 · QAIRT (Hexagon, JIT on-device) · Android 16 | 2026-08-26 | measured |
-| pixel-8a | cpu_xnnpack | fallback | no | - | - | 222.813 | - | - | - | - | Pixel 8a · Tensor G3 · litert 2.2.0 · Android 16 | 2026-08-28 | measured |
-| pixel-8a | gpu_mldrift | pass | yes | - | - | 30.875 | - | - | - | - | Pixel 8a · Tensor G3 · litert 2.2.0 · Android 16 | 2026-08-28 | measured |
+| pixel-8a | cpu_xnnpack | fallback | no | - | - | - | - | - | - | - | Pixel 8a · Tensor G3 · litert 2.2.0 · Android 16 | 2026-08-28 | measured |
+| pixel-8a | gpu_mldrift | pass | yes | - | - | - | - | - | - | - | Pixel 8a · Tensor G3 · litert 2.2.0 · Android 16 | 2026-08-28 | measured |
 | raspberry-pi-5 | cpu_xnnpack | pass | - | - | - | 158.27 | - | - | - | 135.48 | Raspberry Pi 5 Model B Rev 1.1 · litert 2.2.0.dev20260804 · Linux-6.18.34+rpt-rpi-2712-aarch64-with-glibc2.41 | 2026-08-31 | measured |
 
 ## Pitfalls
 
-- Why v2 exists: the v1 build's attention was written with the batch dim collapsed (q/k/v [heads,N,d], rank 3) — it compiles, fully delegates (358/358 LITERT_CL) and matches PyTorch on desktop, yet returns silently wrong masks on the Pixel 8a GPU (corr 0.265 vs CPU; not fp16 — fp32 GPU compute still 0.473). v2 keeps the leading batch dim ([1,heads,N,d], rank-4 SDPA): corr 0.9998 / binary-IoU 0.999 vs CPU and ~20% faster (6.8 vs 8.5 ms/tap) (HF card).
+- Why v2 exists: the v1 build's attention was written with the batch dim collapsed (q/k/v [heads,N,d], rank 3) — it compiles, fully delegates (358/358 LITERT_CL) and matches PyTorch on desktop, yet returns silently wrong masks on the Pixel 8a GPU (corr 0.265 vs CPU; not fp16 — fp32 GPU compute still 0.473). v2 keeps the leading batch dim ([1,heads,N,d], rank-4 SDPA): corr 0.9998 / binary-IoU 0.999 vs CPU and faster on the Pixel 8a GPU (HF card).
 - The batchless miscompute is not Android-specific: on Mac Metal 2.1.6 v1 is rel 8.1e-02 vs v2 4.2e-07, and the browser sweep shows the same (v1 max_abs 4.81) — isolation probes cleared every op family individually, so it is a fusion/partition-level interaction on the batchless layout.
 - Drop-in replacement: v2 inputs/outputs are identical to v1 (image_embeddings [1,256,64,64], sparse_prompt [1,2,256], feat_s1 [1,64,128,128], feat_s0 [1,32,256,256] -> masks [1,3,256,256] + iou [1,3]) at +45 RESHAPE +2 TRANSPOSE (HF card).
 - Re-authoring in the script: ConvTranspose2d -> zero-stuff Conv2d; SafeLayerNorm (scale-before-square, fp16-overflow-safe); image positional embeddings + no-mask dense prompt baked constant; multimask path as a static slice (no argmax/gather) (convert_sam2_decoder.py docstring).

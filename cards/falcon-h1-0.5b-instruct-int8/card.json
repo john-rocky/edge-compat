@@ -115,7 +115,7 @@
           "accelerator": "cpu",
           "context_length": null,
           "date": "2026-09-05",
-          "decode_tokens_per_s": 25.86,
+          "decode_tokens_per_s": null,
           "delegated_ops": 5493,
           "env": {
             "device": "Pixel 8a",
@@ -131,8 +131,7 @@
             "VERBOSE: Replacing 4854 out of 5224 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 360 partitions for subgraph 0 (prefill_1024).",
             "VERBOSE: Replacing 4854 out of 5224 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 360 partitions for subgraph 1 (prefill_512).",
             "VERBOSE: Replacing 4854 out of 5224 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 360 partitions for subgraph 2 (prefill_256).",
-            "VERBOSE: Replacing 4818 out of 5188 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 360 partitions for subgraph 3 (prefill_128).",
-            "results block: prefill=98.73 decode=25.86 tokens/s"
+            "VERBOSE: Replacing 4818 out of 5188 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 360 partitions for subgraph 3 (prefill_128)."
           ],
           "failure_class": null,
           "full_delegation": false,
@@ -142,16 +141,16 @@
           "max_rel_diff": null,
           "metrics": {
             "decode_tokens": 257.0,
-            "init_s": 4.49693,
+            "init_s": null,
             "prefill_tokens": 212.0
           },
           "output_match": null,
           "peak_mem_mb": null,
-          "prefill_tokens_per_s": 98.73,
+          "prefill_tokens_per_s": null,
           "provenance": "measured",
           "runs": true,
           "total_ops": 5792,
-          "ttft_ms": 2190.0
+          "ttft_ms": null
         },
         "source": "data/device_runs/0.16.0/2026-09-05/falcon-h1-0.5b-instruct-int8__pixel-8a.json"
       },

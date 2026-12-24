@@ -25,7 +25,7 @@
  },
  "factor": 1.41,
  "scope": "synthetic probe. On S26/2.2.0 the builtin resize is the right form for BOTH accelerators; older Mali findings said the opposite \u2014 re-verify per runtime.",
- "notes": "2026-08-28: align_corners=True RESIZE_BILINEAR also compiles and runs on Mali (Pixel 8a, LiteRT 2.2.0, 25.4 ms) - the ban is runtime-era, not vendor-permanent.",
+ "notes": "2026-08-28: align_corners=True RESIZE_BILINEAR also compiles and runs on Mali (Pixel 8a, LiteRT 2.2.0) - the ban is runtime-era, not vendor-permanent.",
  "schema_version": "1.0",
  "provenance": "measured"
 }

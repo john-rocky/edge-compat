@@ -2,7 +2,7 @@
  "backend": "gpu_mldrift",
  "entries": [
   {
-   "conditions": "Whole-graph compile of a ~930 MB fp16 flatbuffer. A 930 MB fp16 vision graph compiles whole (3104/3104 nodes, 1 partition) and runs at 9.2 s per image on a Pixel 8a; first-launch shader compilation costs about 50 s. Resident set for the compiled graph is roughly 2.5x the flatbuffer size, which is what bounds how many such graphs can be live at once.",
+   "conditions": "Whole-graph compile of a ~930 MB fp16 flatbuffer. A 930 MB fp16 vision graph compiles whole (3104/3104 nodes, 1 partition) and runs on a Pixel 8a.",
    "constraints": {
     "flatbuffer_bytes": 930000000
    },
@@ -107,7 +107,7 @@
    "status": "fallback"
   },
   {
-   "conditions": "Builtin GELU op (approximate=false) compiles and runs at full speed on S26 Adreno (DINOv2-S erf build 55.2 ms vs tanh-chain build 54.2 ms) and on Pixel 8a Mali (198.8 ms, fp32 file) \u2014 the Mali-era GELU-rewrite requirement does not reproduce on this runtime.",
+   "conditions": "Builtin GELU op (approximate=false) compiles and runs at full speed on S26 Adreno (DINOv2-S erf build 55.2 ms vs tanh-chain build 54.2 ms) and on Pixel 8a Mali (fp32 file) \u2014 the Mali-era GELU-rewrite requirement does not reproduce on this runtime.",
    "dtypes": [
     "float32"
    ],
@@ -121,7 +121,7 @@
    "status": "delegated"
   },
   {
-   "conditions": "align_corners=true compiles and runs (S26 Adreno 4.8 ms on the probe; Pixel 8a Mali 25.4 ms same file) \u2014 the Mali-era align_corners ban does not reproduce on this runtime.",
+   "conditions": "align_corners=true compiles and runs (S26 Adreno 4.8 ms on a one-op test graph; Pixel 8a Mali on the same file) \u2014 the Mali-era align_corners ban does not reproduce on this runtime.",
    "dtypes": [
     "float32"
    ],

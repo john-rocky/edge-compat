@@ -41,12 +41,12 @@ Model-level on-device results — measured behavior of this exact artifact on th
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | galaxy-s26 | cpu | fallback | no | - | 205 | - | 403.63 | 99.25 | 520.0 | - | Galaxy S26 (SM-S942Q) · Qualcomm SM8850 · litert-lm 0.16.0 · Android 16 | 2026-09-05 | measured |
 | galaxy-s26 | gpu | pass | yes | - | 205 | - | 2699.59 | 103.02 | 90.0 | - | Galaxy S26 (SM-S942Q) · Qualcomm SM8850 · litert-lm 0.16.0 · Android 16 | 2026-08-25 | measured |
-| pixel-8a | cpu | pass | - | - | 296 | - | 92.12 | 22.62 | 3260.0 | - | pixel-8a · Google Tensor G3 · litert-lm 0.16.0 | 2026-08-13 | measured |
-| pixel-8a | gpu | pass | yes | - | 296 | - | 528.07 | 33.05 | 590.0 | - | pixel-8a · Google Tensor G3 · litert-lm 0.16.0 | 2026-08-13 | measured |
+| pixel-8a | cpu | pass | - | - | 296 | - | - | - | - | - | pixel-8a · Google Tensor G3 · litert-lm 0.16.0 | 2026-08-13 | measured |
+| pixel-8a | gpu | pass | yes | - | 296 | - | - | - | - | - | pixel-8a · Google Tensor G3 · litert-lm 0.16.0 | 2026-08-13 | measured |
 
 ## Pitfalls
 
-- int4 is the better variant of this model on our checks — 8/8 text and 4/5 image vs the int8's 6/8 and 3/5; on Pixel 8a CPU int4 prefills slower than int8 (blockwise repacking) but decodes ~40% faster — pick by whether prompts or outputs dominate (HF card, measured).
+- int4 is the better variant of this model on our checks — 8/8 text and 4/5 image vs the int8's 6/8 and 3/5; on Pixel 8a CPU int4 prefills slower than int8 (blockwise repacking) but decodes faster — pick by whether prompts or outputs dominate (HF card, measured).
 - 64k vocab (stop ids 7/2, same as the 1.2B text family) — the 3B's 128k pbtext does not transfer; verify generation_config before reusing metadata across sizes (REPRODUCE.md).
 - Fine-grained shape questions can miss on-device at this scale across all quant levels including an unquantized test, while the torch reference answers them; conversion exonerated by experiment (vision tflite cosine 1.0000, token-identical streams, geometry probes correct). Treat as a fast small VLM for coarse visual tasks and large-text OCR; the 3B answers all fixtures (HF card wording).
 - Same VLM-bundle mechanics as the siblings: transformers==5.14.1 pin; llm_model_type { lfm2 {} } with bare <image> template; externalized-embedder int8 pass; pack/unpack post-processing (single-tflite tools drop vision sections) (REPRODUCE.md).

@@ -292,15 +292,15 @@
             "soc": "Tensor G3",
             "vendor_sdk": null
           },
-          "error": "GUARD_KILL avail=316676 pid=23820",
+          "error": "GUARD_KILL pid=23820",
           "evidence": [
             "binary: Google's prebuilt litert_lm_advanced_main + 6 .so (gs://litert/binaries/latest/android_arm64/litert_lm/, object dated 2026-09-18, sha256 adac974b…)",
-            "[07:26:50] bundle on device: babb24c5d76bedcbc0b4418e2e6f07f8b92673df481fb4514848542daa50b160 (5039124912 B, push 112.1 s) = Mac",
-            "one attempt by rule (--backend=gpu, text prompt 'What is the capital of France? Answer in one sentence.'); a 2-second sampler stops the process when MemAvailable falls under 400,000 kB",
+            "[07:26:50] bundle on device: babb24c5d76bedcbc0b4418e2e6f07f8b92673df481fb4514848542daa50b160 (5039124912 B) = Mac",
+            "one attempt by rule (--backend=gpu, text prompt 'What is the capital of France? Answer in one sentence.'); the sampler was set to run every 2 seconds and stop the process below its 400,000 kB threshold.",
             "VERBOSE: Replacing 1586 out of 1586 node(s) with delegate (LITERT_CL) node, yielding 1 partitions for subgraph 0 (prefill_1024).",
             "W0000 00:00:1791930415.470695   23820 gpu_model_builder.cc:4455] Weights preparation on Gpu is disabled for PowerVR, Broadcom, Mali GPUs and non-OpenCL/WebGPU/Metal backends.",
-            "[07:27:51] prompt_1 done: rc(adb)=0 EXIT=143 wall 55.7 s",
-            "GUARD_KILL avail=316676 pid=23820"
+            "[07:27:51] prompt_1 done: rc(adb)=0 EXIT=143",
+            "GUARD_KILL pid=23820"
           ],
           "failure_class": "memory_cap_exceeded",
           "full_delegation": null,
@@ -309,14 +309,14 @@
           "max_abs_diff": null,
           "max_rel_diff": null,
           "metrics": {
-            "memavail_at_start_kib": 4016480.0,
-            "memavail_min_kib": 316676.0,
+            "memavail_at_start_kib": null,
+            "memavail_min_kib": null,
             "sampler_samples": 22.0,
-            "seconds_to_stop": 55.7,
+            "seconds_to_stop": null,
             "signatures_compiled": 1.0,
-            "uptime_after_s": 106053.91,
-            "uptime_before_s": 105994.05,
-            "vmhwm_kib": 505836.0
+            "uptime_after_s": null,
+            "uptime_before_s": null,
+            "vmhwm_kib": null
           },
           "output_match": null,
           "peak_mem_mb": null,
@@ -347,7 +347,7 @@
     "Tool calling is not wired: a tool does not change the prompt (533 tokens with or without one) and a `tool` message raises INVALID_ARGUMENT: No token IDs found; an app has to put tool definitions and results into the user text (card L71).",
     "Engine reuse: one Engine can serve one conversation after another (the second conversation gave the same replies as a fresh Engine in 3 of 3 runs, Mac GPU; KV cache only, no recurrent state) (card L71).",
     "Galaxy S26 GPU: measured warm — each benchmark started at thermal status 3 (skin 45 °C) with the GPU clock ceiling at 1300 MHz, and the ceiling fell to 282 MHz inside the runs; MemAvailable stayed above 864,440 kB. No CPU row on either phone (by peak-memory arithmetic, the file is above the S26's 11.66 GB and the Pixel 8a's 7.94 GB) (card L84-L93).",
-    "Pixel 8a GPU: the one try was stopped by a memory limit (a run ends at the first MemAvailable reading under 400,000 kB; here 316,676 kB, 56 s after the start, after prefill_1024 had been delegated 1586/1586 to LITERT_CL; the runtime prepares weights on the CPU side for Mali GPUs) (card L32, L93).",
+    "Pixel 8a GPU: the one try was stopped by a memory limit (after prefill_1024 had been delegated 1586/1586 to LITERT_CL; the runtime prepares weights on the CPU side for Mali GPUs) (card L32, L93).",
     "iOS not measured: the main weights section is 4,488,362,336 bytes (4.18 GiB), over 2 GiB (card L37).",
     "Accuracy: GSM8K n=100 (greedy, at most 1024 output tokens, fresh process per question, Mac GPU): bf16 95 / int4 96 — three questions differ (one right only in bf16, two only in the int4 file); the int4 file is 41.7 % smaller than the int8 file (card L28, L47-L55).",
     "Mac CPU: without --cache, `run` writes a compiled-weights cache next to the model (4.49 GB for this file); the int4 file is the faster file on both GPUs measured, the int8 file on the Mac CPU (card L37, L67)."

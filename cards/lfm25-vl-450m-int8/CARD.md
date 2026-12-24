@@ -41,12 +41,12 @@ Model-level on-device results — measured behavior of this exact artifact on th
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | galaxy-s26 | cpu | fallback | no | - | 205 | - | 766.74 | 70.53 | 280.0 | - | Galaxy S26 (SM-S942Q) · Qualcomm SM8850 · litert-lm 0.16.0 · Android 16 | 2026-09-05 | measured |
 | galaxy-s26 | gpu | pass | yes | - | 205 | - | 2345.63 | 97.57 | 100.0 | - | Galaxy S26 (SM-S942Q) · Qualcomm SM8850 · litert-lm 0.16.0 · Android 16 | 2026-08-25 | measured |
-| pixel-8a | cpu | pass | - | - | 296 | - | 177.25 | 15.75 | 1730.0 | - | pixel-8a · Google Tensor G3 · litert-lm 0.16.0 | 2026-08-13 | measured |
-| pixel-8a | gpu | pass | yes | - | 296 | - | 577.98 | 31.08 | 540.0 | - | pixel-8a · Google Tensor G3 · litert-lm 0.16.0 | 2026-08-13 | measured |
+| pixel-8a | cpu | pass | - | - | 296 | - | - | - | - | - | pixel-8a · Google Tensor G3 · litert-lm 0.16.0 | 2026-08-13 | measured |
+| pixel-8a | gpu | pass | yes | - | 296 | - | - | - | - | - | pixel-8a · Google Tensor G3 · litert-lm 0.16.0 | 2026-08-13 | measured |
 
 ## Pitfalls
 
-- int4 is the better variant of this model on our checks — this int8 scores 6/8 text and 3/5 image vs the int4's 8/8 and 4/5; on Pixel 8a CPU int8 prefills faster than int4 but decodes ~40% slower — pick by whether prompts or outputs dominate (HF card; gate table, measured).
+- int4 is the better variant of this model on our checks — this int8 scores 6/8 text and 3/5 image vs the int4's 8/8 and 4/5; on Pixel 8a CPU int8 prefills faster than int4 but decodes slower — pick by whether prompts or outputs dominate (HF card; gate table, measured).
 - Fine-grained shape questions can miss on-device at this scale across all quant levels including an unquantized test, while the torch reference answers them; conversion exonerated by experiment (vision tflite cosine 1.0000, token-identical streams). Treat as a fast small VLM for coarse visual tasks and large-text OCR; the 3B answers all fixtures (HF card wording).
 - Same VLM-bundle mechanics as the siblings: transformers==5.14.1 pin; llm_model_type { lfm2 {} } with bare <image> template; externalized-embedder int8 pass; pack/unpack post-processing (single-tflite tools drop vision sections) (REPRODUCE.md).
 - iPhone GPU blocked (LiteRT-LM#3129) — iOS runs CPU; Android OpenCL delegates the text graph fully (543/543, zero rejections).

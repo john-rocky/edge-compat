@@ -258,11 +258,11 @@
   },
   "pitfalls": [
     "Three signatures: encode (log-mel [1,80,500] -> [1,1024,63]) + decode (4-token stateless prefix; N=4 matches the official parakeet-tdt-0.6b-v3 stateful layout) + decode_1 (single-step, LSTM h/c carried between calls; logits [1,63,64,3078] = 3072 tokens + blank 3072 + 5 durations). 80 mel bins (v3 uses 128); NeMo preprocessing: preemph 0.97, n_fft 512, win 25 ms, hop 10 ms, per-feature norm (measured; HF card).",
-    "This i8 variant FAILS GPU compile on Mali (Pixel 8a): ML Drift 'Unable to parse bc coord for BATCH axis', litert 2.1.3 and 2.1.5; the f32 file compiles and runs on the same GPU. On Mali devices run i8 on CPU (verified: encode 1157 ms, decode 380 ms/call) (measured 2026-08-13).",
+    "This i8 variant FAILS GPU compile on Mali (Pixel 8a): ML Drift 'Unable to parse bc coord for BATCH axis', litert 2.1.3 and 2.1.5; the f32 file compiles and runs on the same GPU. On Mali devices run i8 on CPU (verified) (measured 2026-08-13).",
     "i8 fidelity vs the fp32/NeMo output: 14/28 five-second windows identical, joined CER 6.1% on a 137 s CC0 test read; the f32 variant is exact (28/28, CER 0.0) (measured).",
     "NeMo trap for anyone re-deriving references: model.transcribe() leaves decoder/joint in training mode (dropout on) — compute reference tensors before transcribe(), or re-.eval() after (measured; caused a false parity failure).",
     "tokenizer.json in the repo is converted from the NeMo SentencePiece model (nvidia repo ships only the .nemo); decode parity vs SentencePiece verified on 200 random id sequences + real text (measured).",
-    "Stateful speed (measured 2026-08-13): Pixel 8a GPU compile 7.6 s, decode 16 ms, decode_1 8 ms per call — a 5 s window drops from ~2.1 s (stateless file) to ~0.45 s; the 28-window desktop sweep runs 6x faster (18.2 s -> 3.0 s).",
+    "Stateful speed (measured 2026-08-13): the stateful file runs a 5 s window faster than the stateless file on the Pixel 8a GPU; the 28-window desktop sweep runs 6x faster (18.2 s -> 3.0 s).",
     "The litert-samples TdtDecoder.kt stateful path has two decoding bugs (state adoption on blank steps; decode->decode_1 switch one token early) that cost accuracy (16/28 windows vs NeMo). With corrected RNN-T semantics this stateful lineage reproduces NeMo 28/28 f32 (CER 0.0000). Fix proposed as litert-samples#278; until merged prefer the stateless files with the stock app (measured; HF card 'Stateful decoding' section)."
   ],
   "schema_version": "1.2"

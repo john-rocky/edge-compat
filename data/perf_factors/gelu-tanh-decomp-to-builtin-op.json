@@ -25,7 +25,7 @@
  },
  "factor": 2.05,
  "scope": "one real model (DINOv2-S, T=1025, d=384, 12 blocks) plus the matched synthetic probe family; MLP tensors [1,T,1536]",
- "notes": "This swap alone flipped DINOv2-S from losing 0.63x to winning 1.32x vs the GPU. 2026-08-28: builtin GELU op also compiles and runs on Mali (Pixel 8a, LiteRT 2.2.0, 198.8 ms GPU) - the Mali-era 'GELU must be rewritten' ban is gone at this runtime. GELU(approximate=True) build: 38.5 ms NPU (c0_ab_tanhop.log).",
+ "notes": "This swap alone flipped DINOv2-S from losing 0.63x to winning 1.32x vs the GPU. 2026-08-28: builtin GELU op also compiles and runs on Mali (Pixel 8a, LiteRT 2.2.0) - the Mali-era 'GELU must be rewritten' ban is gone at this runtime. GELU(approximate=True) build: 38.5 ms NPU.",
  "schema_version": "1.0",
  "provenance": "measured"
 }

@@ -24,7 +24,7 @@
       "error": null,
       "evidence": [
         "Harness: the test app (LiteRT 2.2.0 Kotlin CompiledModel) driven by a benchmark script in generic mode, one cold process per run, the rows pushed as raw tensors (the host fp16 token-table lookup done on the Mac before the push)",
-        "run (2026-10-31): rows file vela_scifact_L64.json, 300 rows, 0 non-finite, compile 1521.7 ms, warm median write + run + read 55.27 ms, ready: clean; rested 295s since 02:52:25; front com.google.android.apps.weather (a system app: left alone); \"sha256 vela_L64_embeds_fp16.tflite phone=d2c473a7de08955e… MATCH\"; delegation: Replacing 1689 out of 1689 node(s) with delegate (LITERT_CL) node, yielding 1 partitions for subgraph 0 (main).",
+        "run (2026-10-31): rows file vela_scifact_L64.json, 300 rows, 0 non-finite; ready: clean; front com.google.android.apps.weather (a system app: left alone); \"sha256 vela_L64_embeds_fp16.tflite phone=d2c473a7de08955e… MATCH\"; delegation: Replacing 1689 out of 1689 node(s) with delegate (LITERT_CL) node, yielding 1 partitions for subgraph 0 (main).",
         "the pass bar, set before any number: SciFact (mteb/scifact revision d56462d0, CC BY-NC 2.0: 300 test queries over the corpus) embedded on the phone in the four window files together, nDCG@10 and recall@10 each >= the publisher's stack in fp32 (sentence-transformers, the same texts) − 0.005; scored on the Mac: {\"ndcg_ge_ref_minus_0p005\": true, \"recall_ge_ref_minus_0p005\": true, \"verdict\": \"PASS\"}; the verdict belongs to the four files together, so output_match stays null"
       ],
       "failure_class": null,
@@ -34,9 +34,9 @@
       "max_abs_diff": null,
       "max_rel_diff": null,
       "metrics": {
-        "leg1_compile_ms": 1521.7,
+        "leg1_compile_ms": null,
         "leg1_rows": 300.0,
-        "leg1_warm_median_write_run_read_ms": 55.274,
+        "leg1_warm_median_write_run_read_ms": null,
         "legs": 1.0,
         "nonfinite_rows": 0.0,
         "pipeline_row_cos_min": 0.995571,
@@ -79,7 +79,7 @@
       "error": null,
       "evidence": [
         "Harness: the test app (LiteRT 2.2.0 Kotlin CompiledModel) driven by a benchmark script in generic mode, one cold process per run, the rows pushed as raw tensors (the host fp16 token-table lookup done on the Mac before the push)",
-        "run (2026-10-31): rows file vela_scifact_L64.json, 300 rows, 0 non-finite, compile 4475.0 ms, warm median write + run + read 53.66 ms, ready: check run, not waited for clean (thermal 2, cap policy0:955000/1704000 policy4:712000/2367000 policy8:880000/2914000 , gpu_cooling 0); rested 14s since 04:09:40; front com.google.android.apps.weather (a system app: left alone); \"sha256 vela_L64_embeds_fp16.tflite phone=d2c473a7de08955e… MATCH\"; delegation: Replacing 1689 out of 1689 node(s) with delegate (LITERT_CL) node, yielding 1 partitions for subgraph 0 (main).",
+        "run (2026-10-31): rows file vela_scifact_L64.json, 300 rows, 0 non-finite; ready: check run, not waited for clean; front com.google.android.apps.weather (a system app: left alone); \"sha256 vela_L64_embeds_fp16.tflite phone=d2c473a7de08955e… MATCH\"; delegation: Replacing 1689 out of 1689 node(s) with delegate (LITERT_CL) node, yielding 1 partitions for subgraph 0 (main).",
         "the pass bar, set before any number: SciFact (mteb/scifact revision d56462d0, CC BY-NC 2.0: 300 test queries over the corpus) embedded on the phone in the four window files together, nDCG@10 and recall@10 each >= the publisher's stack in fp32 (sentence-transformers, the same texts) − 0.005; scored on the Mac: {\"ndcg_ge_ref_minus_0p005\": true, \"recall_ge_ref_minus_0p005\": true, \"verdict\": \"PASS\"}; the verdict belongs to the four files together, so output_match stays null"
       ],
       "failure_class": null,
@@ -89,9 +89,9 @@
       "max_abs_diff": null,
       "max_rel_diff": null,
       "metrics": {
-        "leg1_compile_ms": 4475.0,
+        "leg1_compile_ms": null,
         "leg1_rows": 300.0,
-        "leg1_warm_median_write_run_read_ms": 53.658,
+        "leg1_warm_median_write_run_read_ms": null,
         "legs": 1.0,
         "nonfinite_rows": 0.0,
         "pipeline_row_cos_min": 0.998766,

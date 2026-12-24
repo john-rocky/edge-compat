@@ -42,7 +42,7 @@ Model-level on-device results — measured behavior of this exact artifact on th
 | galaxy-s26 | cpu | fallback | no | - | sig:Android library (hfmodels-android samples/chat ChatDeviceCheck, debug build); one conversation, 'What is 17 + 25? Answer briefly.' (expect '42') | - | - | - | - | - | Galaxy S26 (SM-S942Q) · Qualcomm SM8850 · litert-lm 0.16.1 · Android 16 (BP4A.251205.006.S942QOPS1AZH9) | 2026-10-22 | measured |
 | galaxy-s26 | cpu | fallback | no | - | 1024 | - | 83.025 | 5.0625 | 12600.0 | 5852.553 | Galaxy S26 (SM-S942Q) · Qualcomm SM8850 · litert-lm 0.18.0 · Android 16 (BP4A.251205.006) | 2026-10-22 | measured |
 | mac-studio-m4-max | cpu | pass | - | - | 1024 | - | 302.035 | 15.7 | 3528.2 | 22533.094 | Mac Studio (M4 Max, Mac16,9) · Apple M4 Max · litert-lm 0.18.0 · macOS 27.0 | 2026-10-22 | measured |
-| pixel-8a | cpu | fallback | no | - | 1024 | - | 12.54 | 1.18 | 83930.0 | 4932.665 | Pixel 8a · Google Tensor G3 · litert-lm 0.18.0 · Android 16 (CP1A.260505.005) | 2026-10-22 | measured |
+| pixel-8a | cpu | fallback | no | - | 1024 | - | - | - | - | - | Pixel 8a · Google Tensor G3 · litert-lm 0.18.0 · Android 16 (CP1A.260505.005) | 2026-10-22 | measured |
 
 ## Pitfalls
 

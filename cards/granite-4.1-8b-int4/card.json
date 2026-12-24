@@ -293,15 +293,15 @@
             "soc": "Tensor G3",
             "vendor_sdk": null
           },
-          "error": "GUARD_KILL avail=327604 pid=13150",
+          "error": "GUARD_KILL pid=13150",
           "evidence": [
             "binary: Google's prebuilt litert_lm_advanced_main + 6 .so (gs://litert/binaries/latest/android_arm64/litert_lm/, object dated 2026-09-18, sha256 adac974b…)",
-            "[11:25:21] bundle on device: 7de1d77fb951572d12b8b17984d6418909b841e582d1df7866c5d08b3920ea60 (5151986096 B, push 115.0 s) = Mac",
-            "one attempt by rule (--backend=gpu, text prompt 'What is the capital of France? Answer in one sentence.'); a 2-second sampler stops the process when MemAvailable falls under 400,000 kB",
+            "[11:25:21] bundle on device: 7de1d77fb951572d12b8b17984d6418909b841e582d1df7866c5d08b3920ea60 (5151986096 B) = Mac",
+            "one attempt by rule (--backend=gpu, text prompt 'What is the capital of France? Answer in one sentence.'); the sampler was set to run every 2 seconds and stop the process below its 400,000 kB threshold.",
             "VERBOSE: Replacing 1860 out of 1860 node(s) with delegate (LITERT_CL) node, yielding 1 partitions for subgraph 0 (prefill_1024).",
             "W0000 00:00:1791944725.928400   13150 gpu_model_builder.cc:4455] Weights preparation on Gpu is disabled for PowerVR, Broadcom, Mali GPUs and non-OpenCL/WebGPU/Metal backends.",
-            "[11:26:21] prompt_1 done: rc(adb)=0 EXIT=143 wall 55.3 s",
-            "GUARD_KILL avail=327604 pid=13150"
+            "[11:26:21] prompt_1 done: rc(adb)=0 EXIT=143",
+            "GUARD_KILL pid=13150"
           ],
           "failure_class": "memory_cap_exceeded",
           "full_delegation": null,
@@ -310,12 +310,12 @@
           "max_abs_diff": null,
           "max_rel_diff": null,
           "metrics": {
-            "memavail_at_start_kib": 4105436.0,
-            "memavail_min_kib": 327604.0,
+            "memavail_at_start_kib": null,
+            "memavail_min_kib": null,
             "sampler_samples": 22.0,
-            "seconds_to_stop": 55.3,
+            "seconds_to_stop": null,
             "signatures_compiled": 1.0,
-            "vmhwm_kib": 510812.0
+            "vmhwm_kib": null
           },
           "output_match": null,
           "peak_mem_mb": null,
@@ -344,7 +344,7 @@
     "Conversation preface with tools and no messages: LiteRT-LM renders the chat template with an empty message list, and the template reads messages[0] without checking that the list is non-empty, so the render fails with 'Failed to apply template: undefined value' when the preface is prefilled at creation (prefillPrefaceOnInit, default false; creating the conversation fails) and in the preface render (renderPrefaceIntoString and its C++ and C API forms); the same with extra context (such as enable_thinking) and no messages, and in the preface render with an empty preface (run in the runtime on one Qwen3 template; the other templates rendered with minijinja 2.14 and jinja2); read in the source of LiteRT-LM 0.17.0, 0.18.1 and main, measured with the 0.18.1 PyPI package through its C API on these files' template text; the default path, where the first message is rendered with the preface, is not affected (the 0.18.1 Python API and CLI expose neither the flag nor the preface render); a system message or any initial message in the conversation config avoids it (card L102).",
     "Tool calls come back as text: the model writes <tool_call>{\"name\": ..., \"arguments\": ...}</tool_call> and the app has to parse it (the bundle's generic model type has no tool-call parser) (card L70).",
     "Galaxy S26 GPU figures are warm-phone figures: both benchmark runs started at thermal status 3 (skin 45 C) and the GPU clock ceiling fell from 1300 to 342 MHz inside the runs (80 of 84 and 83 of 85 clock samples below 1300 MHz) (card L90).",
-    "Pixel 8a: the one GPU try was stopped by a memory limit (MemAvailable 327,604 kB, 55 s after the start, after prefill_1024 had been delegated 1860/1860 to LITERT_CL; the runtime prepares weights on the CPU side for Mali GPUs). No CPU row on either phone (by peak-memory arithmetic, the file is above both phones' RAM) (card L92).",
+    "Pixel 8a: the one GPU try was stopped by a memory limit (after prefill_1024 had been delegated 1860/1860 to LITERT_CL; the runtime prepares weights on the CPU side for Mali GPUs). No CPU row on either phone (by peak-memory arithmetic, the file is above both phones' RAM) (card L92).",
     "iOS not measured: the main weights section is 4,731,041,056 bytes, over 2 GiB (card L36).",
     "Accuracy: GSM8K n=100 (greedy, at most 1024 output tokens, fresh process per question, Mac GPU): bf16 96 / int4 93 — three questions differ, all right only in bf16 (card L46-L54).",
     "Mac backend choice: on the Mac CPU the int8 file is faster (its prefill is twice int4's); on both GPUs measured the int4 file is faster (card L36)."

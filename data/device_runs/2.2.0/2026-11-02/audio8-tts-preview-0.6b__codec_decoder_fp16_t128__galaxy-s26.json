@@ -29,7 +29,7 @@
         "Verdict FAIL; (c) FAIL (the program-cache run has no timed rounds and was not ASR / UTMOS22-scored)",
         "The program-cache route (--cache-dir + serialize_program_cache=true) left an empty cache dir on both phones with this runner, so the cached run was skipped",
         "Run 2026-11-02 00:24:14 – 2026-11-02 00:24:21, ready check `check run, not waited for clean (thermal 2, cap none, kgsl_pwrlevel 4); rested 25s since 00:23:48`",
-        "thread count corrected 2026-11-08: this runner build passed --cpu-threads under the CPU option name \"cpu_options\"; LiteRT 2.2.0 and 2.3.2 read the name \"xnnpack\" and drop an option under another name without an error, so the CPU work of this run ran on one thread. Read on 2026-11-08: the same runner binaries with the same library (libLiteRt.so 97355a36…) ran one thread on the same two phones (/proc/<pid>/task, CPU time over wall time 0.99), and the fixed runner on four threads gave the same outputs."
+        "thread count corrected 2026-11-08: this runner build passed --cpu-threads under the CPU option name \"cpu_options\"; LiteRT 2.2.0 and 2.3.2 read the name \"xnnpack\" and drop an option under another name without an error, so the CPU work of this run ran on one thread. Read on 2026-11-08: the same runner binaries with the same library (libLiteRt.so 97355a36…) ran on both phones. `/proc/<pid>/task` showed one thread on both phones. The Galaxy S26 CPU-to-wall-time ratio was 0.99. The fixed runner on four threads gave the same outputs."
       ],
       "failure_class": "silent-miscompute",
       "full_delegation": false,

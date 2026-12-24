@@ -43,8 +43,8 @@ Model-level on-device results — measured behavior of this exact artifact on th
 | galaxy-s26 | gpu | pass | yes | - | 321 | - | 895.06 | 36.46 | 390.0 | - | Galaxy S26 (SM-S942Q) · Qualcomm SM8850 · litert-lm 0.16.0 · Android 16 | 2026-09-02 | measured |
 | mac-studio-m4-max | cpu | pass | - | - | - | - | 1029.39 | 47.05 | 529.7 | - | Mac Studio (M4 Max) · litert-lm 0.16.0 | 2026-09-02 | measured |
 | mac-studio-m4-max | gpu | pass | - | - | - | - | 5722.09 | 197.1 | 58.2 | - | Mac Studio (M4 Max) · litert-lm 0.16.0 | 2026-09-02 | measured |
-| pixel-8a | cpu | fallback | no | - | 321 | - | 73.34 | 8.78 | 4490.0 | - | Pixel 8a · Tensor G3 · litert-lm 0.16.0 · Android 16 | 2026-09-05 | measured |
-| pixel-8a | gpu | pass | yes | - | 321 | - | 297.4 | 16.79 | 1140.0 | - | Pixel 8a · Tensor G3 · litert-lm 0.16.0 · Android 16 | 2026-09-05 | measured |
+| pixel-8a | cpu | fallback | no | - | 321 | - | - | - | - | - | Pixel 8a · Tensor G3 · litert-lm 0.16.0 · Android 16 | 2026-09-05 | measured |
+| pixel-8a | gpu | pass | yes | - | 321 | - | - | - | - | - | Pixel 8a · Tensor G3 · litert-lm 0.16.0 · Android 16 | 2026-09-05 | measured |
 
 ## Pitfalls
 

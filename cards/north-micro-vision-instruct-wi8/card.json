@@ -132,7 +132,7 @@
           "accelerator": "gpu",
           "context_length": null,
           "date": "2026-08-19",
-          "decode_tokens_per_s": 4.3,
+          "decode_tokens_per_s": null,
           "delegated_ops": 1380,
           "env": {
             "device": "Pixel 8a",
@@ -147,8 +147,7 @@
             "VERBOSE: Replacing 1380 out of 1380 node(s) with delegate (LITERT_CL) node, yielding 1 partitions for subgraph 0 (prefill_128).",
             "VERBOSE: Replacing 1380 out of 1380 node(s) with delegate (LITERT_CL) node, yielding 1 partitions for subgraph 1 (prefill_512).",
             "VERBOSE: Replacing 1380 out of 1380 node(s) with delegate (LITERT_CL) node, yielding 1 partitions for subgraph 2 (prefill_1024).",
-            "VERBOSE: Replacing 1204 out of 1204 node(s) with delegate (LITERT_CL) node, yielding 1 partitions for subgraph 3 (decode).",
-            "results block: prefill=124.19 decode=4.3 tokens/s"
+            "VERBOSE: Replacing 1204 out of 1204 node(s) with delegate (LITERT_CL) node, yielding 1 partitions for subgraph 3 (decode)."
           ],
           "failure_class": null,
           "full_delegation": true,
@@ -158,16 +157,16 @@
           "max_rel_diff": null,
           "metrics": {
             "decode_tokens": 29.0,
-            "init_s": 40.36799,
+            "init_s": null,
             "prefill_tokens": 271.0
           },
           "output_match": null,
           "peak_mem_mb": null,
-          "prefill_tokens_per_s": 124.19,
+          "prefill_tokens_per_s": null,
           "provenance": "measured",
           "runs": true,
           "total_ops": 1380,
-          "ttft_ms": 2410.0
+          "ttft_ms": null
         },
         "source": "data/device_runs/0.16.1/2026-08-19/north-micro-vision-instruct-wi8__pixel-8a.json"
       }
@@ -184,7 +183,7 @@
     "fast_vlm carries ONE image embedding; this model's three DeepStack vision embeddings (HF injects them after decoder layers 0/1/2) are folded into it in the adapter. Exactly representable (corr 1.0), but greedy-exact parity with the released model is not achievable — gate on teacher-forced top-1 (0.96 fold / 0.93 fold+1-D) and generation reading.",
     "The decoder is re-hosted as Cohere2ForCausalLM with its rope patched to the checkpoint's Llama-style half-split layout; stock Cohere2 rope lowers to BROADCAST_TO + a 5-D CONCATENATION that the GPU delegate rejects.",
     "Mali OpenCL fp16 decoder answers image turns as if blind (echoes the question) while text-only is perfect — fp16 accumulation overflows at the 256 image-token positions; the bundle declares prefer_activation_type=fp32_fp16 on the decoder section, which fixes it without runtime flags (measured Pixel 8a 2026-08-19).",
-    "fp16 vision encoder compiled on Mali OpenCL hard-reboots the phone (twice, same stage); vision ships int8. Decoder on the CPU of an 8 GB phone pages against the 2.5 GB decoder (0.6 tok/s) — run the decoder on the GPU.",
+    "fp16 vision encoder compiled on Mali OpenCL hard-reboots the phone (twice, same stage); vision ships int8. Decoder on the CPU of an 8 GB phone pages against the 2.5 GB decoder — run the decoder on the GPU.",
     "Tokenizer: the HF tokenizer.json is bundled; the sentencepiece conversion crashes on null-byte pieces and splits digits differently from Cohere's per-digit pre-tokenizer.",
     "Runtime contract: 1-D positions replace M-RoPE — 2-D table cross-cell questions and digit-dense OCR degrade; describe/VQA/spatial preserved (HF card note)."
   ],

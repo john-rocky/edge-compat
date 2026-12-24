@@ -24,12 +24,11 @@
       "error": null,
       "evidence": [
         "Harness: the sample app eg2-transcribe (github.com/john-rocky/eg2-transcribe android/, debug APK app-debug-r4.apk sha256 036a819d…, build 15 = commit a48eb0f, LiteRT 2.2.0 Kotlin CompiledModel), encoder eg2_audio_f16safe_fp16w_w30.tflite + reader v1 reader_w30.tflite (pushed with size checks), Pixel 8a run 2026-10-14 09:56:21–10:12:19; the 20 fixtures with the CPU encoder and reader.",
-        "the 20 fixture utterances of reader/fixtures (one dir run): transcripts equal to reader/RELEASE.md 20 / 20, token labels 5036 / 5036 = torch.",
-        "latency_p50_ms = the run's median call (write + run + read) of this graph per window; output_match = soft tokens vs the float32 reference at min cos >= 0.99 per fixture; max_abs_diff null."
+        "the 20 fixture utterances of reader/fixtures (one dir run): transcripts equal to reader/RELEASE.md 20 / 20, token labels 5036 / 5036 = torch."
       ],
       "failure_class": null,
       "full_delegation": null,
-      "latency_p50_ms": 3601.4492005,
+      "latency_p50_ms": null,
       "loads": true,
       "max_abs_diff": null,
       "max_rel_diff": null,
@@ -38,11 +37,11 @@
         "fixtures": 20.0,
         "labels_compared": 5036.0,
         "labels_equal_torch": 5036.0,
-        "per_fixture_median_ms_max": 4583.279177,
-        "per_fixture_median_ms_min": 3384.052736,
-        "thermal_status": 0.0,
+        "per_fixture_median_ms_max": null,
+        "per_fixture_median_ms_min": null,
+        "thermal_status": null,
         "transcripts_equal_release": 20.0,
-        "vmhwm_kb": 4107956.0
+        "vmhwm_kb": null
       },
       "output_match": true,
       "peak_mem_mb": null,
@@ -71,29 +70,28 @@
       "error": null,
       "evidence": [
         "Harness: the sample app eg2-transcribe (github.com/john-rocky/eg2-transcribe android/, debug APK app-debug-r4.apk sha256 036a819d…, build 15 = commit a48eb0f, LiteRT 2.2.0 Kotlin CompiledModel), encoder eg2_audio_f16safe_fp16w_w30.tflite + reader v1 reader_w30.tflite (pushed with size checks), Pixel 8a run 2026-10-14 09:56:21–10:12:19; the 54 min recording, GPU FP32 encoder and reader.",
-        "54 min 17 s LibriVox clip (52,119,092 samples read in full): WER 5.784 % (572 / 9889) vs the Mac torch path 5.784 % (delta 0.0 pt), labels 81436 / 81436 = torch; transcribe 276.8 s (11.8x real time; file read apart), median per 30 s window encoder 1401.3 ms + reader 839.1 ms.",
-        "latency_p50_ms = the run's median call (write + run + read) of this graph per window; output_match = soft tokens vs the float32 reference at min cos >= 0.99 per fixture; max_abs_diff null."
+        "54 min 17 s LibriVox clip (52,119,092 samples read in full): WER 5.784 % (572 / 9889) vs the Mac torch path 5.784 % (delta 0.0 pt), labels 81436 / 81436 = torch."
       ],
       "failure_class": null,
       "full_delegation": null,
-      "latency_p50_ms": 1401.288575,
+      "latency_p50_ms": null,
       "loads": true,
       "max_abs_diff": null,
       "max_rel_diff": null,
       "metrics": {
         "delta_pt": 0.0,
-        "encoder_median_ms_per_window": 1401.288575,
+        "encoder_median_ms_per_window": null,
         "labels_compared": 81436.0,
         "labels_equal_torch": 81436.0,
-        "reader_median_ms_per_window": 839.115967,
+        "reader_median_ms_per_window": null,
         "ref_words": 9889.0,
-        "thermal_status": 2.0,
+        "thermal_status": null,
         "torch_path_wer": 0.05784204671857619,
-        "transcribe_ms": 276815.060845,
-        "vmhwm_kb": 4478456.0,
+        "transcribe_ms": null,
+        "vmhwm_kb": null,
         "wer": 0.05784204671857619,
         "wer_errors": 572.0,
-        "x_real_time": 11.767579553137011
+        "x_real_time": null
       },
       "output_match": null,
       "peak_mem_mb": null,
@@ -122,12 +120,11 @@
       "error": null,
       "evidence": [
         "Harness: the sample app eg2-transcribe (github.com/john-rocky/eg2-transcribe android/, debug APK app-debug-r4.apk sha256 036a819d…, build 15 = commit a48eb0f, LiteRT 2.2.0 Kotlin CompiledModel), encoder eg2_audio_f16safe_fp16w_w30.tflite + reader v1 reader_w30.tflite (pushed with size checks), Pixel 8a run 2026-10-14 10:12:33–10:14:54; the 20 fixtures with the GPU FP32 encoder and reader.",
-        "the 20 fixture utterances of reader/fixtures (one dir run): transcripts equal to reader/RELEASE.md 20 / 20, token labels 5036 / 5036 = torch.",
-        "latency_p50_ms = the run's median call (write + run + read) of this graph per window; output_match = soft tokens vs the float32 reference at min cos >= 0.99 per fixture; max_abs_diff null."
+        "the 20 fixture utterances of reader/fixtures (one dir run): transcripts equal to reader/RELEASE.md 20 / 20, token labels 5036 / 5036 = torch."
       ],
       "failure_class": null,
       "full_delegation": null,
-      "latency_p50_ms": 1129.6054490000001,
+      "latency_p50_ms": null,
       "loads": true,
       "max_abs_diff": null,
       "max_rel_diff": null,
@@ -136,11 +133,11 @@
         "fixtures": 20.0,
         "labels_compared": 5036.0,
         "labels_equal_torch": 5036.0,
-        "per_fixture_median_ms_max": 1302.695639,
-        "per_fixture_median_ms_min": 1095.20459,
-        "thermal_status": 1.0,
+        "per_fixture_median_ms_max": null,
+        "per_fixture_median_ms_min": null,
+        "thermal_status": null,
         "transcripts_equal_release": 20.0,
-        "vmhwm_kb": 5000744.0
+        "vmhwm_kb": null
       },
       "output_match": true,
       "peak_mem_mb": null,

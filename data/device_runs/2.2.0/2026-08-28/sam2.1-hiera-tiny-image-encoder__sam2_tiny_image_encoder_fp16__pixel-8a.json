@@ -21,21 +21,21 @@
       },
       "error": null,
       "evidence": [
-        "npubench sweep row: N=50 median, 1 backend = 1 process, accepted only with thermal NONE->NONE; NPU rows additionally required qnn_partition delegate evidence in logcat (a stock model asked for on the NPU can silently land on XNNPACK and report a CPU number)",
-        "mode=jit thermal=NONE->NONE headroom=0.6795784->0.79495835 attempt=0",
+        "npubench sweep row: N=50 median, 1 backend = 1 process, accepted rows only; NPU rows required qnn_partition delegate evidence in logcat (a stock model asked for on the NPU can silently land on XNNPACK and report a CPU number)",
+        "mode=jit attempt=0",
         "logcat: Replacing 862 out of 862 node(s) with delegate (LITERT_CL) (largest subgraph captured by the driver)"
       ],
       "failure_class": null,
       "full_delegation": true,
-      "latency_p50_ms": 710.441,
+      "latency_p50_ms": null,
       "loads": true,
       "max_abs_diff": null,
       "max_rel_diff": null,
       "metrics": {
         "iterations": 50,
-        "latency_max_ms": 760.537,
-        "latency_min_ms": 658.173,
-        "load_ms": 2565.6
+        "latency_max_ms": null,
+        "latency_min_ms": null,
+        "load_ms": null
       },
       "output_match": null,
       "peak_mem_mb": null,

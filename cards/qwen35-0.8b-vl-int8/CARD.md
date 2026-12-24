@@ -46,8 +46,8 @@ Model-level on-device results — measured behavior of this exact artifact on th
 | iphone-17-pro | gpu | pass | - | - | - | - | 587.81 | 45.71 | 1684.0 | 3930.396 | iPhone 17 Pro · A19-Pro · litert-lm 0.16.0 · iOS 27.0 | 2026-08-28 | measured |
 | mac-studio-m4-max | cpu | pass | - | - | 256 | - | 649.12 | 46.63 | 436.4 | - | Mac Studio (M4 Max) · litert-lm 0.16.0 | 2026-08-28 | measured |
 | mac-studio-m4-max | gpu | pass | - | - | 256 | - | 1890.53 | 126.17 | 154.4 | - | Mac Studio (M4 Max) · litert-lm 0.16.0 | 2026-08-28 | measured |
-| pixel-8a | cpu | fallback | no | - | 207 | - | 148.09 | 15.77 | 1460.0 | - | Pixel 8a · Tensor G3 · litert-lm 0.16.0 · Android 16 | 2026-09-05 | measured |
-| pixel-8a | cpu | fallback | no | - | 256 | - | 212.26 | 19.86 | 1255 | 1567.76 | Pixel 8a · Tensor G3 · litert-lm prebuilt-adac974b · Android 16 | 2026-10-12 | measured |
+| pixel-8a | cpu | fallback | no | - | 207 | - | - | - | - | - | Pixel 8a · Tensor G3 · litert-lm 0.16.0 · Android 16 | 2026-09-05 | measured |
+| pixel-8a | cpu | fallback | no | - | 256 | - | - | - | - | - | Pixel 8a · Tensor G3 · litert-lm prebuilt-adac974b · Android 16 | 2026-10-12 | measured |
 | pixel-8a | gpu | load_failed | - | - | - | - | - | - | - | - | Pixel 8a · Tensor G3 · litert-lm prebuilt-adac974b · Android 16 | 2026-10-12 | measured |
 | raspberry-pi-5 | cpu | pass | - | - | 256 | - | 71.56 | 6.91 | 3805.0 | 2117.0 | Raspberry Pi 5 Model B Rev 1.1 · Broadcom BCM2712 · litert-lm 0.16.1 · Linux-6.18.34+rpt-rpi-2712-aarch64-with-glibc2.41 | 2026-09-01 | measured |
 

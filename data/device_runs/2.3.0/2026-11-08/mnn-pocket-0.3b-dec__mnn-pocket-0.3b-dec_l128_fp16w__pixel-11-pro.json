@@ -30,7 +30,7 @@
         "Extras: rest=5 args=--cpu-threads,6; the build ac2be1d3 passes --cpu-threads to LiteRT (the r5 probes: threads_in_calls_max 4 at --cpu-threads 4)",
         "runner.replacing: VERBOSE: Replacing 2376 out of 2432 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 57 partitions for subgraph 0 (main).",
         "line PASS: 322 questions, same winner 305/305 (not near ties), near ties kept 17/17, max |Δp| 0.00209024, mean |Δp| 0.000194088, control 0.0401, non-finite read-outs 0, winner = the Mac CPU's on the same file 305/305",
-        "Run memory (102 samples): VmHWM_max_kB 1506984 VmSwap_max_kB 0 MemAvailable_min_kB 8833504 kgsl_page_alloc_max_B "
+        "The sampler took 102 samples."
       ],
       "failure_class": null,
       "full_delegation": false,
@@ -41,7 +41,7 @@
       "metrics": {
         "arm_files_passed": 8.0,
         "arm_files_run": 8.0,
-        "compile_ms": 1334.2,
+        "compile_ms": null,
         "line_bar_control_abs_dp": 0.02,
         "line_bar_max_abs_dp": 0.02,
         "line_bar_mean_abs_dp": 0.002,
@@ -59,7 +59,7 @@
         "line_winner_equal_near_tie": 17.0,
         "line_winner_equal_non_near_tie": 305.0,
         "threads": 6.0,
-        "vmhwm_max_kb": 1506984.0
+        "vmhwm_max_kb": null
       },
       "output_match": null,
       "peak_mem_mb": null,

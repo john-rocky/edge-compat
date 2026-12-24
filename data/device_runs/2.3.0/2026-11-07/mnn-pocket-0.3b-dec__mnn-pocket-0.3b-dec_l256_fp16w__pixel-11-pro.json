@@ -30,7 +30,7 @@
         "The build 7e7539e5 asked for 4 threads (cpu_toml \"num_threads = 4\") and its calls ran on threads_in_calls_max 1; the corrected build ac2be1d3 at 4: 4. This run is entered as 1 thread",
         "runner.replacing: VERBOSE: Replacing 2376 out of 2432 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 57 partitions for subgraph 0 (main).",
         "line PASS: 61 questions, same winner 54/54 (not near ties), near ties kept 7/7, max |Δp| 0.000566828, mean |Δp| 0.00014398, control n/a (the file holds no request of the control pair), non-finite read-outs 0, winner = the Mac CPU's on the same file 54/54",
-        "Run memory (35 samples): VmHWM_max_kB 1549864 VmSwap_max_kB 0 MemAvailable_min_kB 8831536 kgsl_page_alloc_max_B "
+        "The sampler took 35 samples."
       ],
       "failure_class": null,
       "full_delegation": false,
@@ -41,7 +41,7 @@
       "metrics": {
         "arm_files_passed": 8.0,
         "arm_files_run": 8.0,
-        "compile_ms": 1223.1,
+        "compile_ms": null,
         "line_bar_control_abs_dp": 0.02,
         "line_bar_max_abs_dp": 0.02,
         "line_bar_mean_abs_dp": 0.002,
@@ -58,7 +58,7 @@
         "line_winner_equal_near_tie": 7.0,
         "line_winner_equal_non_near_tie": 54.0,
         "threads": 1.0,
-        "vmhwm_max_kb": 1549864.0
+        "vmhwm_max_kb": null
       },
       "output_match": null,
       "peak_mem_mb": null,
@@ -92,7 +92,7 @@
         "Device: Pixel 11 Pro 17 CD1A.260905.001.B1",
         "runner.replacing: VERBOSE: Replacing 2432 out of 2432 node(s) with delegate (LITERT_CL) node, yielding 1 partitions for subgraph 0 (main).",
         "line PASS: 61 questions, same winner 54/54 (not near ties), near ties kept 7/7, max |Δp| 0.000565431, mean |Δp| 0.000143722, control n/a (the file holds no request of the control pair), non-finite read-outs 0, winner = the Mac CPU's on the same file 54/54",
-        "Run memory (16 samples): VmHWM_max_kB 2506564 VmSwap_max_kB 0 MemAvailable_min_kB 7950652 kgsl_page_alloc_max_B "
+        "The sampler took 16 samples."
       ],
       "failure_class": null,
       "full_delegation": true,
@@ -103,7 +103,7 @@
       "metrics": {
         "arm_files_passed": 8.0,
         "arm_files_run": 8.0,
-        "compile_ms": 26852.9,
+        "compile_ms": null,
         "line_bar_control_abs_dp": 0.02,
         "line_bar_max_abs_dp": 0.02,
         "line_bar_mean_abs_dp": 0.002,
@@ -119,7 +119,7 @@
         "line_winner_equal_mac_non_near_tie": 54.0,
         "line_winner_equal_near_tie": 7.0,
         "line_winner_equal_non_near_tie": 54.0,
-        "vmhwm_max_kb": 2506564.0
+        "vmhwm_max_kb": null
       },
       "output_match": null,
       "peak_mem_mb": null,

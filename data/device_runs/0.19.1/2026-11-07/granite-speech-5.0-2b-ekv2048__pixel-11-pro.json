@@ -71,7 +71,7 @@
         "xx18_text_equal_mac": 7.0
       },
       "output_match": true,
-      "peak_mem_mb": 2633.9615,
+      "peak_mem_mb": null,
       "prefill_tokens_per_s": null,
       "provenance": "measured",
       "runs": true,
@@ -149,7 +149,7 @@
         "xx18_text_equal_mac": 17.0
       },
       "output_match": true,
-      "peak_mem_mb": 1474.4863,
+      "peak_mem_mb": null,
       "prefill_tokens_per_s": null,
       "provenance": "measured",
       "runs": true,

@@ -29,7 +29,7 @@
         "A timing run with 3 fixtures (clean; rested 144s since 00:40:38); its outputs equal the Mac CPU's byte for byte (max |d| 0.0); only 2 of the scored utterances are in this run, so no bar_pass",
         "Run 2026-11-02 00:43:03 – 2026-11-02 00:43:38, ready check `clean; rested 144s since 00:40:38`",
         "`3710.1 ms (8; capped during the timed calls); 3113.0 ms (5; clean check, first call 2894.0)`",
-        "thread count corrected 2026-11-08: this runner build passed --cpu-threads under the CPU option name \"cpu_options\"; LiteRT 2.2.0 and 2.3.2 read the name \"xnnpack\" and drop an option under another name without an error, so the CPU work of this run ran on one thread. Read on 2026-11-08: the same runner binaries with the same library (libLiteRt.so 97355a36…) ran one thread on the same two phones (/proc/<pid>/task, CPU time over wall time 0.99), and the fixed runner on four threads gave the same outputs."
+        "thread count corrected 2026-11-08: this runner build passed --cpu-threads under the CPU option name \"cpu_options\"; LiteRT 2.2.0 and 2.3.2 read the name \"xnnpack\" and drop an option under another name without an error, so the CPU work of this run ran on one thread. Read on 2026-11-08: the same runner binaries with the same library (libLiteRt.so 97355a36…) ran on both phones. `/proc/<pid>/task` showed one thread on both phones. The Galaxy S26 CPU-to-wall-time ratio was 0.99. The fixed runner on four threads gave the same outputs."
       ],
       "failure_class": null,
       "full_delegation": false,

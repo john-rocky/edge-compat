@@ -41,8 +41,8 @@ Model-level on-device results — measured behavior of this exact artifact on th
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | galaxy-s26 | cpu | fallback | no | - | 223 | - | 106.0 | 29.73 | 2140.0 | - | Galaxy S26 (SM-S942Q) · Qualcomm SM8850 · litert-lm 0.16.0 · Android 16 | 2026-09-05 | measured |
 | galaxy-s26 | gpu | pass | yes | - | 223 | - | 205.89 | 10.07 | 1180.0 | - | Galaxy S26 (SM-S942Q) · Qualcomm SM8850 · litert-lm 0.16.0 · Android 16 | 2026-08-24 | measured |
-| pixel-8a | cpu | pass | - | - | 38 | - | 16.09 | 12.57 | 2440.0 | - | Pixel 8a · Tensor G3 · litert-lm 0.16.0 | 2026-08-19 | measured |
-| pixel-8a | gpu | pass | yes | - | 38 | - | 83.7 | 12.0 | 540.0 | - | Pixel 8a · Tensor G3 · litert-lm 0.16.0 | 2026-08-19 | measured |
+| pixel-8a | cpu | pass | - | - | 38 | - | - | - | - | - | Pixel 8a · Tensor G3 · litert-lm 0.16.0 | 2026-08-19 | measured |
+| pixel-8a | gpu | pass | yes | - | 38 | - | - | - | - | - | Pixel 8a · Tensor G3 · litert-lm 0.16.0 | 2026-08-19 | measured |
 | raspberry-pi-5 | cpu | pass | - | - | 256 | - | 41.69 | 5.61 | 7269.2 | 1842.0 | Raspberry Pi 5 Model B Rev 1.1 · Broadcom BCM2712 · litert-lm 0.16.1 · Linux-6.18.34+rpt-rpi-2712-aarch64-with-glibc2.41 | 2026-09-01 | measured |
 
 ## Pitfalls
@@ -50,7 +50,7 @@ Model-level on-device results — measured behavior of this exact artifact on th
 - EXTERNALIZE_EMBEDDER=1 is required, not cosmetic: the model ties embedding and lm_head, and BOCTAV4 (int4 linears + int8 embedding) describes one tensor two ways — the quantizer resolves it by copying the 151936x1536 table once per prefill signature (7 copies, 1.63 GB, 65% of the file, no error). Externalising removes the conflict (HF card / REPRODUCE.md).
 - The upstream chat template injects a default system prompt ('You are Qwen, created by Alibaba Cloud…') when none is supplied; a generic ChatML template omits it and runs the model outside its tuned state — the bundle carries a template that reproduces the default.
 - Requires litert-lm >= 0.16 (HF card).
-- Pixel 8a 2026-08-19: fully delegated on Mali OpenCL (1243/1243 per prefill signature, 1132/1132 decode, zero rejections); GPU buys prefill/TTFT (0.54 s vs 2.44 s on CPU), not decode (12.0 vs 12.6 tok/s — same LPDDR).
+- Pixel 8a 2026-08-19: fully delegated on Mali OpenCL (1243/1243 per prefill signature, 1132/1132 decode, zero rejections); GPU buys prefill/TTFT compared with CPU, with similar decode rates on the same LPDDR.
 
 ---
 

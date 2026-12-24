@@ -28,8 +28,8 @@
         "`Replacing 936 out of 1069 node(s) with delegate (LITERT_CL) node, yielding 2 partitions for subgraph 0 (main).` / `Replacing 88 out of 134 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 2 partitions for subgraph 0 (main).`",
         "Verdict FAIL; (c) FAIL (the program-cache run has no timed rounds and was not ASR / UTMOS22-scored)",
         "The program-cache route (--cache-dir + serialize_program_cache=true) left an empty cache dir on both phones with this runner, so the cached run was skipped",
-        "Run 2026-11-02 00:15:52 – 2026-11-02 00:16:12, ready check `check run, not waited for clean (thermal 1, cap policy6:2323000/4109000 thermal-uclamp-2=8 thermal-uclamp-6=13 thermal-uclamp-0=12 , gpu_cooling 0 (budget 4614000 of 4614000)); rested 23s since 00:15:27; front com.android.systemui (a system app: left alone)`",
-        "thread count corrected 2026-11-08: this runner build passed --cpu-threads under the CPU option name \"cpu_options\"; LiteRT 2.2.0 and 2.3.2 read the name \"xnnpack\" and drop an option under another name without an error, so the CPU work of this run ran on one thread. Read on 2026-11-08: the same runner binaries with the same library (libLiteRt.so 97355a36…) ran one thread on the same two phones (/proc/<pid>/task, CPU time over wall time 0.99), and the fixed runner on four threads gave the same outputs."
+        "Run 2026-11-02 00:15:52 – 2026-11-02 00:16:12, ready check `check run, not waited for clean; front com.android.systemui (a system app: left alone)`",
+        "thread count corrected 2026-11-08: this runner build passed --cpu-threads under the CPU option name \"cpu_options\"; LiteRT 2.2.0 and 2.3.2 read the name \"xnnpack\" and drop an option under another name without an error, so the CPU work of this run ran on one thread. Read on 2026-11-08: the same runner binaries with the same library (libLiteRt.so 97355a36…) ran on both phones. `/proc/<pid>/task` showed one thread on both phones. The fixed runner on four threads gave the same outputs."
       ],
       "failure_class": "silent-miscompute",
       "full_delegation": false,
@@ -39,15 +39,15 @@
       "max_rel_diff": null,
       "metrics": {
         "cache_dir_kb_after": 4.0,
-        "compile_ms": 14410.8,
+        "compile_ms": null,
         "corr_vs_mac_cpu_min": -0.006906698399512995,
         "corr_vs_zero_codes_output_max": 1.0000000000000002,
-        "first_run_ms": 1159.8,
+        "first_run_ms": null,
         "fixtures": 3.0,
         "largest_group_of_byte_identical_outputs": 3.0,
-        "mem_available_kb_min_during": 11012408.0,
+        "mem_available_kb_min_during": null,
         "nonfinite_values": 0.0,
-        "runner_vmhwm_kb_max": 1096644.0
+        "runner_vmhwm_kb_max": null
       },
       "output_match": false,
       "peak_mem_mb": null,

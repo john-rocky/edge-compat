@@ -42,7 +42,7 @@ Model-level on-device results — measured behavior of this exact artifact on th
 | galaxy-s26 | cpu | fallback | no | - | 1024 | - | 513.21 | 45.78 | 2040 | 2314.211 | Galaxy S26 (SM-S942Q) · SM8850 · litert-lm 0.18.0 · Android 16 (BP4A.251205.006.S942QOPS1AZH9) | 2026-10-24 | measured |
 | galaxy-s26 | gpu | pass | yes | - | 256 | - | 552.07 | 30.52 | 495 | 5264.53 | Galaxy S26 (SM-S942Q) · Qualcomm SM8850 · litert-lm prebuilt-adac974b · Android 16 | 2026-10-12 | measured |
 | galaxy-s26 | gpu | pass | yes | - | 1024 | - | 616.63 | 28.61 | 1695 | 5405.549 | Galaxy S26 (SM-S942Q) · SM8850 · litert-lm 0.18.0 · Android 16 (BP4A.251205.006.S942QOPS1AZH9) | 2026-10-24 | measured |
-| pixel-8a | cpu | fallback | no | - | 256 | - | 221.39 | 20.0 | 1210 | 1975.14 | Pixel 8a · Tensor G3 · litert-lm prebuilt-adac974b · Android 16 | 2026-10-12 | measured |
+| pixel-8a | cpu | fallback | no | - | 256 | - | - | - | - | - | Pixel 8a · Tensor G3 · litert-lm prebuilt-adac974b · Android 16 | 2026-10-12 | measured |
 | pixel-8a | gpu | load_failed | - | - | - | - | - | - | - | - | Pixel 8a · Tensor G3 · litert-lm prebuilt-adac974b · Android 16 | 2026-10-12 | measured |
 | raspberry-pi-5 | cpu | pass | - | - | 256 | - | 70.52 | 7.06 | 3771.9 | 2510.0 | Raspberry Pi 5 Model B Rev 1.1 · Broadcom BCM2712 · litert-lm 0.16.1 · Linux-6.18.34+rpt-rpi-2712-aarch64-with-glibc2.41 | 2026-09-01 | measured |
 
@@ -50,7 +50,7 @@ Model-level on-device results — measured behavior of this exact artifact on th
 
 - Requires litert-lm >= 0.15 (per-layer states bind through an ExecutorMetadata section; both backends checked on 0.15.0 and 0.16.0).
 - GPU inference requires fp32 activations — the bundle's TOML declares prefer_activation_type = "fp32", required for correct GPU numerics on this family today. That is where the GPU memory multiple comes from: iPhone 17 Pro peak 5.48 GB (GPU) vs 1.21 GB (CPU). The fp16-activation formulation is unfinished: the residual issue is a real-weight fp16 range overflow in one layer-0 head — a property of the checkpoint, not the conversion.
-- Pixel 8a cannot compile this file on its GPU: fp32-expanded weights plus the full prefill-ladder of compiled programs exceed the phone's ~3.8 GB available memory (a reduced dev build of the same graph runs correctly, fully delegated — the limit is memory, not ops). CPU works.
+- Pixel 8a cannot compile this file on its GPU: fp32-expanded weights plus the full prefill-ladder of compiled programs exceed available memory (a reduced version of the same graph runs correctly, fully delegated — the limit is memory, not ops). CPU works.
 - GPU execution is verified on macOS (Metal), iPhone 17 Pro (Metal), and Pixel 8a Mali (OpenCL, dev build) only — NOT verified on Qualcomm Adreno; on Snapdragon use the CPU backend unless confirmed on-device.
 - GPU delegate miscomputes rank-3 non-final-axis PAD (reported upstream as LiteRT#9272) — the vendored chunk kernel avoids the shape by writing every tail-pad as a concat with a zeros constant, and keeps all tensors rank <= 4 with no BROADCAST_TO and no int64 index math.
 - GPU trap: a rank-0 scalar entering broadcast arithmetic is silently miscomputed by the GPU delegate — reductions in the prefill-pad guard keep their batch dimension (keepdim=True).

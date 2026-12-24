@@ -40,7 +40,7 @@ Model-level on-device results — measured behavior of this exact artifact on th
 | Device | Accelerator | Status | Full delegation | Output match | Prompt (tokens) | Latency p50 (ms) | Prefill tok/s | Decode tok/s | TTFT (ms) | Peak mem (MB) | Environment | Date | Provenance |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | mac-studio-m4-max | gpu | pass | - | - | 256 | - | 2946.29 | 188.85 | 92.2 | - | Mac Studio (M4 Max) · Apple M4 Max · litert-lm 0.16.0 | 2026-08-12 | measured |
-| pixel-8a | gpu | pass | - | - | - | - | 136.6 | 7.84 | 2000.0 | - | Pixel 8a · Google Tensor G3 · litert-lm gallery-1.0.15 | 2026-07-23 | measured |
+| pixel-8a | gpu | pass | - | - | - | - | - | - | - | - | Pixel 8a · Google Tensor G3 · litert-lm gallery-1.0.15 | 2026-07-23 | measured |
 
 ## Pitfalls
 

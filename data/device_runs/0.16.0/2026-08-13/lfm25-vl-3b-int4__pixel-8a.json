@@ -8,7 +8,7 @@
       "accelerator": "cpu",
       "context_length": null,
       "date": "2026-08-13",
-      "decode_tokens_per_s": 5.77,
+      "decode_tokens_per_s": null,
       "delegated_ops": null,
       "env": {
         "device": "pixel-8a",
@@ -20,9 +20,7 @@
         "vendor_sdk": null
       },
       "error": null,
-      "evidence": [
-        "results block: prefill=14.12 decode=5.77 tokens/s"
-      ],
+      "evidence": [],
       "failure_class": null,
       "full_delegation": null,
       "latency_p50_ms": null,
@@ -31,22 +29,22 @@
       "max_rel_diff": null,
       "metrics": {
         "decode_tokens": 1109.0,
-        "init_s": 44.67743,
+        "init_s": null,
         "prefill_tokens": 292.0
       },
       "output_match": null,
       "peak_mem_mb": null,
-      "prefill_tokens_per_s": 14.12,
+      "prefill_tokens_per_s": null,
       "provenance": "measured",
       "runs": true,
       "total_ops": null,
-      "ttft_ms": 20850.0
+      "ttft_ms": null
     },
     {
       "accelerator": "gpu",
       "context_length": null,
       "date": "2026-08-13",
-      "decode_tokens_per_s": 10.79,
+      "decode_tokens_per_s": null,
       "delegated_ops": 937,
       "env": {
         "device": "pixel-8a",
@@ -62,8 +60,7 @@
         "VERBOSE: Replacing 937 out of 937 node(s) with delegate (LITERT_CL) node, yielding 1 partitions for subgraph 0 (prefill_1024).",
         "VERBOSE: Replacing 937 out of 937 node(s) with delegate (LITERT_CL) node, yielding 1 partitions for subgraph 1 (prefill_512).",
         "VERBOSE: Replacing 937 out of 937 node(s) with delegate (LITERT_CL) node, yielding 1 partitions for subgraph 2 (prefill_256).",
-        "VERBOSE: Replacing 937 out of 937 node(s) with delegate (LITERT_CL) node, yielding 1 partitions for subgraph 3 (prefill_128).",
-        "results block: prefill=91.63 decode=10.79 tokens/s"
+        "VERBOSE: Replacing 937 out of 937 node(s) with delegate (LITERT_CL) node, yielding 1 partitions for subgraph 3 (prefill_128)."
       ],
       "failure_class": null,
       "full_delegation": true,
@@ -73,16 +70,16 @@
       "max_rel_diff": null,
       "metrics": {
         "decode_tokens": 1168.0,
-        "init_s": 39.1153,
+        "init_s": null,
         "prefill_tokens": 292.0
       },
       "output_match": null,
       "peak_mem_mb": null,
-      "prefill_tokens_per_s": 91.63,
+      "prefill_tokens_per_s": null,
       "provenance": "measured",
       "runs": true,
       "total_ops": 937,
-      "ttft_ms": 3280.0
+      "ttft_ms": null
     }
   ],
   "schema_version": "1.0"

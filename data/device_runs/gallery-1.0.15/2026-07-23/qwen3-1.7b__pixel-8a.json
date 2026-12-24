@@ -8,7 +8,7 @@
       "accelerator": "gpu",
       "context_length": null,
       "date": "2026-07-23",
-      "decode_tokens_per_s": 18.7,
+      "decode_tokens_per_s": null,
       "delegated_ops": null,
       "env": {
         "device": "Pixel 8a",
@@ -22,7 +22,7 @@
       "error": null,
       "evidence": [
         "hand-recorded (2026-07-23; Gallery 1.0.15 official Benchmark, ML Drift GPU, p256/d256 x3 runs; runtime version axis = the Gallery app version — the embedded litert-lm version is not recorded)",
-        "row: '✅ 合格 | 417.2 / 18.7 (TTFT 0.67s, init 10.6s→6.5s)'; chat generation answered correctly (17+25=42)"
+        "row: '✅ 合格'; chat generation answered correctly (17+25=42)"
       ],
       "failure_class": null,
       "full_delegation": null,
@@ -32,16 +32,16 @@
       "max_rel_diff": null,
       "metrics": {
         "benchmark_runs": 3.0,
-        "init_first_s": 10.6,
-        "init_steady_s": 6.5
+        "init_first_s": null,
+        "init_steady_s": null
       },
       "output_match": null,
       "peak_mem_mb": null,
-      "prefill_tokens_per_s": 417.2,
+      "prefill_tokens_per_s": null,
       "provenance": "measured",
       "runs": true,
       "total_ops": null,
-      "ttft_ms": 670.0
+      "ttft_ms": null
     }
   ],
   "schema_version": "1.0"

@@ -24,19 +24,19 @@
       "error": null,
       "evidence": [
         "Harness: the sample app eg2-transcribe (debug APK app-debug-r10.apk sha256 b2938ba2…, commit 2b7d24d, LiteRT 2.2.0 Kotlin CompiledModel), window setting 'auto': a recording of at most 249 tokens runs on the 10 s pair (eg2_audio_f16safe_fp16w_w10.tflite + reader_w10.tflite); Pixel 8a run 2026-10-14 20:54:17–21:12:52.",
-        "the 11 fixtures of reader/fixtures that fit one 10 s window: transcripts equal to reader/RELEASE.md 11 / 11; each fixture is one window, latency_p50_ms = the median of their 11 calls (write + run + read) of this graph (fixture_runs.fx_cpu).",
+        "The 11 fixtures of reader/fixtures that fit one 10 s window: transcripts equal to reader/RELEASE.md 11 / 11; each fixture is one window. The run made 11 write/run/read calls.",
         "output_match = the transcripts equal to RELEASE.md; max_abs_diff null."
       ],
       "failure_class": null,
       "full_delegation": null,
-      "latency_p50_ms": 837.96521,
+      "latency_p50_ms": null,
       "loads": true,
       "max_abs_diff": null,
       "max_rel_diff": null,
       "metrics": {
         "fixtures": 11.0,
-        "per_fixture_ms_max": 956.732259,
-        "per_fixture_ms_min": 753.017416,
+        "per_fixture_ms_max": null,
+        "per_fixture_ms_min": null,
         "transcripts_equal_release": 11.0
       },
       "output_match": true,
@@ -66,19 +66,19 @@
       "error": null,
       "evidence": [
         "Harness: the sample app eg2-transcribe (debug APK app-debug-r10.apk sha256 b2938ba2…, commit 2b7d24d, LiteRT 2.2.0 Kotlin CompiledModel), window setting 'auto': a recording of at most 249 tokens runs on the 10 s pair (eg2_audio_f16safe_fp16w_w10.tflite + reader_w10.tflite); Pixel 8a run 2026-10-14 20:54:17–21:12:52.",
-        "the 11 fixtures of reader/fixtures that fit one 10 s window: transcripts equal to reader/RELEASE.md 11 / 11; each fixture is one window, latency_p50_ms = the median of their 11 calls (write + run + read) of this graph (fixture_runs.fx_gpu16a32).",
+        "The 11 fixtures of reader/fixtures that fit one 10 s window: transcripts equal to reader/RELEASE.md 11 / 11; each fixture is one window. The run made 11 write/run/read calls.",
         "output_match = the transcripts equal to RELEASE.md; max_abs_diff null."
       ],
       "failure_class": null,
       "full_delegation": null,
-      "latency_p50_ms": 118.429199,
+      "latency_p50_ms": null,
       "loads": true,
       "max_abs_diff": null,
       "max_rel_diff": null,
       "metrics": {
         "fixtures": 11.0,
-        "per_fixture_ms_max": 120.646566,
-        "per_fixture_ms_min": 117.078247,
+        "per_fixture_ms_max": null,
+        "per_fixture_ms_min": null,
         "transcripts_equal_release": 11.0
       },
       "output_match": true,
@@ -108,19 +108,19 @@
       "error": null,
       "evidence": [
         "Harness: the sample app eg2-transcribe (debug APK app-debug-r10.apk sha256 b2938ba2…, commit 2b7d24d, LiteRT 2.2.0 Kotlin CompiledModel), window setting 'auto': a recording of at most 249 tokens runs on the 10 s pair (eg2_audio_f16safe_fp16w_w10.tflite + reader_w10.tflite); Pixel 8a run 2026-10-14 20:54:17–21:12:52.",
-        "the 11 fixtures of reader/fixtures that fit one 10 s window: transcripts equal to reader/RELEASE.md 11 / 11; each fixture is one window, latency_p50_ms = the median of their 11 calls (write + run + read) of this graph (fixture_runs.fx_gpu).",
+        "The 11 fixtures of reader/fixtures that fit one 10 s window: transcripts equal to reader/RELEASE.md 11 / 11; each fixture is one window. The run made 11 write/run/read calls.",
         "output_match = the transcripts equal to RELEASE.md; max_abs_diff null."
       ],
       "failure_class": null,
       "full_delegation": null,
-      "latency_p50_ms": 205.410848,
+      "latency_p50_ms": null,
       "loads": true,
       "max_abs_diff": null,
       "max_rel_diff": null,
       "metrics": {
         "fixtures": 11.0,
-        "per_fixture_ms_max": 206.020548,
-        "per_fixture_ms_min": 202.798014,
+        "per_fixture_ms_max": null,
+        "per_fixture_ms_min": null,
         "transcripts_equal_release": 11.0
       },
       "output_match": true,

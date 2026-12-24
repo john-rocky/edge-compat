@@ -1634,7 +1634,7 @@
     },
     {
       "claimed": true,
-      "conditions": "Builtin GELU op (approximate=false) compiles and runs at full speed on S26 Adreno (DINOv2-S erf build 55.2 ms vs tanh-chain build 54.2 ms) and on Pixel 8a Mali (198.8 ms, fp32 file) — the Mali-era GELU-rewrite requirement does not reproduce on this runtime.",
+      "conditions": "Builtin GELU op (approximate=false) compiles and runs at full speed on S26 Adreno (DINOv2-S erf build 55.2 ms vs tanh-chain build 54.2 ms) and on Pixel 8a Mali (fp32 file) — the Mali-era GELU-rewrite requirement does not reproduce on this runtime.",
       "custom_code": null,
       "dtypes": [
         "float32"
@@ -2894,7 +2894,7 @@
     },
     {
       "claimed": true,
-      "conditions": "Builtin GELU op (approximate=false) compiles and runs at full speed on S26 Adreno (DINOv2-S erf build 55.2 ms vs tanh-chain build 54.2 ms) and on Pixel 8a Mali (198.8 ms, fp32 file) — the Mali-era GELU-rewrite requirement does not reproduce on this runtime.",
+      "conditions": "Builtin GELU op (approximate=false) compiles and runs at full speed on S26 Adreno (DINOv2-S erf build 55.2 ms vs tanh-chain build 54.2 ms) and on Pixel 8a Mali (fp32 file) — the Mali-era GELU-rewrite requirement does not reproduce on this runtime.",
       "custom_code": null,
       "dtypes": [
         "float32"
@@ -4154,7 +4154,7 @@
     },
     {
       "claimed": true,
-      "conditions": "Builtin GELU op (approximate=false) compiles and runs at full speed on S26 Adreno (DINOv2-S erf build 55.2 ms vs tanh-chain build 54.2 ms) and on Pixel 8a Mali (198.8 ms, fp32 file) — the Mali-era GELU-rewrite requirement does not reproduce on this runtime.",
+      "conditions": "Builtin GELU op (approximate=false) compiles and runs at full speed on S26 Adreno (DINOv2-S erf build 55.2 ms vs tanh-chain build 54.2 ms) and on Pixel 8a Mali (fp32 file) — the Mali-era GELU-rewrite requirement does not reproduce on this runtime.",
       "custom_code": null,
       "dtypes": [
         "float32"
@@ -5414,7 +5414,7 @@
     },
     {
       "claimed": true,
-      "conditions": "Builtin GELU op (approximate=false) compiles and runs at full speed on S26 Adreno (DINOv2-S erf build 55.2 ms vs tanh-chain build 54.2 ms) and on Pixel 8a Mali (198.8 ms, fp32 file) — the Mali-era GELU-rewrite requirement does not reproduce on this runtime.",
+      "conditions": "Builtin GELU op (approximate=false) compiles and runs at full speed on S26 Adreno (DINOv2-S erf build 55.2 ms vs tanh-chain build 54.2 ms) and on Pixel 8a Mali (fp32 file) — the Mali-era GELU-rewrite requirement does not reproduce on this runtime.",
       "custom_code": null,
       "dtypes": [
         "float32"
@@ -6674,7 +6674,7 @@
     },
     {
       "claimed": true,
-      "conditions": "Builtin GELU op (approximate=false) compiles and runs at full speed on S26 Adreno (DINOv2-S erf build 55.2 ms vs tanh-chain build 54.2 ms) and on Pixel 8a Mali (198.8 ms, fp32 file) — the Mali-era GELU-rewrite requirement does not reproduce on this runtime.",
+      "conditions": "Builtin GELU op (approximate=false) compiles and runs at full speed on S26 Adreno (DINOv2-S erf build 55.2 ms vs tanh-chain build 54.2 ms) and on Pixel 8a Mali (fp32 file) — the Mali-era GELU-rewrite requirement does not reproduce on this runtime.",
       "custom_code": null,
       "dtypes": [
         "float32"
@@ -7934,7 +7934,7 @@
     },
     {
       "claimed": true,
-      "conditions": "Builtin GELU op (approximate=false) compiles and runs at full speed on S26 Adreno (DINOv2-S erf build 55.2 ms vs tanh-chain build 54.2 ms) and on Pixel 8a Mali (198.8 ms, fp32 file) — the Mali-era GELU-rewrite requirement does not reproduce on this runtime.",
+      "conditions": "Builtin GELU op (approximate=false) compiles and runs at full speed on S26 Adreno (DINOv2-S erf build 55.2 ms vs tanh-chain build 54.2 ms) and on Pixel 8a Mali (fp32 file) — the Mali-era GELU-rewrite requirement does not reproduce on this runtime.",
       "custom_code": null,
       "dtypes": [
         "float32"
@@ -9194,7 +9194,7 @@
     },
     {
       "claimed": true,
-      "conditions": "Builtin GELU op (approximate=false) compiles and runs at full speed on S26 Adreno (DINOv2-S erf build 55.2 ms vs tanh-chain build 54.2 ms) and on Pixel 8a Mali (198.8 ms, fp32 file) — the Mali-era GELU-rewrite requirement does not reproduce on this runtime.",
+      "conditions": "Builtin GELU op (approximate=false) compiles and runs at full speed on S26 Adreno (DINOv2-S erf build 55.2 ms vs tanh-chain build 54.2 ms) and on Pixel 8a Mali (fp32 file) — the Mali-era GELU-rewrite requirement does not reproduce on this runtime.",
       "custom_code": null,
       "dtypes": [
         "float32"
@@ -10454,7 +10454,7 @@
     },
     {
       "claimed": true,
-      "conditions": "Builtin GELU op (approximate=false) compiles and runs at full speed on S26 Adreno (DINOv2-S erf build 55.2 ms vs tanh-chain build 54.2 ms) and on Pixel 8a Mali (198.8 ms, fp32 file) — the Mali-era GELU-rewrite requirement does not reproduce on this runtime.",
+      "conditions": "Builtin GELU op (approximate=false) compiles and runs at full speed on S26 Adreno (DINOv2-S erf build 55.2 ms vs tanh-chain build 54.2 ms) and on Pixel 8a Mali (fp32 file) — the Mali-era GELU-rewrite requirement does not reproduce on this runtime.",
       "custom_code": null,
       "dtypes": [
         "float32"
@@ -11714,7 +11714,7 @@
     },
     {
       "claimed": true,
-      "conditions": "Builtin GELU op (approximate=false) compiles and runs at full speed on S26 Adreno (DINOv2-S erf build 55.2 ms vs tanh-chain build 54.2 ms) and on Pixel 8a Mali (198.8 ms, fp32 file) — the Mali-era GELU-rewrite requirement does not reproduce on this runtime.",
+      "conditions": "Builtin GELU op (approximate=false) compiles and runs at full speed on S26 Adreno (DINOv2-S erf build 55.2 ms vs tanh-chain build 54.2 ms) and on Pixel 8a Mali (fp32 file) — the Mali-era GELU-rewrite requirement does not reproduce on this runtime.",
       "custom_code": null,
       "dtypes": [
         "float32"
@@ -12974,7 +12974,7 @@
     },
     {
       "claimed": true,
-      "conditions": "Builtin GELU op (approximate=false) compiles and runs at full speed on S26 Adreno (DINOv2-S erf build 55.2 ms vs tanh-chain build 54.2 ms) and on Pixel 8a Mali (198.8 ms, fp32 file) — the Mali-era GELU-rewrite requirement does not reproduce on this runtime.",
+      "conditions": "Builtin GELU op (approximate=false) compiles and runs at full speed on S26 Adreno (DINOv2-S erf build 55.2 ms vs tanh-chain build 54.2 ms) and on Pixel 8a Mali (fp32 file) — the Mali-era GELU-rewrite requirement does not reproduce on this runtime.",
       "custom_code": null,
       "dtypes": [
         "float32"
@@ -14234,7 +14234,7 @@
     },
     {
       "claimed": true,
-      "conditions": "Builtin GELU op (approximate=false) compiles and runs at full speed on S26 Adreno (DINOv2-S erf build 55.2 ms vs tanh-chain build 54.2 ms) and on Pixel 8a Mali (198.8 ms, fp32 file) — the Mali-era GELU-rewrite requirement does not reproduce on this runtime.",
+      "conditions": "Builtin GELU op (approximate=false) compiles and runs at full speed on S26 Adreno (DINOv2-S erf build 55.2 ms vs tanh-chain build 54.2 ms) and on Pixel 8a Mali (fp32 file) — the Mali-era GELU-rewrite requirement does not reproduce on this runtime.",
       "custom_code": null,
       "dtypes": [
         "float32"
@@ -15494,7 +15494,7 @@
     },
     {
       "claimed": true,
-      "conditions": "Builtin GELU op (approximate=false) compiles and runs at full speed on S26 Adreno (DINOv2-S erf build 55.2 ms vs tanh-chain build 54.2 ms) and on Pixel 8a Mali (198.8 ms, fp32 file) — the Mali-era GELU-rewrite requirement does not reproduce on this runtime.",
+      "conditions": "Builtin GELU op (approximate=false) compiles and runs at full speed on S26 Adreno (DINOv2-S erf build 55.2 ms vs tanh-chain build 54.2 ms) and on Pixel 8a Mali (fp32 file) — the Mali-era GELU-rewrite requirement does not reproduce on this runtime.",
       "custom_code": null,
       "dtypes": [
         "float32"
@@ -16790,7 +16790,7 @@
     },
     {
       "claimed": true,
-      "conditions": "Builtin GELU op (approximate=false) compiles and runs at full speed on S26 Adreno (DINOv2-S erf build 55.2 ms vs tanh-chain build 54.2 ms) and on Pixel 8a Mali (198.8 ms, fp32 file) — the Mali-era GELU-rewrite requirement does not reproduce on this runtime.",
+      "conditions": "Builtin GELU op (approximate=false) compiles and runs at full speed on S26 Adreno (DINOv2-S erf build 55.2 ms vs tanh-chain build 54.2 ms) and on Pixel 8a Mali (fp32 file) — the Mali-era GELU-rewrite requirement does not reproduce on this runtime.",
       "custom_code": null,
       "dtypes": [
         "float32"
@@ -18086,7 +18086,7 @@
     },
     {
       "claimed": true,
-      "conditions": "Builtin GELU op (approximate=false) compiles and runs at full speed on S26 Adreno (DINOv2-S erf build 55.2 ms vs tanh-chain build 54.2 ms) and on Pixel 8a Mali (198.8 ms, fp32 file) — the Mali-era GELU-rewrite requirement does not reproduce on this runtime.",
+      "conditions": "Builtin GELU op (approximate=false) compiles and runs at full speed on S26 Adreno (DINOv2-S erf build 55.2 ms vs tanh-chain build 54.2 ms) and on Pixel 8a Mali (fp32 file) — the Mali-era GELU-rewrite requirement does not reproduce on this runtime.",
       "custom_code": null,
       "dtypes": [
         "float32"
@@ -19382,7 +19382,7 @@
     },
     {
       "claimed": true,
-      "conditions": "Builtin GELU op (approximate=false) compiles and runs at full speed on S26 Adreno (DINOv2-S erf build 55.2 ms vs tanh-chain build 54.2 ms) and on Pixel 8a Mali (198.8 ms, fp32 file) — the Mali-era GELU-rewrite requirement does not reproduce on this runtime.",
+      "conditions": "Builtin GELU op (approximate=false) compiles and runs at full speed on S26 Adreno (DINOv2-S erf build 55.2 ms vs tanh-chain build 54.2 ms) and on Pixel 8a Mali (fp32 file) — the Mali-era GELU-rewrite requirement does not reproduce on this runtime.",
       "custom_code": null,
       "dtypes": [
         "float32"
@@ -20678,7 +20678,7 @@
     },
     {
       "claimed": true,
-      "conditions": "Builtin GELU op (approximate=false) compiles and runs at full speed on S26 Adreno (DINOv2-S erf build 55.2 ms vs tanh-chain build 54.2 ms) and on Pixel 8a Mali (198.8 ms, fp32 file) — the Mali-era GELU-rewrite requirement does not reproduce on this runtime.",
+      "conditions": "Builtin GELU op (approximate=false) compiles and runs at full speed on S26 Adreno (DINOv2-S erf build 55.2 ms vs tanh-chain build 54.2 ms) and on Pixel 8a Mali (fp32 file) — the Mali-era GELU-rewrite requirement does not reproduce on this runtime.",
       "custom_code": null,
       "dtypes": [
         "float32"
@@ -21974,7 +21974,7 @@
     },
     {
       "claimed": true,
-      "conditions": "Builtin GELU op (approximate=false) compiles and runs at full speed on S26 Adreno (DINOv2-S erf build 55.2 ms vs tanh-chain build 54.2 ms) and on Pixel 8a Mali (198.8 ms, fp32 file) — the Mali-era GELU-rewrite requirement does not reproduce on this runtime.",
+      "conditions": "Builtin GELU op (approximate=false) compiles and runs at full speed on S26 Adreno (DINOv2-S erf build 55.2 ms vs tanh-chain build 54.2 ms) and on Pixel 8a Mali (fp32 file) — the Mali-era GELU-rewrite requirement does not reproduce on this runtime.",
       "custom_code": null,
       "dtypes": [
         "float32"
@@ -23270,7 +23270,7 @@
     },
     {
       "claimed": true,
-      "conditions": "Builtin GELU op (approximate=false) compiles and runs at full speed on S26 Adreno (DINOv2-S erf build 55.2 ms vs tanh-chain build 54.2 ms) and on Pixel 8a Mali (198.8 ms, fp32 file) — the Mali-era GELU-rewrite requirement does not reproduce on this runtime.",
+      "conditions": "Builtin GELU op (approximate=false) compiles and runs at full speed on S26 Adreno (DINOv2-S erf build 55.2 ms vs tanh-chain build 54.2 ms) and on Pixel 8a Mali (fp32 file) — the Mali-era GELU-rewrite requirement does not reproduce on this runtime.",
       "custom_code": null,
       "dtypes": [
         "float32"
@@ -24566,7 +24566,7 @@
     },
     {
       "claimed": true,
-      "conditions": "Builtin GELU op (approximate=false) compiles and runs at full speed on S26 Adreno (DINOv2-S erf build 55.2 ms vs tanh-chain build 54.2 ms) and on Pixel 8a Mali (198.8 ms, fp32 file) — the Mali-era GELU-rewrite requirement does not reproduce on this runtime.",
+      "conditions": "Builtin GELU op (approximate=false) compiles and runs at full speed on S26 Adreno (DINOv2-S erf build 55.2 ms vs tanh-chain build 54.2 ms) and on Pixel 8a Mali (fp32 file) — the Mali-era GELU-rewrite requirement does not reproduce on this runtime.",
       "custom_code": null,
       "dtypes": [
         "float32"
@@ -25862,7 +25862,7 @@
     },
     {
       "claimed": true,
-      "conditions": "Builtin GELU op (approximate=false) compiles and runs at full speed on S26 Adreno (DINOv2-S erf build 55.2 ms vs tanh-chain build 54.2 ms) and on Pixel 8a Mali (198.8 ms, fp32 file) — the Mali-era GELU-rewrite requirement does not reproduce on this runtime.",
+      "conditions": "Builtin GELU op (approximate=false) compiles and runs at full speed on S26 Adreno (DINOv2-S erf build 55.2 ms vs tanh-chain build 54.2 ms) and on Pixel 8a Mali (fp32 file) — the Mali-era GELU-rewrite requirement does not reproduce on this runtime.",
       "custom_code": null,
       "dtypes": [
         "float32"
@@ -27158,7 +27158,7 @@
     },
     {
       "claimed": true,
-      "conditions": "Builtin GELU op (approximate=false) compiles and runs at full speed on S26 Adreno (DINOv2-S erf build 55.2 ms vs tanh-chain build 54.2 ms) and on Pixel 8a Mali (198.8 ms, fp32 file) — the Mali-era GELU-rewrite requirement does not reproduce on this runtime.",
+      "conditions": "Builtin GELU op (approximate=false) compiles and runs at full speed on S26 Adreno (DINOv2-S erf build 55.2 ms vs tanh-chain build 54.2 ms) and on Pixel 8a Mali (fp32 file) — the Mali-era GELU-rewrite requirement does not reproduce on this runtime.",
       "custom_code": null,
       "dtypes": [
         "float32"
@@ -28454,7 +28454,7 @@
     },
     {
       "claimed": true,
-      "conditions": "Builtin GELU op (approximate=false) compiles and runs at full speed on S26 Adreno (DINOv2-S erf build 55.2 ms vs tanh-chain build 54.2 ms) and on Pixel 8a Mali (198.8 ms, fp32 file) — the Mali-era GELU-rewrite requirement does not reproduce on this runtime.",
+      "conditions": "Builtin GELU op (approximate=false) compiles and runs at full speed on S26 Adreno (DINOv2-S erf build 55.2 ms vs tanh-chain build 54.2 ms) and on Pixel 8a Mali (fp32 file) — the Mali-era GELU-rewrite requirement does not reproduce on this runtime.",
       "custom_code": null,
       "dtypes": [
         "float32"
@@ -30974,7 +30974,7 @@
     },
     {
       "claimed": true,
-      "conditions": "Builtin GELU op (approximate=false) compiles and runs at full speed on S26 Adreno (DINOv2-S erf build 55.2 ms vs tanh-chain build 54.2 ms) and on Pixel 8a Mali (198.8 ms, fp32 file) — the Mali-era GELU-rewrite requirement does not reproduce on this runtime.",
+      "conditions": "Builtin GELU op (approximate=false) compiles and runs at full speed on S26 Adreno (DINOv2-S erf build 55.2 ms vs tanh-chain build 54.2 ms) and on Pixel 8a Mali (fp32 file) — the Mali-era GELU-rewrite requirement does not reproduce on this runtime.",
       "custom_code": null,
       "dtypes": [
         "float32"

@@ -43,8 +43,8 @@ Model-level on-device results — measured behavior of this exact artifact on th
 | galaxy-s26 | gpu | pass | yes | - | 224 | - | 484.0 | 47.87 | 480.0 | - | Galaxy S26 (SM-S942Q) · Qualcomm SM8850 · litert-lm 0.16.0 · Android 16 | 2026-08-27 | measured |
 | iphone-17-pro | cpu | pass | - | - | - | - | - | - | - | - | iPhone 17 Pro · A19-Pro · litert-lm 0.15.0 · iOS 27.0 | 2026-08-28 | measured |
 | iphone-17-pro | gpu | pass | - | - | - | - | - | - | - | - | iPhone 17 Pro · A19-Pro · litert-lm 0.15.0 · iOS 27.0 | 2026-08-28 | measured |
-| pixel-8a | cpu | fallback | no | - | 224 | - | 110.59 | 40.7 | 2050.0 | - | Pixel 8a · Tensor G3 · litert-lm 0.16.0 · Android 16 | 2026-09-07 | measured |
-| pixel-8a | gpu | pass | yes | - | 224 | - | 180.07 | 20.7 | 1290.0 | - | Pixel 8a · Tensor G3 · litert-lm 0.16.0 · Android 16 | 2026-09-07 | measured |
+| pixel-8a | cpu | fallback | no | - | 224 | - | - | - | - | - | Pixel 8a · Tensor G3 · litert-lm 0.16.0 · Android 16 | 2026-09-07 | measured |
+| pixel-8a | gpu | pass | yes | - | 224 | - | - | - | - | - | Pixel 8a · Tensor G3 · litert-lm 0.16.0 · Android 16 | 2026-09-07 | measured |
 | raspberry-pi-5 | cpu | pass | - | - | 256 | - | 88.4 | 14.04 | 2967.4 | 1174.0 | Raspberry Pi 5 Model B Rev 1.1 · Broadcom BCM2712 · litert-lm 0.16.1 · Linux-6.18.34+rpt-rpi-2712-aarch64-with-glibc2.41 | 2026-09-02 | measured |
 
 ## Pitfalls

@@ -43,7 +43,7 @@ Model-level on-device results — measured behavior of this exact artifact on th
 | galaxy-s26 | gpu | pass | yes | - | 321 | - | 585.61 | 23.7 | 590.0 | - | Galaxy S26 (SM-S942Q) · Qualcomm SM8850 · litert-lm 0.16.0 · Android 16 | 2026-09-02 | measured |
 | mac-studio-m4-max | cpu | pass | - | - | - | - | 822.37 | 35.14 | 843.6 | - | Mac Studio (M4 Max) · litert-lm 0.16.0 | 2026-09-02 | measured |
 | mac-studio-m4-max | gpu | pass | - | - | - | - | 3554.22 | 146.4 | 89.6 | - | Mac Studio (M4 Max) · litert-lm 0.16.0 | 2026-09-02 | measured |
-| pixel-8a | cpu | fallback | no | - | 321 | - | 95.47 | 9.5 | 3470.0 | - | Pixel 8a · Tensor G3 · litert-lm 0.16.0 · Android 16 | 2026-09-07 | measured |
+| pixel-8a | cpu | fallback | no | - | 321 | - | - | - | - | - | Pixel 8a · Tensor G3 · litert-lm 0.16.0 · Android 16 | 2026-09-07 | measured |
 
 ## Pitfalls
 

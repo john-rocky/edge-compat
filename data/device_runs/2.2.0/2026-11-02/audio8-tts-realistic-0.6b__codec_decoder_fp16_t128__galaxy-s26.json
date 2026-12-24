@@ -29,7 +29,7 @@
         "output_match recomputed from the raw outputs against the same graph's Mac CPU outputs (the fixtures, 3 of them: two utterances and silence) under |out - ref| <= max(1e-5, 1e-3 * |ref|): 0 of 786432 elements outside, max |d| 0.0 (every element equal)",
         "The speech checks on its 2 utterances (whisper errors equal to the Mac CPU output's, UTMOS22 3.9197 against 3.9197, the silence check PASS)",
         "Run 2026-11-02 10:57:55 – 2026-11-02 10:58:58, ready check `uncapped (thermal 1, no CPU cap, kgsl_pwrlevel 0); rested 63s since 10:56:51`",
-        "thread count corrected 2026-11-08: this runner build passed --cpu-threads under the CPU option name \"cpu_options\"; LiteRT 2.2.0 and 2.3.2 read the name \"xnnpack\" and drop an option under another name without an error, so the CPU work of this run ran on one thread. Read on 2026-11-08: the same runner binaries with the same library (libLiteRt.so 97355a36…) ran one thread on the same two phones (/proc/<pid>/task, CPU time over wall time 0.99), and the fixed runner on four threads gave the same outputs."
+        "thread count corrected 2026-11-08: this runner build passed --cpu-threads under the CPU option name \"cpu_options\"; LiteRT 2.2.0 and 2.3.2 read the name \"xnnpack\" and drop an option under another name without an error, so the CPU work of this run ran on one thread. Read on 2026-11-08: the same runner binaries with the same library (libLiteRt.so 97355a36…) ran on both phones. `/proc/<pid>/task` showed one thread on both phones. The Galaxy S26 CPU-to-wall-time ratio was 0.99. The fixed runner on four threads gave the same outputs."
       ],
       "failure_class": null,
       "full_delegation": false,
@@ -98,7 +98,7 @@
         "output_match recomputed from the raw outputs against the same graph's Mac CPU outputs under |out - ref| <= max(1e-5, 1e-3 * |ref|): 3772268 of 3932160 elements outside, max |d| 0.050466567277908325; false is the float16 arithmetic of the GPU against the CPU's float32 under this element rule, while the speech checks pass (metrics.bar_pass)",
         "Run 2026-11-02 00:40:09 – 2026-11-02 00:40:38, ready check `uncapped (thermal 1, no CPU cap, kgsl_pwrlevel 0); rested 33s since 00:39:35`",
         "`981.3 ms (8)`",
-        "thread count corrected 2026-11-08: this runner build passed --cpu-threads under the CPU option name \"cpu_options\"; LiteRT 2.2.0 and 2.3.2 read the name \"xnnpack\" and drop an option under another name without an error, so the CPU work of this run ran on one thread. Read on 2026-11-08: the same runner binaries with the same library (libLiteRt.so 97355a36…) ran one thread on the same two phones (/proc/<pid>/task, CPU time over wall time 0.99), and the fixed runner on four threads gave the same outputs."
+        "thread count corrected 2026-11-08: this runner build passed --cpu-threads under the CPU option name \"cpu_options\"; LiteRT 2.2.0 and 2.3.2 read the name \"xnnpack\" and drop an option under another name without an error, so the CPU work of this run ran on one thread. Read on 2026-11-08: the same runner binaries with the same library (libLiteRt.so 97355a36…) ran on both phones. `/proc/<pid>/task` showed one thread on both phones. The Galaxy S26 CPU-to-wall-time ratio was 0.99. The fixed runner on four threads gave the same outputs."
       ],
       "failure_class": null,
       "full_delegation": false,

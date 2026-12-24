@@ -322,7 +322,7 @@ _CONSOLE_DELEGATE_RE = re.compile(
 _CONSOLE_TTFT_RE = re.compile(r"^\s*Time to first token:\s+([\d.]+) s$")
 _CONSOLE_SPEED_RE = re.compile(r"^\s*(Prefill|Decode) Speed:\s+([\d.]+) tokens/sec\.$")
 _CONSOLE_PROCESSED_RE = re.compile(
-    r"^\s*(Prefill|Decode) Turn \d+: Processed (\d+) tokens in "
+    r"^\s*(Prefill|Decode) Turn \d+: Processed (\d+) tokens(?: in |[.]$)"
 )
 _CONSOLE_INIT_RE = re.compile(r"^\s*- Init Total:\s+([\d.]+) ms$")
 _CONSOLE_ABORT_MARKERS = (
@@ -389,7 +389,9 @@ def parse_console_log(text: str, *, delegate_tag: str = "LITERT_CL") -> ConsoleL
             if processed.group(1) == "Prefill":
                 log.prefill_tokens = count
             else:
-                log.decode_tokens = count
+                log.decode_tokens = count  # Completed decode turn.
+                if stripped.endswith(" tokens."):
+                    log.has_results = True
             continue
         ttft = _CONSOLE_TTFT_RE.match(line)
         if ttft:
@@ -1214,16 +1216,21 @@ def npubench_records(
             if row is not None:
                 record["loads"] = True
                 record["runs"] = True
-                record["latency_p50_ms"] = float(row["median_ms"])
+                median = row["median_ms"]
+                record["latency_p50_ms"] = float(median) if median is not None else None
                 metrics: dict[str, Any] = {
-                    "iterations": int(row.get("runs") or row.get("iters") or 0),
-                    "latency_min_ms": float(row["min_ms"]),
-                    "latency_max_ms": float(row["max_ms"]),
-                    "load_ms": float(row["load_ms"]),
+                    dest: float(row[key]) if row[key] is not None else None
+                    for dest, key in (
+                        ("latency_min_ms", "min_ms"),
+                        ("latency_max_ms", "max_ms"),
+                        ("load_ms", "load_ms"),
+                    )
                 }
+                metrics["iterations"] = int(row.get("runs") or row.get("iters") or 0)
                 cold = e.get("npu_cold") if backend == "npu" else None
                 if cold is not None and mode == "jit":
-                    metrics["jit_first_load_ms"] = float(cold["load_ms"])
+                    load = cold["load_ms"]
+                    metrics["jit_first_load_ms"] = float(load) if load is not None else None
                 qnn = (row.get("evidence") or {}).get("qnn_partition")
                 if backend == "npu" and qnn is not None:
                     metrics["qnn_partition_lines"] = int(qnn)

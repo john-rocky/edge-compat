@@ -64,8 +64,8 @@ Model-level on-device results — measured behavior of this exact artifact on th
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | galaxy-s26 | cpu_xnnpack | fallback | no | pass | sig:CPU XNNPACK 1 thread | 3099.196 | - | - | - | - | Galaxy S26 (SM-S942Q) · Qualcomm SM8850 · litert 2.2.0 · Android 16 (build BP4A.251205.006.S942QOPS1AZH9) | 2026-11-02 | measured |
 | galaxy-s26 | gpu_mldrift | output_mismatch | no | MISMATCH | sig:GPU with CPU fallback, default precision (no precision key) | 452.83 | - | - | - | - | Galaxy S26 (SM-S942Q) · Qualcomm SM8850 · litert 2.2.0 · Android 16 (build BP4A.251205.006.S942QOPS1AZH9) | 2026-11-02 | measured |
-| pixel-11-pro | cpu_xnnpack | fallback | no | pass | sig:CPU XNNPACK 1 thread | 5240.949 | - | - | - | - | Pixel 11 Pro · Google Tensor G6 · litert 2.2.0 · Android 17 (build CD1A.260618.001.A7) | 2026-11-01 | measured |
-| pixel-11-pro | gpu_mldrift | output_mismatch | no | MISMATCH | sig:GPU with CPU fallback, default precision (no precision key) | 1051.864 | - | - | - | - | Pixel 11 Pro · Google Tensor G6 · litert 2.2.0 · Android 17 (build CD1A.260618.001.A7) | 2026-11-01 | measured |
+| pixel-11-pro | cpu_xnnpack | fallback | no | pass | sig:CPU XNNPACK 1 thread | - | - | - | - | - | Pixel 11 Pro · Google Tensor G6 · litert 2.2.0 · Android 17 (build CD1A.260618.001.A7) | 2026-11-01 | measured |
+| pixel-11-pro | gpu_mldrift | output_mismatch | no | MISMATCH | sig:GPU with CPU fallback, default precision (no precision key) | - | - | - | - | - | Pixel 11 Pro · Google Tensor G6 · litert 2.2.0 · Android 17 (build CD1A.260618.001.A7) | 2026-11-01 | measured |
 
 ## Pitfalls
 

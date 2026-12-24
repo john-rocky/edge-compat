@@ -24,20 +24,20 @@
       "error": null,
       "evidence": [
         "Harness: the sample app eg2-transcribe (debug APK app-debug-r10.apk sha256 b2938ba2…, commit 2b7d24d, LiteRT 2.2.0 Kotlin CompiledModel), window setting 'auto': a recording of at most 249 tokens runs on the 10 s pair (eg2_audio_f16safe_fp16w_w10.tflite + reader_w10.tflite); Pixel 8a run 2026-10-14 20:54:17–21:12:52.",
-        "the 11 fixtures of reader/fixtures that fit one 10 s window: transcripts equal to reader/RELEASE.md 11 / 11; each fixture is one window, latency_p50_ms = the median of their 11 calls (write + run + read) of this graph (fixture_runs.fx_cpu).",
+        "The 11 fixtures of reader/fixtures that fit one 10 s window: transcripts equal to reader/RELEASE.md 11 / 11; each fixture is one window. The run made 11 write/run/read calls.",
         "output_match = soft tokens vs the float32 reference at min cos >= 0.99 per fixture; max_abs_diff null."
       ],
       "failure_class": null,
       "full_delegation": null,
-      "latency_p50_ms": 1360.362875,
+      "latency_p50_ms": null,
       "loads": true,
       "max_abs_diff": null,
       "max_rel_diff": null,
       "metrics": {
         "cos_min_vs_reference": 0.9999999928716242,
         "fixtures": 11.0,
-        "per_fixture_ms_max": 1536.128296,
-        "per_fixture_ms_min": 1250.151409,
+        "per_fixture_ms_max": null,
+        "per_fixture_ms_min": null,
         "transcripts_equal_release": 11.0
       },
       "output_match": true,
@@ -67,20 +67,20 @@
       "error": null,
       "evidence": [
         "Harness: the sample app eg2-transcribe (debug APK app-debug-r10.apk sha256 b2938ba2…, commit 2b7d24d, LiteRT 2.2.0 Kotlin CompiledModel), window setting 'auto': a recording of at most 249 tokens runs on the 10 s pair (eg2_audio_f16safe_fp16w_w10.tflite + reader_w10.tflite); Pixel 8a run 2026-10-14 20:54:17–21:12:52.",
-        "the 11 fixtures of reader/fixtures that fit one 10 s window: transcripts equal to reader/RELEASE.md 11 / 11; each fixture is one window, latency_p50_ms = the median of their 11 calls (write + run + read) of this graph (fixture_runs.fx_gpu).",
+        "The 11 fixtures of reader/fixtures that fit one 10 s window: transcripts equal to reader/RELEASE.md 11 / 11; each fixture is one window. The run made 11 write/run/read calls.",
         "output_match = soft tokens vs the float32 reference at min cos >= 0.99 per fixture; max_abs_diff null."
       ],
       "failure_class": null,
       "full_delegation": null,
-      "latency_p50_ms": 462.276367,
+      "latency_p50_ms": null,
       "loads": true,
       "max_abs_diff": null,
       "max_rel_diff": null,
       "metrics": {
         "cos_min_vs_reference": 0.9999999981280777,
         "fixtures": 11.0,
-        "per_fixture_ms_max": 475.339519,
-        "per_fixture_ms_min": 426.617716,
+        "per_fixture_ms_max": null,
+        "per_fixture_ms_min": null,
         "transcripts_equal_release": 11.0
       },
       "output_match": true,
@@ -113,7 +113,6 @@
         "sha256 eg2_audio_f16safe_fp16w_w10.tflite phone=1405986b353c3152e4a677d9446a5694a0f8fd0b13b794d26c892ef85295188c mac=1405986b353c3152e4a677d9446a5694a0f8fd0b13b794d26c892ef85295188c MATCH",
         "10-14 20:45:07.061  4404  4434 I tflite  : Replacing 2767 out of 2767 node(s) with delegate (LITERT_CL) node, yielding 1 partitions for subgraph 0 (main).",
         "PASS over the whole set: 20286 valid tokens, cos mean 1.0000000000 min 1.000000, max|d| 0.0004996; parts: P4_gpu32_fp16w_w10a PASS 5286 tokens cos mean 1.0000000 min 1.00000; P4_gpu32_fp16w_w10b PASS 7500 tokens cos mean 1.0000000 min 1.00000; P4_gpu32_fp16w_w10c PASS 7500 tokens cos mean 1.0000000 min 1.00000; tokens under 0.99 0.0 (digital silence 0.0) (the bar = valid tokens pooled, cos mean >= 0.999 and min >= 0.99 vs the float32 reference (transformers 5.19.0 EmbeddingGemma2 audio tower + embed_audio, sdpa); pooled).",
-        "no timing run on these bytes in this run: latency_p50_ms null (the test rows' calls are not a rested timed set).",
         "output_match = the bar (not the shared element rule; no element rule over raw outputs was computed for this record); max_abs_diff = max |d| vs the reference over the valid tokens; max_rel_diff null."
       ],
       "failure_class": null,
@@ -131,8 +130,8 @@
         "parts": 3.0,
         "same_bytes_mac_cpu_cos_min": 0.9999999824121535,
         "same_bytes_mac_cpu_max_abs": 0.0008790493011474609,
-        "silent_tokens_below_0_99": 0.0,
-        "tokens_below_0_99": 0.0,
+        "silent_tokens_below_0_99": null,
+        "tokens_below_0_99": null,
         "valid_tokens": 20286.0
       },
       "output_match": true,
